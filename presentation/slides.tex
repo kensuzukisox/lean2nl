@@ -1,0 +1,657 @@
+% lean2nl: final presentation (COMP 395-2, 2026-12-09, 13:00)
+% Build:  cd presentation && tectonic slides.tex   (makes slides.pdf)
+%
+% Slides marked [SKIP?] can be skipped if time is short (they become backup).
+% Results filled in 2026-12-09 ~11:30 from outputs/analysis/results.md (after the student finished rating).
+
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fancyvrb}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+
+% ---- look ----
+\usetheme{default}
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{accent}{HTML}{2563EB}
+\definecolor{soft}{HTML}{EFF6FF}
+\definecolor{warn}{HTML}{B45309}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{footline}{\hfill\scriptsize\color{gray}\insertframenumber\,/\,\inserttotalframenumber\hspace{1em}\vspace{0.6em}}
+\newcommand{\todo}[1]{\fcolorbox{warn}{yellow!15}{\parbox{0.9\linewidth}{\small\color{warn}\textbf{TO FILL IN:} #1}}}
+\newcommand{\tbd}{\textcolor{warn}{\textbf{??}}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title{lean2nl: Teaching a Small Language Model\\to Explain Lean Proofs in English}
+\subtitle{LoRA fine-tuning of Qwen3.5-2B}
+\author{Ken Suzuki}
+\institute{COMP 395-2 Deep Learning, Occidental College}
+\date{December 9, 2026}
+
+\begin{document}
+
+% =====================================================================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% =====================================================================
+\begin{frame}[fragile]{The problem: formal proofs are hard to read}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Lean 4} (machine-checked)
+      \vspace{0.3em}
+      \begin{Verbatim}[fontsize=\tiny,commandchars=\\\{\}]
+theorem isCyclic_of_orderOf_eq_card [Fintype \(\alpha\)]
+    (x : \(\alpha\)) (hx : orderOf x = Fintype.card \(\alpha\)) :
+    IsCyclic \(\alpha\) := by
+  use x
+  rw [\(\leftarrow\) Set.range_iff_surjective, \(\leftarrow\) coe_zpowers]
+  rw [\(\leftarrow\) Fintype.card_congr (Equiv.Set.univ \(\alpha\)),
+      \(\leftarrow\) Fintype.card_zpowers] at hx
+  exact Set.eq_of_subset_of_card_le
+    (Set.subset_univ _) (ge_of_eq hx)
+\end{Verbatim}
+      \vspace{-0.5em}
+      {\footnotesize Correct, but hard to follow without knowing Lean's library.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{English} (what a student wants)
+      \vspace{0.3em}
+
+      \footnotesize
+      \textbf{Theorem.} Let $G$ be a finite group, $g\in G$. If $|g|=|G|$, then $G$ is cyclic.
+
+      \textbf{Proof.} If $g^s=g^t$ with $0<s<t\le|G|$, then $g^{t-s}=e$ with $0<t-s<|g|$, a contradiction.
+      So $g^1,\dots,g^{|G|}$ are distinct, $|\langle g\rangle|\ge|G|$, and since $\langle g\rangle\subseteq G$,
+      $\langle g\rangle=G$. \hfill$\blacksquare$
+    \end{column}
+  \end{columns}
+  \vspace{0.6em}
+  \begin{block}{Research question}
+    Does LoRA fine-tuning on Lean$\to$English proof pairs make a 2B model write proofs that are
+    \textbf{more understandable} to a student, \textbf{without becoming less correct}?
+  \end{block}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Thesis and predictions (stated before any results)}
+  \begin{block}{Thesis}
+    LoRA fine-tuning on Lean--English proof pairs makes Qwen3.5-2B write English proofs that a student finds
+    \textbf{more understandable, without making them less correct}, because the pairs teach the model
+    \begin{itemize}
+      \item[(a)] how Lean's tactics and library names map to ordinary mathematics, and
+      \item[(b)] to write a \emph{complete} proof of a sensible length instead of rambling.
+    \end{itemize}
+  \end{block}
+  \vspace{0.4em}
+  \small
+  \textbf{Testable predictions} (pre-registered in \code{PROTOCOL.md}; base vs.\ fine-tuned, 50 blinded proofs)
+  \begin{itemize}
+    \item \textbf{H1} (primary): understandability is higher
+    \item \textbf{H2}: correctness is not lower
+    \item \textbf{H3}: the fine-tuned proof is preferred
+    \item Secondary: fewer outputs that hit the length limit or fail to render
+  \end{itemize}
+  {\footnotesize Exploratory, no direction predicted: does it matter whether the training English was written by people or by an LLM?}
+\end{frame}
+
+% =====================================================================
+\begin{frame}[fragile]{Data: collected, cleaned, split without leakage}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \footnotesize
+      \textbf{Sources} (Lean proof + English proof)
+      \begin{itemize}\setlength{\itemsep}{1pt}
+        \item \textbf{Herald} (Mathlib): 44{,}553 pairs, English \emph{LLM-written}
+        \item \textbf{Blueprints} (PNT, FLT, Carleson, PFR, \dots) and \textbf{Stacks}: 1{,}414 pairs, English \emph{human-written}
+      \end{itemize}
+      \textbf{Cleaning}
+      \begin{itemize}\setlength{\itemsep}{1pt}
+        \item One LaTeX style for all targets (otherwise \verb|\(..\)| vs \verb|$..$| reveals the source); project macros expanded
+        \item Dropped targets KaTeX can't render (1{,}703), Lean 3 / garbled code (86)
+        \item Lean comments stripped from the input
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \footnotesize
+      \textbf{Splits}
+      \begin{itemize}\setlength{\itemsep}{1pt}
+        \item Herald split by namespace; blueprints by project (PFR fully held out)
+        \item \textbf{Leakage rule:} no training proof equal to, or a near-duplicate of, an eval proof
+          \[ J(a,b)=\frac{|G_3(a)\cap G_3(b)|}{|G_3(a)\cup G_3(b)|}\ \ge 0.4 \Rightarrow \text{removed} \]
+          ($G_3$ = token 3-grams; 380 removed)
+      \end{itemize}
+      \vspace{0.3em}
+      \begin{tabular}{@{}lr@{}}
+        \toprule
+        Split & Pairs \\
+        \midrule
+        Train & 40{,}381 \ (885 human) \\
+        Validation & 582 \\
+        Eval: student-rated & 50 \\
+        Eval: LLM-judged & 240 \\
+        Test: held-out blueprint & 142 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Architecture: Qwen3.5-2B (pretrained, decoder-only)}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}[
+          box/.style={draw, rounded corners=2pt, minimum width=3.6cm, minimum height=0.55cm, font=\footnotesize, align=center},
+          gdn/.style={box, fill=accent!15},
+          att/.style={box, fill=orange!20},
+          io/.style={box, fill=gray!12},
+          >=Stealth, node distance=0.18cm]
+        \node[io] (emb) {Token embedding $E$ \ ($248{,}320\times2048$)};
+        \node[gdn, above=of emb] (g1) {Gated DeltaNet $\to$ MLP};
+        \node[gdn, above=of g1] (g2) {Gated DeltaNet $\to$ MLP};
+        \node[gdn, above=of g2] (g3) {Gated DeltaNet $\to$ MLP};
+        \node[att, above=of g3] (a1) {Gated Attention $\to$ MLP};
+        \node[io, above=0.45cm of a1] (head) {RMSNorm $\to$ LM head $E^\top$ (tied)};
+        \node[io, above=of head] (out) {$p_\theta(y_{t+1}\mid y_{\le t})$ = softmax};
+        \node[draw, dashed, thick, inner sep=4pt, fit=(g1)(a1)] (blk) {};
+        \node[right=0.1cm of blk, font=\footnotesize, align=left] {$\times 6$\\[2pt]= 24 layers\\18 GDN\\6 attention};
+        \draw[->] (emb) -- (g1); \draw[->] (a1) -- (head); \draw[->] (head) -- (out);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item \textbf{Task:} conditional generation (translation): Lean in, English out
+        \item \textbf{Output:} at each position, a probability distribution over the 248{,}320-token vocabulary for the next token
+        \item Hidden size 2048; every layer is pre-norm + residual:
+          \[ h \leftarrow h + \mathrm{Mixer}(\mathrm{RMSNorm}(h)) \]
+          \[ h \leftarrow h + \mathrm{MLP}(\mathrm{RMSNorm}(h)) \]
+          \[ \mathrm{MLP}(x)=W_{\text{down}}\big(\mathrm{SiLU}(W_{\text{gate}}x)\odot W_{\text{up}}x\big) \]
+        \item 1.88B parameters (text part); bf16; thinking mode off
+        \item \textbf{Initialization:} pretrained weights, frozen; only LoRA adapters train
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Core equations I: the two token mixers}
+  \small\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+  \textbf{Gated attention} (6 layers; 8 query heads, 2 key/value heads, $d=256$, causal mask $M$)
+  \[
+    O=\mathrm{softmax}\!\Big(\frac{QK^\top}{\sqrt d}+M\Big)V,\qquad
+    \mathrm{out}=W_o\big(O\odot\sigma(G)\big),\qquad M_{ts}=\begin{cases}0 & s\le t\\-\infty & s>t\end{cases}
+  \]
+  $Q,K,V,G$ are linear projections of the input; $\sigma(G)$ is a learned sigmoid gate on the output.
+
+  \vspace{0.5em}
+  \textbf{Gated DeltaNet} (18 layers, linear in sequence length): each head keeps a matrix memory $S_t\in\mathbb R^{d_v\times d_k}$
+  \[
+    \boxed{\,S_t=\alpha_t\,S_{t-1}\big(I-\beta_t\,k_tk_t^\top\big)+\beta_t\,v_tk_t^\top,\qquad o_t=S_t\,q_t\,}
+  \]
+  \begin{itemize}
+    \item $\alpha_t=\exp\!\big(-e^{A}\,\mathrm{softplus}(a_t+c)\big)\in(0,1)$: forget gate; \quad $\beta_t=\sigma(b_t)\in(0,1)$: write strength
+    \item $q_t,k_t$ are L2-normalized; output $=W_{\text{out}}\big(\mathrm{RMSNorm}(o_t)\odot\mathrm{SiLU}(z_t)\big)$
+    \item \textbf{Why it works:} with $\alpha_t=1$, the update is one gradient step on $\tfrac12\|S k_t-v_t\|^2$:
+      \ \ $S_t=S_{t-1}-\beta_t\,(S_{t-1}k_t-v_t)\,k_t^\top$
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Core equations II: LoRA, loss, optimizer}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{LoRA} on all 186 linear layers (incl.\ GDN projections)
+      \[
+        h=W_0x+\frac{\alpha}{r}\,BAx,\quad A\in\mathbb R^{r\times d_{\text{in}}},\ B\in\mathbb R^{d_{\text{out}}\times r}
+      \]
+      \begin{itemize}
+        \item $r=16$, $\alpha=32$; $W_0$ frozen
+        \item \textbf{Init:} $A\sim$ Kaiming-uniform, $B=0$\\ $\Rightarrow BA=0$: step 0 is exactly the pretrained model
+        \item 16.8M trainable parameters (0.89\%)
+      \end{itemize}
+      \vspace{0.3em}
+      \textbf{Learning rate} (peak $\eta=2\cdot10^{-4}$, warmup $w$ = 3\% of $T$ steps)
+      \[
+        \eta_s=\begin{cases}\eta\,\frac{s+1}{w} & s<w\\[2pt]
+        \frac{\eta}{2}\Big(1+\cos\frac{\pi(s-w)}{T-w}\Big) & s\ge w\end{cases}
+      \]
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Loss:} cross-entropy on the \emph{answer} tokens only
+      \[
+        \mathcal L(\theta)=-\frac{1}{|\mathcal A|}\sum_{(i,t)\in\mathcal A}\log p_\theta\big(y_{i,t+1}\mid y_{i,\le t}\big)
+      \]
+      $\mathcal A$ = answer positions in the effective batch of 16 examples (prompt tokens are masked).
+
+      \vspace{0.3em}
+      \textbf{AdamW} (weight decay 0, gradient norm clipped at 1):
+      \begin{align*}
+        m_s&=\beta_1m_{s-1}+(1-\beta_1)g_s\\
+        v_s&=\beta_2v_{s-1}+(1-\beta_2)g_s^2\\
+        \theta_s&=\theta_{s-1}-\eta_s\,\frac{m_s/(1-\beta_1^s)}{\sqrt{v_s/(1-\beta_2^s)}+\epsilon}
+      \end{align*}
+      2 epochs, seed 42.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Tensor pipeline: from a proof pair to a gradient}
+  \small
+  \begin{enumerate}
+    \item \textbf{Prompt} = chat template [style guide, 2 worked examples, Lean proof] (same as at test time, $\approx$1{,}800 tokens)
+    \item \textbf{Tokenize:} prompt ids $\Vert$ English ids $\Vert$ \code{<|im\_end|>}; \ \textbf{labels} = $-100$ on every prompt position
+    \item \textbf{Batch:} 2 examples per forward pass, \textbf{right-padded} to the longer one (pad label $-100$, attention mask 0);
+      8 micro-batches accumulated $\Rightarrow$ effective batch 16
+  \end{enumerate}
+  \vspace{0.2em}
+  \centering
+  \begin{tikzpicture}[cell/.style={draw, minimum height=0.45cm, font=\scriptsize, inner sep=1pt}, >=Stealth]
+    \node[font=\scriptsize, anchor=east] at (0,0) {\code{input\_ids}};
+    \node[cell, fill=gray!15, minimum width=4.4cm, anchor=west] (p) at (0.1,0) {prompt tokens};
+    \node[cell, fill=accent!20, minimum width=3.2cm, right=0pt of p] (a) {English answer + end};
+    \node[cell, fill=white, minimum width=1.2cm, right=0pt of a] (pad) {pad};
+    \node[font=\scriptsize, anchor=east] at (0,-0.6) {\code{labels}};
+    \node[cell, fill=gray!15, minimum width=4.4cm, anchor=west] (p2) at (0.1,-0.6) {$-100\ \cdots\ -100$};
+    \node[cell, fill=accent!20, minimum width=3.2cm, right=0pt of p2] (a2) {answer tokens};
+    \node[cell, fill=white, minimum width=1.2cm, right=0pt of a2] {$-100$};
+    \node[font=\scriptsize, anchor=east] at (0,-1.2) {\code{attention\_mask}};
+    \node[cell, minimum width=7.6cm, anchor=west] (m) at (0.1,-1.2) {1 \ 1 \ 1 \ $\cdots$ \ 1};
+    \node[cell, minimum width=1.2cm, right=0pt of m] {0};
+  \end{tikzpicture}
+
+  \vspace{0.3em}
+  \raggedright
+  \begin{enumerate}\setcounter{enumi}{3}
+    \item \textbf{Forward:} ids $(B,T)\to$ embeddings $(B,T,2048)\to$ 24 layers $\to$ hidden $(B,T,2048)$;
+      shift by one (position $t$ predicts $t{+}1$); LM head only at answer positions $\to$ logits $(N_{\text{ans}},248{,}320)$
+    \item \textbf{Backward:} gradients only reach LoRA $A,B$; gradient checkpointing saves memory
+  \end{enumerate}
+  {\footnotesize Right padding is safe: the model is causal, so real tokens never see the pads after them.}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Experimental conditions}
+  \footnotesize
+  \begin{tabular}{@{}clrl@{}}
+    \toprule
+    \# & Condition & Training pairs & Question it answers \\
+    \midrule
+    0 & Base (no fine-tuning) & 0 & reference \\
+    1 & Human-only & 885 & \multirow{2}{*}{\parbox{5.2cm}{1 vs 2: does \emph{who wrote} the English matter (same size)?}} \\
+    2 & Herald-matched & 885 & \\[3pt]
+    4 & \textbf{Both} (main) & 15{,}885 & \textbf{0 vs 4: does fine-tuning help?} (student-rated) \\
+    \midrule
+    \textcolor{gray}{3} & \textcolor{gray}{Herald-large} & \textcolor{gray}{15{,}000} & \textcolor{gray}{dropped (time); future work} \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.6em}
+  \begin{itemize}
+    \item \textbf{Same recipe for every condition:} same prompt, LoRA settings, learning rate, epochs, seed; only the training data changes
+    \item \textbf{Both systems get the same few-shot prompt}, so the fine-tuned model can't win just by learning the format
+    \item Herald subsets are nested (one seeded shuffle): Herald-matched $\subset$ Herald-large
+    \item Logged to \textbf{TensorBoard}: train loss, learning rate, gradient norm, validation loss 4$\times$ per epoch, per-epoch generation checks
+    \item Pre-registered protocol (frozen before any model ran); changes are dated deviations: condition 3 dropped (time), correctness judged by the LLM only
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Evaluation design}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Rubric} (same for the student and the LLM judge)
+      \begin{itemize}
+        \item \textbf{Understandability} 1--5 (primary): could a student who finished a first course follow it?
+        \item \textbf{Correctness} 1--5: a correct proof of exactly the Lean statement, by any route
+        \item \textbf{Preference}: A / tie / B
+      \end{itemize}
+      \textbf{Blinded human rating:} 50 proofs, 10 each in algebra, real \& complex analysis, topology, linear algebra; A/B order randomized; shuffled; 5 calibration pairs first\\[3pt]
+      \textbf{Deviation (dated):} for time, the student rated understandability + preference; \textbf{correctness by the LLM judge only}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Hypotheses} (base vs.\ both; $d_i=U^{\text{FT}}_i-U^{\text{base}}_i$)
+      \begin{itemize}
+        \item H1: understandability higher: Wilcoxon signed-rank on $d_i$, $\alpha=0.05$
+        \item H2: correctness not lower: median difference, bootstrap 95\% CI
+        \item H3: preferred: win rate $=\frac{W+T/2}{n}$, bootstrap CI
+      \end{itemize}
+      \textbf{LLM judge} (Claude Opus 5.5): every pair in \emph{both} A/B orders (position bias); validated against the student:
+      Spearman $\rho\ge0.5$, Cohen's $\kappa\ge0.4$\\[3pt]
+      \textbf{Automatic:} LaTeX render failures (McNemar), token-limit hits
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\begin{frame}[fragile]{Baseline finding: the base model rambles}
+  \small
+  Base Qwen3.5-2B with the few-shot prompt (greedy, max 1{,}536 new tokens):
+
+  \vspace{0.4em}
+  \centering
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Set & $n$ & Hit token limit & LaTeX render failures & Median length (tokens) \\
+    \midrule
+    Student-rated & 50 & 5 \ (10\%) & 4 \ (8.0\%) & 410 \\
+    LLM-judged & 240 & 30 \ (12.5\%) & 16 \ (6.7\%) & 494 \\
+    Held-out blueprint & 142 & 37 \ (26\%) & 34 \ (23.9\%) & 716 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.6em}
+  \raggedright
+  \begin{itemize}
+    \item 10--26\% of outputs never finish: the model keeps going until it is cut off
+    \item Unfinished outputs usually leave an unclosed \verb|$|, so they also fail to render
+    \item Worst on the out-of-distribution research-level proofs (PFR blueprint)
+  \end{itemize}
+  \vspace{0.2em}
+  {\footnotesize After fine-tuning (both): 9 / 240 hit the limit (3.8\%), 2.9\% render failures.}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Training curves: each model learns its data's style}
+  \centering
+  \includegraphics[width=0.92\textwidth]{../outputs/analysis/val_curves.pdf}
+
+  \footnotesize\raggedright
+  \begin{itemize}\setlength{\itemsep}{1pt}
+    \item \textbf{Both} keeps improving (0.698 $\to$ 0.348 $\to$ 0.339): no overfitting. \textbf{Human-only} overfits (0.682 $\to$ 0.709): only 885 pairs, seen twice.
+    \item On \emph{human-written} references, \textbf{both} (0.79) $\approx$ human-only (0.77), while \textbf{Herald-only} gets \emph{worse} (1.13 $\to$ 1.27).
+    \item Validation loss is 83\% Herald, so it measures \emph{resemblance to the reference style}, not proof quality.
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Results: base vs.\ fine-tuned (\emph{both}), blinded student ratings}
+  \footnotesize
+  \centering
+  \begin{tabular}{@{}llccl@{}}
+    \toprule
+    & Rated by & Base & FT (both) & Difference [95\% CI], test \\
+    \midrule
+    \textbf{H1} Understandability & student & \textbf{4.54} & \textbf{3.85} & $-0.69$ [$-1.13$, $-0.26$]; \textbf{Wilcoxon $p=0.005$} \\
+    \textbf{H3} Preferred (wins) & student & \textbf{23} & \textbf{4} & 12 ties; win rate 0.26 [0.15, 0.36] \\
+    \textbf{H2} Correctness & LLM judge & 1.71 & 2.32 & $+0.61$ [$+0.23$, $+0.98$]; exploratory \\
+    \midrule
+    Render failures & automatic & 4 / 50 & 2 / 50 & McNemar $p=0.69$ \\
+    Hit token limit & automatic & 5 / 50 & 2 / 50 & \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.3em}
+  {\footnotesize $n=39$ pairs rated; 11 of 50 skipped as ``can't judge the math'' (a skip drops the whole pair, so it favours neither side). Understandability is lower in all five subjects.}
+
+  \vspace{0.6em}
+  \raggedright
+  \begin{block}{Verdict on the thesis: not supported (the reverse)}
+    Fine-tuning made the proofs significantly \textbf{less} understandable to the student reader, and the base model was preferred 23 to 4.
+    Correctness was \emph{not} lower according to the LLM judge, but that judge failed validation (next slide).
+  \end{block}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Why? The judge and the student see different things}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \textbf{LLM judge (Claude Opus 5.5), base vs.\ both}\\[0.3em]
+      \scriptsize
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        & Student-rated & LLM-judged \\
+        & ($n=50$) & ($n=240$) \\
+        \midrule
+        Correctness & 1.71 $\to$ 2.32 & 1.36 $\to$ 2.12 \\
+        Understandability & 2.57 $\to$ 2.55 & 2.13 $\to$ 2.41 \\
+        Preferred: FT / tie / base & 31 / 4 / 15 & 174 / 21 / 45 \\
+        ``Follows the Lean'': yes & 6\% $\to$ \textbf{53\%} & 4\% $\to$ \textbf{45\%} \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.6em}
+      \small
+      \textbf{Validation vs.\ the student} ($n=39$):\\
+      Spearman $\rho_U=0.41$ (needs $\ge0.5$),\ Cohen's $\kappa=0.12$ (needs $\ge0.4$)\\
+      $\Rightarrow$ \textbf{FAIL}: judge results are exploratory only (pre-registered rule)
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \textbf{Interpretation}\footnotesize
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item The training English is 94\% Herald: an LLM's \emph{step-by-step translation} of the Lean proof
+        \item Fine-tuning taught the model to \textbf{follow the Lean}, not to \textbf{explain}
+        \item The judge rewards faithfulness to the Lean as correctness
+        \item The student prefers the base model's freer, textbook-style proofs; fine-tuned proofs are also longer (median 642 vs.\ 410 tokens)
+        \item The judge rates \emph{everything} far less understandable than the student does ($\approx$2.5 vs.\ $\approx$4.5)
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Ablation: who wrote the training English?}
+  \small
+  \centering
+  \textbf{LLM judge, exploratory.} 240-proof LLM-judged set; each fine-tuned model vs.\ the same base outputs, both A/B orders.\\[0.5em]
+  \footnotesize
+  \begin{tabular}{@{}lrcccrr@{}}
+    \toprule
+    Condition & Pairs & $\Delta$ correct. & $\Delta$ underst. & Win rate vs.\ base & Median tokens & Hit limit \\
+    \midrule
+    Base & 0 & -- & -- & -- & 494 & 30 \\
+    Human-only & 885 & $-0.26$ & $-0.33$ & 0.30 & 158 & 20 \\
+    Herald-matched & 885 & $+0.27$ & $-0.08$ & 0.65 & 662 & 19 \\
+    \textbf{Both} & 15{,}885 & $\bm{+0.76}$ & $\bm{+0.28}$ & \textbf{0.77} & 654 & \textbf{9} \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.6em}
+  \raggedright
+  \begin{itemize}
+    \item At equal size, \textbf{Herald-matched beats human-only} on both scales ($p<0.001$, judge)
+    \item 885 human pairs are \emph{too few}: the model overfits, writes very short proofs and sometimes loops or stops early
+    \item More data (both) helps most \emph{by the judge's standard}, which the student did not share
+    \item Fine-tuning cut token-limit hits (30 $\to$ 9) and render failures (6.7\% $\to$ 2.9\%, McNemar $p=0.09$)
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Limitations and future work}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Limitations}
+      \begin{itemize}
+        \item One human rater; 39 of 50 pairs rated (11 skipped)
+        \item \textbf{Correctness was not checked by a person}; the LLM judge failed validation, so H2 is exploratory
+        \item The judge scores the \emph{same} base outputs differently across comparisons (correctness 1.36--1.55)
+        \item Most training English is LLM-written (Herald)
+        \item Public Lean: possible pretraining contamination
+        \item One seed per condition; runs on different GPUs (L4 / A100)
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Future work}
+      \begin{itemize}
+        \item Training targets that \emph{explain} rather than translate: many more human-written proofs (textbooks, blueprints)
+        \item Train Herald-large (condition 3): separate the effect of data size from data style
+        \item A human correctness check; a second rater; a judge prompt calibrated on human ratings
+        \item Check correctness automatically: translate the English back to Lean and compile
+        \item Several seeds
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Task: translate Lean 4 proofs into English a student can follow
+    \item Data: 40k training pairs (Herald + human blueprints), leakage-checked splits, cleaned LaTeX
+    \item Model: Qwen3.5-2B (Gated DeltaNet + gated attention), LoRA on all linear layers, answer-only cross-entropy
+    \item Evaluation: pre-registered, blinded student ratings + LLM judge (both orders)
+    \item Thesis: fine-tuning makes proofs more understandable without making them less correct
+    \item \textbf{Verdict: not supported.} Fine-tuned proofs were \emph{less} understandable to the student (4.54 $\to$ 3.85, $p=0.005$; base preferred 23 to 4)
+    \item The LLM judge saw the opposite (more correct, more faithful to the Lean) but failed validation
+    \item Lesson: fine-tuning learns the \emph{style of its targets}. Mostly LLM-written, Lean-following English taught the model to translate, not to explain
+  \end{itemize}
+  \vspace{1em}
+  \centering\large Thank you. Questions?
+\end{frame}
+
+% =====================================================================
+\appendix
+\newcommand{\lean}[1]{\textcolor{orange!85!black}{\itshape #1}}
+\begin{frame}{Backup: example outputs, base vs.\ fine-tuned (1/2)}
+  \scriptsize
+  \textbf{Topology} \ (\code{continuousAt\_const\_cpow}: $a\neq0 \Rightarrow x\mapsto a^x$ is continuous on $\mathbb C$).\quad
+  Student: understandability base 5, fine-tuned 4; \textbf{preferred base}. \ \lean{Orange italics} = narrates a Lean step.\\[0.3em]
+  \tiny
+  \begin{columns}[T]
+    \begin{column}{0.4\textwidth}
+      \textbf{Base} (152 tokens)\\[0.2em]
+      \textbf{Theorem.} Let $a$ be a non-zero complex number. Then the function $f(x) = a^x$ is continuous at any point $b \in \mathbb{C}$.
+
+      \textbf{Proof.} The function $f(x) = a^x$ can be expressed as $f(x) = \exp(\log a \cdot x)$. Since the exponential function $\exp$ is continuous everywhere, and the product of continuous functions is continuous, the composition $\exp(\log a \cdot x)$ is continuous. The term $\log a$ is a constant, and the function $x \mapsto \log a \cdot x$ is continuous. Therefore, the composition is continuous at $b$. $\blacksquare$
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \textbf{Fine-tuned: both} (365 tokens)\\[0.2em]
+      \textbf{Theorem.} Continuity of Constant Exponentiation in Complex Numbers: For any complex numbers $a$ and $b$, if $a \neq 0$, then the function $f(x) = a^x$ is continuous at $b$.
+
+      \textbf{Proof.} We start by showing that the function $f(x) = a^x$ is equal to the function $g(x) = \exp(\log a \cdot x)$. \lean{To do this, we apply a single extensionality lemma, introducing $b$ as a new variable.} This reduces the goal to showing that $a^b = \exp(\log a \cdot b)$.
+
+      Next, we use the definition of the complex power function for nonzero $a$, which states that $a^b = \exp(\log a \cdot b)$. \lean{Therefore, the goal $a^b = \exp(\log a \cdot b)$ is equivalent to $\exp(\log a \cdot b) = \exp(\log a \cdot b)$, which is trivially true.}
+
+      To show that the function $f(x) = a^x$ is continuous at $b$, we use the fact that $f(x) = \exp(\log a \cdot x)$. We know that the exponential function $\exp$ is continuous at $b$, and the function $x \mapsto \log a \cdot x$ is continuous at $b$ because it is the composition of the constant function $\log a$ and the identity function $x$. Therefore, the composition $\exp(\log a \cdot x)$ is continuous at $b$.
+
+      Thus, the function $f(x) = a^x$ is continuous at $b$. This completes the proof. $\blacksquare$
+    \end{column}
+  \end{columns}
+  \vspace{0.3em}
+  \scriptsize Lean proof: \texttt{\tiny ext1 b; rw [cpow\_def\_of\_ne\_zero ha]; exact continuous\_exp.continuousAt.comp (...)}. The fine-tuned proof walks through these tactic steps; the base proof just states the idea.
+\end{frame}
+
+\begin{frame}{Backup: example outputs, base vs.\ fine-tuned (2/2)}
+  \scriptsize
+  \textbf{Algebra} \ (\code{isCyclic\_of\_card\_dvd\_prime}: if $|G|$ divides a prime $p$, then $G$ is cyclic).\quad
+  Student: understandability base 5, fine-tuned 4; \textbf{preferred base}.\\[0.3em]
+  \tiny
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \textbf{Base} (247 tokens)\\[0.2em]
+      \textbf{Theorem.} Let $\alpha$ be a finite group and let $p$ be a prime number. If the order of $\alpha$ divides $p$, then $\alpha$ is cyclic.
+
+      \textbf{Proof.} Since $p$ is prime and $p \neq 0$, the condition $|G| \mid p$ implies that $|G| = 1$ or $|G| = p$.
+
+      Case 1: $|G| = 1$. In this case, the group $\alpha$ contains only the identity element. A group with a single element is trivially cyclic, as the cyclic subgroup generated by the identity is the whole group.
+
+      Case 2: $|G| = p$. Since $p$ is prime, the only divisors of $p$ are $1$ and $p$. We have already established that $|G| = 1$ is impossible (as $p$ is prime and $p \ge 2$). Therefore, $|G| = p$. By the Fundamental Theorem of Cyclic Groups, any group of prime order is cyclic. Thus, $\alpha$ is cyclic. $\blacksquare$
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \textbf{Fine-tuned: both} (324 tokens)\\[0.2em]
+      \textbf{Theorem.} Cyclic Group if Cardinality Divides a Prime Number: For any group $\alpha$ and any prime number $p$, if the cardinality of $\alpha$ divides $p$, then $\alpha$ is a cyclic group.
+
+      \textbf{Proof.} We start by noting that the cardinality of $\alpha$ is not zero because $p$ is a prime number and $p \neq 0$. Since the cardinality of $\alpha$ divides $p$, it follows that the cardinality of $\alpha$ is also not zero. \lean{Therefore, $\alpha$ is a finite type.}
+
+      We consider two cases based on the divisibility of $p$ by the cardinality of $\alpha$:
+
+      1. \textbf{Case 1: The cardinality of $\alpha$ is 1.} If the cardinality of $\alpha$ is 1, then \lean{$\alpha$ is a subsingleton. A subsingleton group is cyclic.} Therefore, $\alpha$ is cyclic.
+
+      2. \textbf{Case 2: The cardinality of $\alpha$ is a prime number.} If the cardinality of $\alpha$ is a prime number, then \lean{$\alpha$ is a finite type. We use the fact that the cardinality of $\alpha$ is equal to the cardinality of $\alpha$ as a finite type.} Since the cardinality of $\alpha$ is a prime number, $\alpha$ is a cyclic group.
+
+      In both cases, we have shown that $\alpha$ is a cyclic group. Therefore, the theorem is proved. $\blacksquare$
+    \end{column}
+  \end{columns}
+  \vspace{0.3em}
+  \scriptsize Lean proof uses \texttt{\tiny Nat.finite\_of\_card\_ne\_zero, isCyclic\_of\_subsingleton, Fintype.ofFinite, Nat.card\_eq\_fintype\_card}. The fine-tuned proof restates them in words (``subsingleton'', ``finite type''). Note the base proof is not flawless either: it mixes $\alpha$ and $G$, and its Case 2 is muddled.
+\end{frame}
+
+\begin{frame}{Backup: hyperparameters}
+  \small\centering
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Setting & Value \\
+    \midrule
+    Base model & Qwen/Qwen3.5-2B, bf16, frozen, thinking off \\
+    LoRA & $r=16$, $\alpha=32$, dropout 0.05, all 186 linear layers \\
+    Optimizer & AdamW, peak LR $2\cdot10^{-4}$, weight decay 0, grad clip 1.0 \\
+    Schedule & 3\% linear warmup, cosine decay to 0 \\
+    Batch & micro-batch 2 $\times$ 8 accumulation = 16 \\
+    Epochs / seed & 2 / 42 \\
+    Max length & 4{,}608 tokens per example \\
+    Evaluated adapter & after the final epoch (fixed in advance) \\
+    Decoding & greedy, max 1{,}536 new tokens, same prompt for all systems \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Backup: training loss}
+  \centering
+  \includegraphics[width=0.62\textwidth]{../outputs/analysis/train_curves.pdf}\\[0.3em]
+  \small\raggedright
+  \begin{itemize}
+    \item Epoch 1 training loss is effectively held-out: every batch is new to the model
+    \item The drop at epoch 1 (both, human-only) is the model seeing examples a second time; validation loss shows whether it generalizes
+    \item Logged every step to TensorBoard (\code{runs/<condition>/}): loss, learning rate, gradient norm, tokens/s
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: where the 16.8M LoRA parameters are}
+  \small\centering
+  LoRA adds $r(d_{\text{in}}+d_{\text{out}})$ parameters per layer.\\[0.4em]
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Layer type (count) & $d_{\text{in}}\to d_{\text{out}}$ & Each & Total \\
+    \midrule
+    MLP gate / up (24 each) & 2048 $\to$ 6144 & 131{,}072 & 6{,}291{,}456 \\
+    MLP down (24) & 6144 $\to$ 2048 & 131{,}072 & 3{,}145{,}728 \\
+    GDN \code{in\_proj\_qkv} (18) & 2048 $\to$ 6144 & 131{,}072 & 2{,}359{,}296 \\
+    GDN \code{in\_proj\_z}, \code{out\_proj} (18 each) & 2048 $\to$ 2048 & 65{,}536 & 2{,}359{,}296 \\
+    GDN \code{in\_proj\_a}, \code{in\_proj\_b} (18 each) & 2048 $\to$ 16 & 33{,}024 & 1{,}188{,}864 \\
+    Attention $q$ (6) & 2048 $\to$ 4096 & 98{,}304 & 589{,}824 \\
+    Attention $k$, $v$ (6 each) & 2048 $\to$ 512 & 40{,}960 & 491{,}520 \\
+    Attention $o$ (6) & 2048 $\to$ 2048 & 65{,}536 & 393{,}216 \\
+    \midrule
+    Total (186 layers) & & & 16{,}819{,}200 \\
+    \bottomrule
+  \end{tabular}\\[0.4em]
+  Of 1.90B total parameters: 0.89\%. A standard \code{q/k/v/o}+MLP list would miss all 18 GDN layers.
+\end{frame}
+
+\begin{frame}{Backup: code map}
+  \footnotesize
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    File & Purpose \\
+    \midrule
+    \code{collect/herald.py}, \code{blueprint.py}, \code{stacks.py} & collect Lean/English pairs \\
+    \code{collect/latex.py} & clean and check LaTeX in training targets \\
+    \code{collect/similarity.py}, \code{build\_splits.py} & near-duplicate check, train/val/test splits \\
+    \code{collect/select\_eval.py}, \code{screen.py} & eval-set selection, the screening page \\
+    \code{experiment/prompt.py} & the frozen few-shot prompt \\
+    \code{experiment/train.py} & LoRA training (tokenize, pad, loss, LR schedule) \\
+    \code{experiment/generate.py} & outputs for each system and set \\
+    \code{experiment/rate.py} & blinded rating page \\
+    \code{experiment/judge.py} & LLM judge (both orders) \\
+    \code{experiment/analyze.py}, \code{render\_check.py} & statistics and automatic metrics \\
+    \code{tests/} & unit tests (collectors, training pipeline) \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,146 @@
+{
+  "collected_per_source": {
+    "blueprint:carleson": 138,
+    "blueprint:equational": 64,
+    "blueprint:flt": 94,
+    "blueprint:pfr": 177,
+    "blueprint:pnt": 576,
+    "blueprint:sphere_packing": 52,
+    "blueprint:unit_fractions": 30,
+    "herald": 44553,
+    "stacks": 283
+  },
+  "split_sizes": {
+    "train": 40381,
+    "val": 582,
+    "test_herald": 507,
+    "test_blueprint": 142,
+    "test_gold": 0,
+    "eval_human": 50,
+    "eval_llm": 240,
+    "prompt_examples": 2
+  },
+  "split_by_source": {
+    "train": {
+      "herald": 39496,
+      "blueprint:carleson": 84,
+      "blueprint:pnt": 442,
+      "stacks": 190,
+      "blueprint:flt": 77,
+      "blueprint:sphere_packing": 41,
+      "blueprint:equational": 51
+    },
+    "val": {
+      "herald": 483,
+      "blueprint:flt": 9,
+      "stacks": 21,
+      "blueprint:carleson": 13,
+      "blueprint:pnt": 46,
+      "blueprint:sphere_packing": 5,
+      "blueprint:equational": 5
+    },
+    "test_herald": {
+      "herald": 507
+    },
+    "test_blueprint": {
+      "blueprint:pfr": 142
+    },
+    "test_gold": {},
+    "eval_human": {
+      "herald": 50
+    },
+    "eval_llm": {
+      "herald": 200,
+      "competition:compfiles": 29,
+      "competition:archive": 11
+    },
+    "prompt_examples": {
+      "herald": 2
+    }
+  },
+  "english_origin": {
+    "train": {
+      "llm": 39496,
+      "human": 885
+    },
+    "val": {
+      "llm": 483,
+      "human": 99
+    },
+    "test_herald": {
+      "llm": 507
+    },
+    "test_blueprint": {
+      "human": 142
+    },
+    "test_gold": {},
+    "eval_human": {
+      "llm": 50
+    },
+    "eval_llm": {
+      "llm": 200,
+      "human": 40
+    },
+    "prompt_examples": {
+      "llm": 2
+    }
+  },
+  "dropped_bad_lean": {
+    "blueprint:unit_fractions:lean3": 30,
+    "herald:garbled": 56
+  },
+  "dropped_latex_does_not_render": {
+    "herald": 1643,
+    "stacks": 32,
+    "blueprint:pnt": 14,
+    "blueprint:carleson": 3,
+    "blueprint:flt": 7,
+    "blueprint:sphere_packing": 4
+  },
+  "leakage_removed": {
+    "exact_or_same_id": 213,
+    "near_duplicates": 167,
+    "near_dup_threshold": 0.4
+  },
+  "nearest_train_similarity": {
+    "test_herald": {
+      "median": 0.143,
+      "max": 0.397
+    },
+    "test_blueprint": {
+      "median": 0.045,
+      "max": 0.143
+    },
+    "eval_human": {
+      "median": 0.163,
+      "max": 0.354
+    },
+    "eval_llm": {
+      "median": 0.116,
+      "max": 0.389
+    },
+    "prompt_examples": {
+      "median": 0.117,
+      "max": 0.128
+    }
+  },
+  "args": {
+    "raw": "data/raw",
+    "manual": "data/manual",
+    "eval_dir": "data/eval",
+    "prompt_examples": "prompts/examples.md",
+    "near_dup_threshold": 0.4,
+    "out": "data/processed",
+    "heldout_blueprints": [
+      "pfr",
+      "unit_fractions"
+    ],
+    "herald_val": 500,
+    "herald_test": 500,
+    "max_lean_chars": 4000,
+    "max_english_chars": 3000,
+    "min_english_chars": 40,
+    "include_example_gold": false,
+    "seed": 42
+  }
+}

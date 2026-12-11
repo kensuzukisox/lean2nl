@@ -1,0 +1,35 @@
+[project]
+name = "lean2nl"
+version = "0.1.0"
+description = "Fine-tuning Qwen3.5-2B (LoRA) to translate Lean 4 proofs into readable English proofs (COMP 395-2 final project)"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    # model + fine-tuning (pinned: base and fine-tuned outputs must come from the same versions)
+    "torch==2.13.0",
+    "transformers==5.20.2",
+    "peft>=0.17",
+    "accelerate>=1.10",
+    # data
+    "datasets>=2.19",
+    "huggingface-hub>=0.34",
+    "numpy>=2.0",
+    "scipy>=1.13",
+    # experiment tracking (course requirement)
+    "tensorboard>=2.18",
+    "mini-racer>=0.14.1",
+    "matplotlib>=3.11.2",
+]
+
+[project.optional-dependencies]
+# fast GPU kernels for the Gated DeltaNet layers (training on an NVIDIA GPU: `uv sync --extra cuda`).
+# Without them transformers falls back to a correct but much slower PyTorch version.
+cuda = [
+    "flash-linear-attention>=0.4; sys_platform == 'linux'",
+]
+
+[dependency-groups]
+dev = ["pytest>=7"]
+
+[tool.uv]
+package = false

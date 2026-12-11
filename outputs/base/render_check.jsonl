@@ -1,0 +1,432 @@
+{"id": "herald:35682", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:35295", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:2258", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:2256", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:35282", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:353", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:14167", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:2248", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:35365", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:17455", "set": "eval_human", "renders": false, "problems": ["unclosed math delimiter"], "hit_token_limit": true}
+{"id": "herald:21383", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:41093", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:24202", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:30951", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:1541", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:5752", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:1537", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:27006", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:22577", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:22540", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:43086", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:36343", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:37967", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:32897", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:15854", "set": "eval_human", "renders": false, "problems": ["unclosed math delimiter"], "hit_token_limit": true}
+{"id": "herald:12572", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:36194", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:10525", "set": "eval_human", "renders": false, "problems": ["unclosed math delimiter"], "hit_token_limit": true}
+{"id": "herald:43030", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:12574", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:2995", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:36028", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:19361", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:32042", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:2974", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:2983", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:31355", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:43039", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:34654", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:31361", "set": "eval_human", "renders": false, "problems": ["KaTeX: KaTeX parse error: Double subscript at position 13: f(x) = x_1^x_̲2", "KaTeX: KaTeX parse error: Double subscript at position 13: f(x) = x_1^x_̲2"], "hit_token_limit": false}
+{"id": "herald:43841", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:31827", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:27467", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:31795", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:29097", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:14821", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "herald:1747", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:43861", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:13131", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "herald:9004", "set": "eval_human", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:1656", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:23106", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:36769", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:30539", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:12514", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:19846", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:7205", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:29720", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:12397", "set": "eval_llm", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\cdot", "command outside math: \\cdot", "command outside math: \\cdot", "command outside math: \\frac", "command outside math: \\cdot"], "hit_token_limit": true}
+{"id": "herald:10012", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:23154", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:38067", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:33416", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:21004", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:28129", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:2118", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:3630", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:13384", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:41357", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:37498", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:7161", "set": "eval_llm", "renders": false, "problems": ["unclosed math delimiter"], "hit_token_limit": true}
+{"id": "herald:2844", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "herald:32726", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:16974", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:44436", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:11979", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:11396", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:9576", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:20295", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:18811", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:11206", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:41005", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:36278", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:37568", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:39995", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:11686", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:24432", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:1567", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:29726", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:26321", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:1042", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:2150", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:43414", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:8840", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "herald:34498", "set": "eval_llm", "renders": false, "problems": ["KaTeX: KaTeX parse error: Undefined control sequence: \\tl at position 1: \\̲t̲l̲", "KaTeX: KaTeX parse error: Undefined control sequence: \\tl at position 1: \\̲t̲l̲", "KaTeX: KaTeX parse error: Undefined control sequence: \\tl at position 1: \\̲t̲l̲", "KaTeX: KaTeX parse error: Undefined control sequence: \\tl at position 1: \\̲t̲l̲", "KaTeX: KaTeX parse error: Undefined control sequence: \\tl at position 1: \\̲t̲l̲", "KaTeX: KaTeX parse error: Undefined control sequence: \\tl at position 1: \\̲t̲l̲"], "hit_token_limit": false}
+{"id": "herald:19647", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:33995", "set": "eval_llm", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\text"], "hit_token_limit": true}
+{"id": "herald:40808", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:22668", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:13322", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:19024", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:15239", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:31110", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:41943", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:8616", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:9440", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:43390", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:12525", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:11881", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:40869", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:41222", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "herald:11866", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:3059", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:32180", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:40674", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:26445", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "herald:5149", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:11539", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:19718", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:9153", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:20947", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:1358", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:41118", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:5649", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:41312", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:7105", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:36797", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:39411", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:27734", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:15733", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "herald:34360", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:37044", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:24904", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:5215", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:9489", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:40119", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:10401", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:9431", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:33236", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:34518", "set": "eval_llm", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\cdot"], "hit_token_limit": true}
+{"id": "herald:41461", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:13294", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:31114", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:42150", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:8647", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:10372", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:30067", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:22270", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:34163", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:691", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:11605", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:31909", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:26083", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:22429", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:22251", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:38927", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:11033", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:27738", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:8462", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:26418", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:39218", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:23524", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:8595", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:27557", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:35865", "set": "eval_llm", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\le"], "hit_token_limit": true}
+{"id": "herald:21360", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:34528", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:6041", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:24497", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:30098", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:36984", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:17647", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:38923", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:39080", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:17066", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:43278", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:41017", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:9324", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:6421", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:11801", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:33744", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:4467", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:23371", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:12261", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:19208", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:36842", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "herald:23773", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:12152", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:27720", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:23881", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:33151", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:32523", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:30414", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:32091", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:38318", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:13552", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:30740", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:15521", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:17303", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:35408", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:21976", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:21364", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:44224", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:43713", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:42624", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:9002", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:40391", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:19778", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:43630", "set": "eval_llm", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\det", "command outside math: \\text"], "hit_token_limit": true}
+{"id": "herald:36763", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:33428", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:1959", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:27356", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:9016", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "herald:7287", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:21166", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:2319", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:37394", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:38518", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:33404", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "herald:29394", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:40143", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:16127", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:19624", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:33468", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:24357", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "herald:12535", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:6265", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:32116", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:11136", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:13940", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:14176", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:20033", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:37541", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:32864", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:22941", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:40095", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:40823", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:33389", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:15679", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:18999", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:10641", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:22311", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:14776", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:36020", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:39332", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:34875", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:2143", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:21627", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "herald:39492", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Imo1972P4", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Singapore2019P2", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:archive:Imo1997Q3", "set": "eval_llm", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\frac"], "hit_token_limit": true}
+{"id": "competition:compfiles:Usa1975P2", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "competition:compfiles:Usa1973P4", "set": "eval_llm", "renders": false, "problems": ["unclosed math delimiter"], "hit_token_limit": true}
+{"id": "competition:archive:Imo2011Q3", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:archive:Imo1960Q2", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "competition:compfiles:Usa1974P2", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Usa2017P6", "set": "eval_llm", "renders": false, "problems": ["unclosed math delimiter"], "hit_token_limit": true}
+{"id": "competition:compfiles:Russia1998P42", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Singapore2019P11", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "competition:compfiles:Imo1999P6", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "competition:archive:Imo1986Q5", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Imo1968P2", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Imo2020P2", "set": "eval_llm", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\begin", "command outside math: \\le"], "hit_token_limit": true}
+{"id": "competition:compfiles:Usa1974P1", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Russia1995P10", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Imo1972P3", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Imo1975P1", "set": "eval_llm", "renders": false, "problems": ["unclosed math delimiter"], "hit_token_limit": true}
+{"id": "competition:compfiles:Canada1998P3", "set": "eval_llm", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\frac", "command outside math: \\sum", "command outside math: \\frac", "command outside math: \\frac", "command outside math: \\sum", "command outside math: \\frac", "command outside math: \\frac"], "hit_token_limit": true}
+{"id": "competition:compfiles:Imo1977P6", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Usa1980P1", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Usa1979P1", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Bulgaria1998P8", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:archive:Imo1964Q1", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Usa1994P1", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Singapore2019P7", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:archive:Imo2011Q5", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "competition:archive:Imo1963Q5", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Usa1993P1", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Imo1979P5", "set": "eval_llm", "renders": false, "problems": ["unclosed math delimiter"], "hit_token_limit": true}
+{"id": "competition:compfiles:Imo1959P3", "set": "eval_llm", "renders": false, "problems": ["unclosed math delimiter"], "hit_token_limit": true}
+{"id": "competition:archive:Imo1960Q1", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Usa1978P1", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Imo1987P4", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:archive:Imo1962Q4", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Usa1983P1", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "competition:archive:Imo1959Q1", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "competition:compfiles:Usa1972P1", "set": "eval_llm", "renders": false, "problems": ["unclosed math delimiter", "KaTeX: KaTeX parse error: Expected '\\right', got 'EOF' at end of input: …e{lcm}(c, a)).\n", "KaTeX: KaTeX parse error: Expected '\\right', got 'EOF' at end of input: …p(\\gcd(c, a)).\n", "command outside math: \\cdot", "command outside math: \\cdot", "command outside math: \\cdot"], "hit_token_limit": true}
+{"id": "competition:archive:Imo2001Q3", "set": "eval_llm", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:sym-group", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:zero-large", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\mathbb"], "hit_token_limit": true}
+{"id": "blueprint:pfr:sym-zero", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:lem:100pc-self", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:lem:100pc", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:gdual", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:gcount", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:gslice", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter"], "hit_token_limit": true}
+{"id": "blueprint:pfr:approx-hom-pfr-no-const", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\ge", "command outside math: \\frac", "command outside math: \\frac"], "hit_token_limit": true}
+{"id": "blueprint:pfr:sumset-lower-gen-cond", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\text", "command outside math: \\ge", "command outside math: \\max", "command outside math: \\cdot", "command outside math: \\max", "command outside math: \\mid", "command outside math: \\mu", "command outside math: \\mid", "command outside math: \\mu", "command outside math: \\ge", "command outside math: \\max", "command outside math: \\cdot", "command outside math: \\max", "command outside math: \\mid", "command outside math: \\mu", "command outside math: \\mid", "command outside math: \\mu", "command outside math: \\ge", "command outside math: \\max", "command outside math: \\cdot", "command outside math: \\max", "command outside math: \\mid", "command outside math: \\mu", "command outside math: \\mid", "command outside math: \\mu", "command outside math: \\ge", "command outside math: \\max", "command outside math: \\cdot", "command outside math: \\max", "command outside math: \\mid", "command outside math: \\mu", "command outside math: \\mid", "command outside math: \\mu", "command outside math: \\ge", "command outside math: \\max", "command outside math: \\cdot", "command outside math: \\max"], "hit_token_limit": true}
+{"id": "blueprint:pfr:copy-ent", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:dist-zero", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\begin", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\int", "command outside math: \\log", "command outside math: \\left", "command outside math: \\frac", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\text", "command outside math: \\cdot", "command outside math: \\frac", "command outside math: \\mu", "command outside math: \\text", "command outside math: \\mu", "command outside math: \\right", "command outside math: \\mu", "command outside math: \\int", "command outside math: \\log", "command outside math: \\frac", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\text"], "hit_token_limit": true}
+{"id": "blueprint:pfr:ruz-copy", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:ruz-indep", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\begin", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu"], "hit_token_limit": true}
+{"id": "blueprint:pfr:ruzsa-symm", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:ruzsa-diff", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:ruzsa-growth", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:ruzsa-nonneg", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:ruzsa-triangle", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:kv", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:cond-dist-fact", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:first-useful", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:second-useful", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\mathbb"], "hit_token_limit": true}
+{"id": "blueprint:pfr:relabeled-entropy", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:jensen-bound", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:unif-exist", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:uniform-entropy", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:entropy-comm", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:relabeled-entropy-cond", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:chain-rule", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:conditional-chain-rule", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:alternative-mutual", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:mutual-nonneg", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\sum", "command outside math: \\in", "command outside math: \\sum", "command outside math: \\in"], "hit_token_limit": true}
+{"id": "blueprint:pfr:subadditive", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:cond-reduce", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:submodularity", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:alt-submodularity", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:vanish-entropy", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:add-entropy", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:conditional-mutual-alt", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:conditional-nonneg", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:conditional-vanish", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:cond-trial-ent", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:tau-copy", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:tau-min", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\tau", "command outside math: \\tau", "command outside math: \\mu", "command outside math: \\times", "command outside math: \\mu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\times", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu", "command outside math: \\tau", "command outside math: \\nu", "command outside math: \\nu"], "hit_token_limit": true}
+{"id": "blueprint:pfr:distance-lower", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:cond-distance-lower", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\begin", "command outside math: \\text", "command outside math: \\sum"], "hit_token_limit": true}
+{"id": "blueprint:pfr:first-fibre", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter"], "hit_token_limit": true}
+{"id": "blueprint:pfr:first-dist-sum", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:first-cond", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:first-upper", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\mathbb", "command outside math: \\min", "command outside math: \\leq", "command outside math: \\mathbb", "command outside math: \\quad", "command outside math: \\text", "command outside math: \\quad", "command outside math: \\mathbb", "command outside math: \\min", "command outside math: \\leq", "command outside math: \\mathbb"], "hit_token_limit": true}
+{"id": "blueprint:pfr:first-estimate", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:foursum-bound", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "blueprint:pfr:dist-sums", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:second-estimate-aux", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:second-estimate", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\leq", "command outside math: \\mid"], "hit_token_limit": true}
+{"id": "blueprint:pfr:symm-lemma", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:uvw-s", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter"], "hit_token_limit": true}
+{"id": "blueprint:pfr:key-ident", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:construct-good", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:de-prop", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:entropy-pfr", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:fibring-ident", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\pi", "command outside math: \\circ", "command outside math: \\mu", "command outside math: \\pi", "command outside math: \\circ", "command outside math: \\mu", "command outside math: \\mid", "command outside math: \\mu", "command outside math: \\mid", "command outside math: \\mu", "command outside math: \\mid", "command outside math: \\mu"], "hit_token_limit": true}
+{"id": "blueprint:pfr:fibring-ineq", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:cor-fibre", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\mu"], "hit_token_limit": true}
+{"id": "blueprint:pfr:kl-div-copy", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:Gibbs", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:Gibbs-converse", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:kl-div-convex", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\text", "command outside math: \\mu"], "hit_token_limit": true}
+{"id": "blueprint:pfr:kl-div-inj", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:kl-sums", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:kl-cond", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\begin", "command outside math: \\mathrm", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\sum", "command outside math: \\in", "command outside math: \\mu", "command outside math: \\log", "command outside math: \\frac", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\sum", "command outside math: \\in", "command outside math: \\mu", "command outside math: \\log", "command outside math: \\frac", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\quad", "command outside math: \\text", "command outside math: \\mu", "command outside math: \\text", "command outside math: \\mu", "command outside math: \\text", "command outside math: \\sum", "command outside math: \\in", "command outside math: \\mu", "command outside math: \\log", "command outside math: \\frac", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\quad", "command outside math: \\text", "command outside math: \\mu", "command outside math: \\text", "command outside math: \\sum", "command outside math: \\in", "command outside math: \\mu", "command outside math: \\log", "command outside math: \\frac", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\quad", "command outside math: \\text", "command outside math: \\mu", "command outside math: \\text", "command outside math: \\sum", "command outside math: \\in", "command outside math: \\mu", "command outside math: \\log", "command outside math: \\frac", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\quad", "command outside math: \\text", "command outside math: \\mu", "command outside math: \\text", "command outside math: \\sum", "command outside math: \\in", "command outside math: \\mu", "command outside math: \\log", "command outside math: \\frac", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\quad", "command outside math: \\text", "command outside math: \\mu", "command outside math: \\text", "command outside math: \\sum", "command outside math: \\in", "command outside math: \\mu", "command outside math: \\log", "command outside math: \\frac", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\quad", "command outside math: \\text", "command outside math: \\mu", "command outside math: \\text", "command outside math: \\sum", "command outside math: \\in", "command outside math: \\mu", "command outside math: \\log", "command outside math: \\frac", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\quad", "command outside math: \\text", "command outside math: \\mu", "command outside math: \\text", "command outside math: \\sum", "command outside math: \\in", "command outside math: \\mu", "command outside math: \\log", "command outside math: \\frac", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\quad", "command outside math: \\text", "command outside math: \\mu", "command outside math: \\text", "command outside math: \\sum", "command outside math: \\in", "command outside math: \\mu", "command outside math: \\log", "command outside math: \\frac", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\quad", "command outside math: \\text", "command outside math: \\mu", "command outside math: \\text", "command outside math: \\sum", "command outside math: \\in", "command outside math: \\mu", "command outside math: \\log", "command outside math: \\frac", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\quad", "command outside math: \\text", "command outside math: \\mu", "command outside math: \\text", "command outside math: \\sum", "command outside math: \\in", "command outside math: \\mu", "command outside math: \\log", "command outside math: \\frac", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\quad", "command outside math: \\text", "command outside math: \\mu", "command outside math: \\text", "command outside math: \\sum", "command outside math: \\in", "command outside math: \\mu", "command outside math: \\log", "command outside math: \\frac", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\quad", "command outside math: \\text", "command outside math: \\mu", "command outside math: \\text", "command outside math: \\sum", "command outside math: \\in", "command outside math: \\mu", "command outside math: \\log", "command outside math: \\frac", "command outside math: \\mu", "command outside math: \\mu", "command outside math: \\quad", "command outside math: \\text", "command outside math: \\mu", "command outside math: \\text", "command outside math: \\sum", "command outside math: \\in", "command outside math: \\mu", "command outside math: \\log", "command outside math: \\frac", "command outside math: \\mu"], "hit_token_limit": true}
+{"id": "blueprint:pfr:Conditional-Gibbs", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:rhominus-subgroup", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:rhoplus-subgroup", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:rho-subgroup", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:rho-invariant", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:rho-cts", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:rho-sums", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:rho-cond-invariant", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:rho-cond-relabeled", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:rho-cond", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:rho-sums-sym", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:rho-cond-sym", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:phi-min-exist", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:phi-first-estimate", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:I1-I2-diff", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:phi-second-estimate", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:rho-BSG-triplet", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\leq", "command outside math: \\rho"], "hit_token_limit": true}
+{"id": "blueprint:pfr:rho-BSG-triplet-symmetrized", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\leq", "command outside math: \\frac", "command outside math: \\eta", "command outside math: \\left", "command outside math: \\rho", "command outside math: \\rho", "command outside math: \\rho", "command outside math: \\rho", "command outside math: \\rho", "command outside math: \\rho", "command outside math: \\rho"], "hit_token_limit": true}
+{"id": "blueprint:pfr:rho-increase", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\mid"], "hit_token_limit": true}
+{"id": "blueprint:pfr:rho-increase-symmetrized", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\begin", "command outside math: \\left", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\right", "command outside math: \\left", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\right", "command outside math: \\left", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\right", "command outside math: \\cdot", "command outside math: \\frac", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\cdot", "command outside math: \\frac", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid", "command outside math: \\rho", "command outside math: \\mid"], "hit_token_limit": true}
+{"id": "blueprint:pfr:phi-minimizer-zero-distance", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:pfr-rho", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:pfr-9-aux", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter"], "hit_token_limit": true}
+{"id": "blueprint:pfr:pfr-9-aux'", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:hb-thm", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:goursat", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:construct-good-prelim-improv", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\leq", "command outside math: \\cdot", "command outside math: \\cdot", "command outside math: \\eta", "command outside math: \\cdot"], "hit_token_limit": true}
+{"id": "blueprint:pfr:construct-good-improv", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "KaTeX: KaTeX parse error: Double subscript at position 73: …g(\n\\big(d[p.X_0_̲1 \\# T_1] - d[p…", "KaTeX: KaTeX parse error: Double subscript at position 8: d[p.X_0_̲1 \\# T_i] - d[p…", "KaTeX: KaTeX parse error: Double subscript at position 8: d[p.X_0_̲2 \\# T_i] - d[p…", "KaTeX: KaTeX parse error: Double subscript at position 9: \nd[p.X_0_̲1 \\# T_1] - d[p…", "KaTeX: KaTeX parse error: Double subscript at position 40: …^3 \\big(d[p.X_0_̲1 \\# T_i] - d[p…", "KaTeX: KaTeX parse error: Double subscript at position 8: d[p.X_0_̲1 \\# X_1] = d[p…", "KaTeX: KaTeX parse error: Double subscript at position 8: d[p.X_0_̲2 \\# X_1] = d[p…", "KaTeX: KaTeX parse error: Double subscript at position 40: …^3 \\big(d[p.X_0_̲1 \\# T_i] - d[p…", "command outside math: \\sum", "command outside math: \\sum", "command outside math: \\big"], "hit_token_limit": true}
+{"id": "blueprint:pfr:averaged-construct-good", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\sum", "command outside math: \\in", "command outside math: \\sum", "command outside math: \\in"], "hit_token_limit": true}
+{"id": "blueprint:pfr:gen-ineq", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:de-prop-improv", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:entropy-pfr-improv", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:log-sum", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:converse-log-sum", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:data-process-single", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:data-process-unc-one", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:data-process-unc", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:data-process", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:klm-1", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:klm-3", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\phi", "command outside math: \\mu", "command outside math: \\phi", "command outside math: \\phi", "command outside math: \\mu", "command outside math: \\leq", "command outside math: \\left", "command outside math: \\frac", "command outside math: \\phi", "command outside math: \\mu", "command outside math: \\frac", "command outside math: \\phi", "command outside math: \\mu", "command outside math: \\right", "command outside math: \\frac"], "hit_token_limit": true}
+{"id": "blueprint:pfr:compare-sums", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter"], "hit_token_limit": true}
+{"id": "blueprint:pfr:sum-dilate-I", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter"], "hit_token_limit": true}
+{"id": "blueprint:pfr:multidist-copy", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:multidist-indep", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:multidist-nonneg", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:multidist-perm", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:multidist-ruzsa-I", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:multidist-ruzsa-II", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:multidist-ruzsa-III", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:multi-zero", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:tau-min-exist-multi", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:tau-ref", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:multidist-lower", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:cond-multidist-alt", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "blueprint:pfr:cond-multidist-nonneg", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:cond-multidist-lower", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\sum", "command outside math: \\in", "command outside math: \\Omega", "command outside math: \\sum", "command outside math: \\in", "command outside math: \\Omega"], "hit_token_limit": true}
+{"id": "blueprint:pfr:cond-multidist-lower-II", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\int", "command outside math: \\Omega", "command outside math: \\Omega", "command outside math: \\Omega", "command outside math: \\text", "command outside math: \\int"], "hit_token_limit": true}
+{"id": "blueprint:pfr:multidist-chain-rule", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": true}
+{"id": "blueprint:pfr:Zero-sum", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:ent-w", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:ent-z2", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\leq"], "hit_token_limit": true}
+{"id": "blueprint:pfr:mutual-w-z2", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:xi-z2-w-dist", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:main-entropy", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter"], "hit_token_limit": true}
+{"id": "blueprint:pfr:torsion-dist-shrinking", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:app-ent-pfr", "set": "test_blueprint", "renders": false, "problems": ["unclosed math delimiter", "command outside math: \\text", "command outside math: \\langle", "command outside math: \\mu", "command outside math: \\rangle", "command outside math: \\frac", "command outside math: \\alpha", "command outside math: \\cdot", "command outside math: \\text", "command outside math: \\mu", "command outside math: \\text"], "hit_token_limit": true}
+{"id": "blueprint:pfr:pfr-projection", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:weak-pfr-symm", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:weak-pfr-int", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}
+{"id": "blueprint:pfr:weak-pfr-int-sumset", "set": "test_blueprint", "renders": true, "problems": [], "hit_token_limit": false}

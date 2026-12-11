@@ -1,0 +1,284 @@
+{
+ "system_vs": [
+  "base",
+  "both"
+ ],
+ "seed": 42,
+ "key": {
+  "calibration-01": {
+   "id": "herald:16885",
+   "A": "both",
+   "B": "base"
+  },
+  "calibration-02": {
+   "id": "herald:11372",
+   "A": "base",
+   "B": "both"
+  },
+  "calibration-03": {
+   "id": "herald:23437",
+   "A": "base",
+   "B": "both"
+  },
+  "calibration-04": {
+   "id": "herald:23073",
+   "A": "base",
+   "B": "both"
+  },
+  "calibration-05": {
+   "id": "herald:31801",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-06": {
+   "id": "herald:34654",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-07": {
+   "id": "herald:32897",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-08": {
+   "id": "herald:5752",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-09": {
+   "id": "herald:41093",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-10": {
+   "id": "herald:1537",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-11": {
+   "id": "herald:43086",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-12": {
+   "id": "herald:27006",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-13": {
+   "id": "herald:2248",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-14": {
+   "id": "herald:32042",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-15": {
+   "id": "herald:22540",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-16": {
+   "id": "herald:17455",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-17": {
+   "id": "herald:31355",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-18": {
+   "id": "herald:36028",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-19": {
+   "id": "herald:14821",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-20": {
+   "id": "herald:2995",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-21": {
+   "id": "herald:9004",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-22": {
+   "id": "herald:2256",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-23": {
+   "id": "herald:36343",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-24": {
+   "id": "herald:14167",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-25": {
+   "id": "herald:35282",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-26": {
+   "id": "herald:12574",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-27": {
+   "id": "herald:21383",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-28": {
+   "id": "herald:43841",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-29": {
+   "id": "herald:37967",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-30": {
+   "id": "herald:31827",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-31": {
+   "id": "herald:15854",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-32": {
+   "id": "herald:35682",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-33": {
+   "id": "herald:29097",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-34": {
+   "id": "herald:12572",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-35": {
+   "id": "herald:35365",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-36": {
+   "id": "herald:22577",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-37": {
+   "id": "herald:43030",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-38": {
+   "id": "herald:31361",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-39": {
+   "id": "herald:36194",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-40": {
+   "id": "herald:13131",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-41": {
+   "id": "herald:24202",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-42": {
+   "id": "herald:2983",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-43": {
+   "id": "herald:27467",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-44": {
+   "id": "herald:19361",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-45": {
+   "id": "herald:1541",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-46": {
+   "id": "herald:30951",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-47": {
+   "id": "herald:1747",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-48": {
+   "id": "herald:35295",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-49": {
+   "id": "herald:2258",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-50": {
+   "id": "herald:10525",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-51": {
+   "id": "herald:43039",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-52": {
+   "id": "herald:353",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-53": {
+   "id": "herald:2974",
+   "A": "both",
+   "B": "base"
+  },
+  "eval-54": {
+   "id": "herald:43861",
+   "A": "base",
+   "B": "both"
+  },
+  "eval-55": {
+   "id": "herald:31795",
+   "A": "base",
+   "B": "both"
+  }
+ }
+}

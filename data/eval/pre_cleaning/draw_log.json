@@ -1,0 +1,97 @@
+{
+  "seed": 42,
+  "per_domain": 10,
+  "domains": {
+    "algebra": {
+      "screened": 55,
+      "approved": 12,
+      "drawn": 10,
+      "drawn_ids": [
+        "c008",
+        "c135",
+        "c167",
+        "c286",
+        "c188",
+        "c251",
+        "c035",
+        "c108",
+        "c129",
+        "c094"
+      ]
+    },
+    "real_analysis": {
+      "screened": 40,
+      "approved": 22,
+      "drawn": 10,
+      "drawn_ids": [
+        "c140",
+        "c142",
+        "c016",
+        "c089",
+        "c051",
+        "c061",
+        "c044",
+        "c075",
+        "c132",
+        "c203"
+      ]
+    },
+    "complex_analysis": {
+      "screened": 40,
+      "approved": 26,
+      "drawn": 10,
+      "drawn_ids": [
+        "c173",
+        "c223",
+        "c116",
+        "c001",
+        "c159",
+        "c199",
+        "c065",
+        "c226",
+        "c234",
+        "c143"
+      ]
+    },
+    "topology": {
+      "screened": 60,
+      "approved": 13,
+      "drawn": 10,
+      "drawn_ids": [
+        "c097",
+        "c227",
+        "c299",
+        "c127",
+        "c007",
+        "c080",
+        "c268",
+        "c293",
+        "c265",
+        "c133"
+      ]
+    },
+    "linear_algebra": {
+      "screened": 70,
+      "approved": 11,
+      "drawn": 10,
+      "drawn_ids": [
+        "c174",
+        "c294",
+        "c305",
+        "c248",
+        "c264",
+        "c285",
+        "c211",
+        "c184",
+        "c269",
+        "c271"
+      ]
+    }
+  },
+  "llm_pool": {
+    "size": 200,
+    "namespaces": 127,
+    "max_per_namespace": 10,
+    "competition": 40
+  }
+}

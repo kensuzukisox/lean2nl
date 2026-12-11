@@ -1,0 +1,16 @@
+{
+  "run": "both",
+  "model": "Qwen/Qwen3.5-2B",
+  "adapter": "checkpoints/both/epoch2",
+  "prompt_fingerprint": "5b85ba407e11",
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 1536,
+    "enable_thinking": false
+  },
+  "dtype": "bfloat16",
+  "device": "mps",
+  "machine": "macOS-26.6.2-arm64-arm-64bit",
+  "torch": "2.13.0",
+  "transformers": "5.20.2"
+}

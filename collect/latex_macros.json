@@ -1,0 +1,673 @@
+{
+ "blueprint:flt": {
+  "\\A": [
+   0,
+   "\\mathbb{A}"
+  ],
+  "\\Aut": [
+   0,
+   "\\operatorname{Aut}"
+  ],
+  "\\F": [
+   0,
+   "\\mathbb{F}"
+  ],
+  "\\Frob": [
+   0,
+   "\\operatorname{Frob}"
+  ],
+  "\\GK": [
+   0,
+   "\\Gal(K^{\\sep}/K)"
+  ],
+  "\\GL": [
+   0,
+   "\\operatorname{GL}"
+  ],
+  "\\GN": [
+   0,
+   "\\Gal(\\overline{N}/N)"
+  ],
+  "\\GQ": [
+   0,
+   "\\Gal(\\Qbar/\\Q)"
+  ],
+  "\\GQl": [
+   0,
+   "\\Gal(\\Qlbar/\\Ql)"
+  ],
+  "\\GQp": [
+   0,
+   "\\Gal(\\Qpbar/\\Qp)"
+  ],
+  "\\Gal": [
+   0,
+   "\\operatorname{Gal}"
+  ],
+  "\\Hom": [
+   0,
+   "\\operatorname{Hom}"
+  ],
+  "\\Kbar": [
+   0,
+   "\\overline{K}"
+  ],
+  "\\N": [
+   0,
+   "\\mathbb{N}"
+  ],
+  "\\PGL": [
+   0,
+   "\\operatorname{PGL}"
+  ],
+  "\\PSL": [
+   0,
+   "\\operatorname{PSL}"
+  ],
+  "\\Q": [
+   0,
+   "\\mathbb{Q}"
+  ],
+  "\\Qbar": [
+   0,
+   "\\overline{\\Q}"
+  ],
+  "\\Qhat": [
+   0,
+   "\\widehat{\\Q}"
+  ],
+  "\\Ql": [
+   0,
+   "\\mathbb{Q}_\\ell"
+  ],
+  "\\Qlbar": [
+   0,
+   "\\overline{\\Q}_\\ell"
+  ],
+  "\\Qp": [
+   0,
+   "\\mathbb{Q}_p"
+  ],
+  "\\Qpbar": [
+   0,
+   "\\overline{\\Q}_p"
+  ],
+  "\\R": [
+   0,
+   "\\mathbb{R}"
+  ],
+  "\\SL": [
+   0,
+   "\\operatorname{SL}"
+  ],
+  "\\Spec": [
+   0,
+   "\\operatorname{Spec}"
+  ],
+  "\\Z": [
+   0,
+   "\\mathbb{Z}"
+  ],
+  "\\Zhat": [
+   0,
+   "\\widehat{\\Z}"
+  ],
+  "\\ab": [
+   0,
+   "\\operatorname{ab}"
+  ],
+  "\\avoid": [
+   0,
+   "\\operatorname{avoid}"
+  ],
+  "\\bbC": [
+   0,
+   "\\mathbb{C}"
+  ],
+  "\\bbH": [
+   0,
+   "\\mathbb{H}"
+  ],
+  "\\calO": [
+   0,
+   "\\mathcal{O}"
+  ],
+  "\\calOhat": [
+   0,
+   "\\widehat{\\calO}"
+  ],
+  "\\m": [
+   0,
+   "\\mathfrak{m}"
+  ],
+  "\\p": [
+   0,
+   "{\\mathfrak{p}}"
+  ],
+  "\\rhobar": [
+   0,
+   "\\overline{\\rho}"
+  ],
+  "\\sep": [
+   0,
+   "\\operatorname{sep}"
+  ],
+  "\\tr": [
+   0,
+   "\\operatorname{tr}"
+  ]
+ },
+ "blueprint:carleson": {
+  "\\AD": [
+   0,
+   "{\\bf s}"
+  ],
+  "\\C": [
+   0,
+   "{\\mathbb{C}}"
+  ],
+  "\\Lip": [
+   0,
+   "\\operatorname{Lip}"
+  ],
+  "\\Mf": [
+   0,
+   "{\\Theta}"
+  ],
+  "\\N": [
+   0,
+   "{\\mathbb{N}}"
+  ],
+  "\\Q": [
+   0,
+   "{\\mathbb{Q}}"
+  ],
+  "\\R": [
+   0,
+   "{\\mathbb{R}}"
+  ],
+  "\\Z": [
+   0,
+   "{\\mathbb{Z}}"
+  ],
+  "\\bd": [
+   0,
+   "\\operatorname{bd}"
+  ],
+  "\\borel": [
+   0,
+   "{\\mathcal{E}}"
+  ],
+  "\\borelb": [
+   0,
+   "{\\mathcal{G}}"
+  ],
+  "\\ch": [
+   0,
+   "\\operatorname{ch}"
+  ],
+  "\\dens": [
+   0,
+   "\\operatorname{dens}"
+  ],
+  "\\esssup": [
+   0,
+   "\\operatorname{ess\\,sup}"
+  ],
+  "\\fC": [
+   0,
+   "{\\mathfrak C}"
+  ],
+  "\\fL": [
+   0,
+   "{\\mathfrak L}"
+  ],
+  "\\fP": [
+   0,
+   "{\\mathfrak P}"
+  ],
+  "\\fQ": [
+   0,
+   "{\\mathfrak Q}"
+  ],
+  "\\fT": [
+   0,
+   "{\\mathfrak T}"
+  ],
+  "\\fU": [
+   0,
+   "{\\mathfrak U}"
+  ],
+  "\\fc": [
+   0,
+   "{\\Omega}"
+  ],
+  "\\fcc": [
+   0,
+   "{\\mathcal{Q}}"
+  ],
+  "\\fp": [
+   0,
+   "{\\mathfrak p}"
+  ],
+  "\\fq": [
+   0,
+   "{\\mathfrak q}"
+  ],
+  "\\fu": [
+   0,
+   "{\\mathfrak u}"
+  ],
+  "\\fv": [
+   0,
+   "{\\mathfrak v}"
+  ],
+  "\\im": [
+   0,
+   "\\operatorname{im}"
+  ],
+  "\\mfa": [
+   0,
+   "{\\vartheta}"
+  ],
+  "\\mfb": [
+   0,
+   "{\\theta}"
+  ],
+  "\\pc": [
+   0,
+   "{\\mathrm{c}}"
+  ],
+  "\\ps": [
+   0,
+   "{\\mathrm{s}}"
+  ],
+  "\\scI": [
+   0,
+   "{\\mathcal{I}}"
+  ],
+  "\\supp": [
+   0,
+   "\\operatorname{supp}"
+  ],
+  "\\tQ": [
+   0,
+   "{Q}"
+  ],
+  "\\tp": [
+   0,
+   "\\operatorname{top}"
+  ]
+ },
+ "blueprint:pnt": {
+  "\\C": [
+   0,
+   "\\mathbb{C}"
+  ],
+  "\\Li": [
+   0,
+   "\\operatorname{Li}"
+  ],
+  "\\N": [
+   0,
+   "\\mathbb{N}"
+  ],
+  "\\Q": [
+   0,
+   "\\mathbb{Q}"
+  ],
+  "\\R": [
+   0,
+   "\\mathbb{R}"
+  ],
+  "\\Z": [
+   0,
+   "\\mathbb{Z}"
+  ],
+  "\\eps": [
+   0,
+   "\\varepsilon"
+  ],
+  "\\li": [
+   0,
+   "\\operatorname{li}"
+  ]
+ },
+ "blueprint:sphere_packing": {
+  "\\B": [
+   0,
+   "\\mathcal{B}"
+  ],
+  "\\Bd": [
+   1,
+   "\\B_d\\!\\left(#1\\right)"
+  ],
+  "\\C": [
+   0,
+   "\\mathbb{C}"
+  ],
+  "\\N": [
+   0,
+   "\\mathbb{N}"
+  ],
+  "\\Pa": [
+   0,
+   "\\mathcal{P}"
+  ],
+  "\\R": [
+   0,
+   "\\mathbb{R}"
+  ],
+  "\\Vol": [
+   1,
+   "\\operatorname{Vol}\\!\\left(#1\\right)"
+  ],
+  "\\Z": [
+   0,
+   "\\mathbb{Z}"
+  ],
+  "\\abs": [
+   1,
+   "\\left\\lvert #1 \\right\\rvert"
+  ],
+  "\\ang": [
+   1,
+   "\\left\\langle #1 \\right\\rangle"
+  ],
+  "\\dd": [
+   0,
+   "\\mathrm{d}"
+  ],
+  "\\eps": [
+   0,
+   "\\varepsilon"
+  ],
+  "\\h": [
+   0,
+   "\\mathfrak{H}"
+  ],
+  "\\norm": [
+   1,
+   "\\left\\lVert #1 \\right\\rVert"
+  ],
+  "\\rad": [
+   0,
+   "\\mathrm{rad}"
+  ],
+  "\\set": [
+   1,
+   "\\left\\{ #1 \\right\\}"
+  ],
+  "\\setof": [
+   2,
+   "\\left\\{ #1 \\; \\middle| \\; #2 \\right\\}"
+  ]
+ },
+ "blueprint:equational": {
+  "\\N": [
+   0,
+   "\\mathbb{N}"
+  ],
+  "\\Q": [
+   0,
+   "\\mathbb{Q}"
+  ],
+  "\\R": [
+   0,
+   "\\mathbb{R}"
+  ],
+  "\\Z": [
+   0,
+   "\\mathbb{Z}"
+  ],
+  "\\formaleq": [
+   0,
+   "\\simeq"
+  ],
+  "\\op": [
+   0,
+   "\\diamond"
+  ]
+ },
+ "blueprint:pfr": {
+  "\\Abs": [
+   1,
+   "\\lvert #1 \\rvert"
+  ],
+  "\\C": [
+   0,
+   "\\mathbb{C}"
+  ],
+  "\\E": [
+   0,
+   "\\mathbb{E}"
+  ],
+  "\\F": [
+   0,
+   "\\mathbb{F}"
+  ],
+  "\\N": [
+   0,
+   "\\mathbb{N}"
+  ],
+  "\\Z": [
+   0,
+   "\\mathbb{Z}"
+  ],
+  "\\abs": [
+   1,
+   "\\left\\lvert #1\\right\\rvert"
+  ],
+  "\\bbH": [
+   0,
+   "\\mathbb{H}"
+  ],
+  "\\bbI": [
+   0,
+   "\\mathbb{I}"
+  ],
+  "\\bbP": [
+   0,
+   "\\mathbb{P}"
+  ],
+  "\\bbc": [
+   0,
+   "\\mathbb{C}"
+  ],
+  "\\bbe": [
+   0,
+   "\\mathbb{E}"
+  ],
+  "\\bbf": [
+   0,
+   "\\mathbb{F}"
+  ],
+  "\\bbn": [
+   0,
+   "\\mathbb{N}"
+  ],
+  "\\bbq": [
+   0,
+   "\\mathbb{Q}"
+  ],
+  "\\bbr": [
+   0,
+   "\\mathbb{R}"
+  ],
+  "\\bbt": [
+   0,
+   "\\mathbb{T}"
+  ],
+  "\\bbz": [
+   0,
+   "\\mathbb{Z}"
+  ],
+  "\\brac": [
+   1,
+   "\\left( #1\\right)"
+  ],
+  "\\dist": [
+   0,
+   "\\operatorname{dist}"
+  ],
+  "\\ind": [
+   1,
+   "1_{#1}"
+  ],
+  "\\inn": [
+   1,
+   "\\left\\langle #1 \\right\\rangle"
+  ],
+  "\\lo": [
+   1,
+   "\\mathcal{L}{#1}"
+  ],
+  "\\norm": [
+   1,
+   "\\lVert #1\\rVert"
+  ],
+  "\\tup": [
+   1,
+   "{\\vec{#1}}"
+  ]
+ },
+ "stacks": {
+  "\\CH": [
+   0,
+   "\\mathop{\\mathrm{CH}}\\nolimits"
+  ],
+  "\\Cohstack": [
+   0,
+   "\\mathcal{C}\\!\\mathit{oh}"
+  ],
+  "\\Coim": [
+   0,
+   "\\mathop{\\mathrm{Coim}}"
+  ],
+  "\\Coker": [
+   0,
+   "\\mathop{\\mathrm{Coker}}"
+  ],
+  "\\Complexesstack": [
+   0,
+   "\\mathcal{C}\\!\\mathit{omplexes}"
+  ],
+  "\\Curvesstack": [
+   0,
+   "\\mathcal{C}\\!\\mathit{urves}"
+  ],
+  "\\Deformationcategory": [
+   0,
+   "\\mathcal{D}\\!\\mathit{ef}"
+  ],
+  "\\Ext": [
+   0,
+   "\\mathop{\\mathrm{Ext}}\\nolimits"
+  ],
+  "\\Hilbfunctor": [
+   0,
+   "\\mathrm{Hilb}"
+  ],
+  "\\Hom": [
+   0,
+   "\\mathop{\\mathrm{Hom}}\\nolimits"
+  ],
+  "\\Im": [
+   0,
+   "\\mathop{\\mathrm{Im}}"
+  ],
+  "\\Ker": [
+   0,
+   "\\mathop{\\mathrm{Ker}}"
+  ],
+  "\\Mor": [
+   0,
+   "\\mathop{\\mathrm{Mor}}\\nolimits"
+  ],
+  "\\NL": [
+   0,
+   "\\mathop{N\\!L}\\nolimits"
+  ],
+  "\\Ob": [
+   0,
+   "\\mathop{\\mathrm{Ob}}\\nolimits"
+  ],
+  "\\Pic": [
+   0,
+   "\\mathop{\\mathrm{Pic}}\\nolimits"
+  ],
+  "\\Picardfunctor": [
+   0,
+   "\\mathrm{Pic}"
+  ],
+  "\\Picardstack": [
+   0,
+   "\\mathcal{P}\\!\\mathit{ic}"
+  ],
+  "\\Polarizedstack": [
+   0,
+   "\\mathcal{P}\\!\\mathit{olarized}"
+  ],
+  "\\QCoh": [
+   0,
+   "\\mathit{QCoh}"
+  ],
+  "\\QCohstack": [
+   0,
+   "\\mathcal{QC}\\!\\mathit{oh}"
+  ],
+  "\\Quotfunctor": [
+   0,
+   "\\mathrm{Quot}"
+  ],
+  "\\Sch": [
+   0,
+   "\\mathit{Sch}"
+  ],
+  "\\Sh": [
+   0,
+   "\\mathop{\\mathit{Sh}}\\nolimits"
+  ],
+  "\\SheafExt": [
+   0,
+   "\\mathop{\\mathcal{E}\\!\\mathit{xt}}\\nolimits"
+  ],
+  "\\SheafHom": [
+   0,
+   "\\mathop{\\mathcal{H}\\!\\mathit{om}}\\nolimits"
+  ],
+  "\\Spacesstack": [
+   0,
+   "\\mathcal{S}\\!\\mathit{paces}"
+  ],
+  "\\Spec": [
+   0,
+   "\\mathop{\\mathrm{Spec}}"
+  ],
+  "\\colim": [
+   0,
+   "\\mathop{\\mathrm{colim}}\\nolimits"
+  ],
+  "\\etale": [
+   0,
+   "{\\acute{e}tale}"
+  ],
+  "\\lim": [
+   0,
+   "\\mathop{\\mathrm{lim}}\\nolimits"
+  ],
+  "\\proetale": [
+   0,
+   "{pro\\text{-}\\acute{e}tale}"
+  ]
+ },
+ "_commits": {
+  "blueprint:flt": "9b20655",
+  "blueprint:carleson": "cda88b7",
+  "blueprint:pnt": "471f10c",
+  "blueprint:sphere_packing": "7a41cfe",
+  "blueprint:equational": "1660a75",
+  "blueprint:pfr": "33488bf",
+  "stacks": "541c3e6"
+ }
+}

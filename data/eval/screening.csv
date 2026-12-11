@@ -1,0 +1,1104 @@
+﻿row,cand_id,domain,english_statement,lean_statement,approve,note
+1,c001,complex_analysis,"Strict Differentiability of Complex Cosine: \(\cos'(x) = -\sin(x)\) : For any complex number \( x \), the complex cosine function \( \cos \) is strictly differentiable at \( x \), with the derivative being \( -\sin(x) \).",theorem Complex.hasStrictDerivAt_cos (x : ℂ) : HasStrictDerivAt cos (-sin x) x,y,
+2,c002,real_analysis,"Monotone Convergence: \( f \to l \) as \( x \to \infty \) if and only if \( f \circ \varphi \to l \) as \( x \to \infty \) for Monotone \( f \) and \( \varphi \to \infty \) : For any types \( \iota_1 \), \( \iota_2 \), and \( \alpha \) with the appropriate structures, if \( f : \iota_2 \to \alpha \) is a monotone function, and \( \varphi : \iota_1 \to \iota_2 \) is a function such that \( \varphi \) tends to infinity as \( x \to \infty \), then \( f \) tends to \( l \) as \( x \to \infty \) if and only if \( f \circ \varphi \) tends to \( l \) as \( x \to \infty \). Formally, this is expressed as:
+\[ \text{If } f \text{ is monotone and } \varphi \to \infty \text{ as } x \to \infty, \text{ then } f \to l \text{ as } x \to \infty \text{ if and only if } (f \circ \varphi) \to l \text{ as } x \to \infty. \]","theorem tendsto_iff_tendsto_subseq_of_monotone {ι₁ ι₂ α : Type*} [SemilatticeSup ι₁] [Preorder ι₂]
+    [Nonempty ι₁] [TopologicalSpace α] [ConditionallyCompleteLinearOrder α] [OrderTopology α]
+    [NoMaxOrder α] {f : ι₂ → α} {φ : ι₁ → ι₂} {l : α} (hf : Monotone f)
+    (hg : Tendsto φ atTop atTop) : Tendsto f atTop (𝓝 l) ↔ Tendsto (f ∘ φ) atTop (𝓝 l)",y,
+3,c003,algebra,"Relative Index of Intersection is Bounded by Product of Relative Indices: \((H \cap K). \text{relindex} L \leq H. \text{relindex} L \times K. \text{relindex} L\) : For any group \( G \) and subgroups \( H, K, L \) of \( G \), the relative index of the intersection \( H \cap K \) in \( L \) is less than or equal to the product of the relative indices of \( H \) in \( L \) and \( K \) in \( L \). In other words, \((H \cap K). \text{relindex} L \leq H. \text{relindex} L \times K. \text{relindex} L\).",theorem Subgroup.relindex_inf_le : (H ⊓ K).relindex L ≤ H.relindex L * K.relindex L,n,
+4,c004,topology,"Preconnected Set Characterization: \( S \subseteq u \cup v \) and \( S \cap (u \cap v) = \emptyset \) Implies \( S \subseteq u \) or \( S \subseteq v \) : A set \( S \) in a topological space \( \alpha \) is preconnected if and only if for any two closed sets \( u \) and \( v \) in \( \alpha \), if \( S \subseteq u \cup v \) and \( S \cap (u \cap v) = \emptyset \), then \( S \subseteq u \) or \( S \subseteq v \).","theorem isPreconnected_iff_subset_of_disjoint_closed :
+    IsPreconnected s ↔
+      ∀ u v, IsClosed u → IsClosed v → s ⊆ u ∪ v → s ∩ (u ∩ v) = ∅ → s ⊆ u ∨ s ⊆ v",n,
+5,c005,linear_algebra,"Polar of a Set in a Module is the Kernel of the Bilinear Form: \(B.\text{polar}(S) = \{ y \in F \mid \forall x \in S, B(x, y) = 0 \}\) : For any nontrivially normed field \(\mathbb{𝕜}\) and any modules \(E\) and \(F\) over \(\mathbb{𝕜}\), given a bilinear form \(B : E \to_{\mathbb{𝕜}} F \to_{\mathbb{𝕜}} \mathbb{𝕜}\) and a set \(S\) in \(E\) that is `SetLike` and has a `SMulMemClass` instance, the polar of the set \(S\) with respect to \(B\) is the set of all \(y \in F\) such that \(B(x, y) = 0\) for every \(x \in S\). Formally, \(B.\text{polar}(S) = \{ y \in F \mid \forall x \in S, B(x, y) = 0 \}\).","theorem LinearMap.polar_subMulAction {S : Type*} [SetLike S E] [SMulMemClass S 𝕜 E] (m : S) :
+    B.polar m = { y | ∀ x ∈ m, B x y = 0 }",n,
+6,c006,competition,"International Mathematical Olympiad 1979, Problem 5. Find all real numbers a for which there exist
+non-negative real numbers x1, x2, x3, x4, x5 satisfying:
+
+x1 + 2x_2 + 3x_3 + 4x_4 + 5x_5 = a,
+x1 + 2^3x_2 + 3^3x_3 + 4^3x_4 + 5^3x_5 = a^2,
+x1 + 2^5x_2 + 3^5x_3 + 4^5x_4 + 5^5x_5 = a^3.","theorem imo1979_p5 (a : ℝ) :
+  (∃ x1 x2 x3 x4 x5 : ℝ,
+    x1 ≥ 0 ∧ x2 ≥ 0 ∧ x3 ≥ 0 ∧ x4 ≥ 0 ∧ x5 ≥ 0 ∧
+    x1 + 2*x2 + 3*x3 + 4*x4 + 5*x5 = a ∧
+    x1 + 2^3*x2 + 3^3*x3 + 4^3*x4 + 5^3*x5 = a^2 ∧
+    x1 + 2^5*x2 + 3^5*x3 + 4^5*x4 + 5^5*x5 = a^3 ) ↔ a ∈ solution_set",n,
+7,c007,topology,"Compact Open Set Characterization: \( U \) is Compact and Open if and only if \( U \) is a Finite Union of Compact Basis Elements : For any topological space \( X \) and a family of sets \( \{ b_i \}_{i \in \iota} \) indexed by \( \iota \) that forms a topological basis, if each \( b_i \) is compact, then a set \( U \subseteq X \) is compact and open if and only if there exists a finite subset \( s \subseteq \iota \) such that \( U \) is equal to the union of the sets \( b_i \) for \( i \in s \), i.e., \( U = \bigcup_{i \in s} b_i \).","theorem isCompact_open_iff_eq_finite_iUnion_of_isTopologicalBasis (b : ι → Set X)
+    (hb : IsTopologicalBasis (Set.range b)) (hb' : ∀ i, IsCompact (b i)) (U : Set X) :
+    IsCompact U ∧ IsOpen U ↔ ∃ s : Set ι, s.Finite ∧ U = ⋃ i ∈ s, b i",y,
+8,c008,algebra,"Stabilizer of a Set Fixes the Set Under Group Action: $\text{Stab}(S) \cdot S = S$ : For any group \( G \) and any subset \( S \subseteq G \), the stabilizer of \( S \) under the group action, denoted as \( \text{Stab}(S) \), satisfies the property that the set of all elements of the form \( g \cdot s \) where \( g \in \text{Stab}(S) \) and \( s \in S \) is equal to \( S \). In other words, \( \text{Stab}(S) \cdot S = S \).",theorem MulAction.stabilizer_mul_self (s : Set G) : (stabilizer G s : Set G) * s = s,y,
+9,c009,competition,"Canadian Mathematical Olympiad 1998, Problem 3
+
+Let n be a natural number such that n ≥ 2. Show that
+
+  (1/(n + 1))(1 + 1/3 + ... + 1/(2n - 1)) > (1/n)(1/2 + 1/4 + ... + 1/2n).","theorem canada1998_p3 (n : ℕ) (hn : 2 ≤ n) :
+    (1/(n:ℝ)) * ∑ i ∈ Finset.range n, (1/(2 * (i:ℝ) + 2)) <
+    (1/((n:ℝ) + 1)) * ∑ i ∈ Finset.range n, (1/(2 * (i:ℝ) + 1))",n,
+10,c010,algebra,"Minimal Prime Ideals over a Primary Ideal: \( I.\text{minimalPrimes} = \{I^{\text{rad}}\} \) : For any commutative ring \( R \) and any primary ideal \( I \) of \( R \), the set of minimal prime ideals over \( I \) is the singleton set containing the radical of \( I \), i.e., \( I.\text{minimalPrimes} = \{I^{\text{rad}}\} \).",theorem Ideal.minimalPrimes_eq_subsingleton (hI : I.IsPrimary) : I.minimalPrimes = {I.radical},n,
+11,c011,topology,"Closed and Discrete Subset Characterization: \( S \) is Closed and Discrete if and only if Punctured Neighborhoods are Disjoint from \( S \) : For a topological space \( X \) and a subset \( S \subseteq X \), the following are equivalent:
+1. \( S \) is closed and has the discrete topology.
+2. For every point \( x \in X \), the punctured neighborhood \( \mathcal{N}_{\neq}(x) \) (i.e., the neighborhood of \( x \) excluding \( x \)) is disjoint from the principal filter \( \mathcal{P}(S) \).","theorem isClosed_and_discrete_iff {S : Set X} :
+    IsClosed S ∧ DiscreteTopology S ↔ ∀ x, Disjoint (𝓝[≠] x) (𝓟 S)",n,
+12,c012,linear_algebra,"Finite Span is Compact in the Lattice of Submodules: \( R \cdot S \) is Compact if \( S \) is Finite : For any semiring \( R \) and module \( M \) over \( R \), and for any finite set \( S \subseteq M \), the span of \( S \), denoted as \( R \cdot S \), is a compact element in the lattice of submodules of \( M \). Formally, this means that for any subset \( T \) of submodules of \( M \) such that \( R \cdot S \leq \sup T \), there exists a finite subset \( t \subseteq T \) such that \( R \cdot S \leq \sup t \).","theorem Submodule.finset_span_isCompactElement (S : Finset M) :
+    CompleteLattice.IsCompactElement (span R S : Submodule R M)",n,
+13,c013,topology,"Clopen Sets Countable if and only if Second-countable in Compact Hausdorff Totally Disconnected Spaces : For a topological space \( X \) that is compact, Hausdorff (T2), and totally disconnected, the set of clopen subsets of \( X \) is countable if and only if \( X \) is second-countable. In other words, \( \text{Clopen}(X) \) is countable if and only if \( X \) has a countable base for its topology.","theorem TopologicalSpace.Clopens.countable_iff_second_countable [T2Space X]
+    [TotallyDisconnectedSpace X] : Countable (Clopens X) ↔ SecondCountableTopology X",n,
+14,c014,competition,"International Mathematical Olympiad 1968, Problem 2. Determine the set of natural numbers x such that
+the product of the decimal digits of x is equal to x² - 10x - 22.","theorem imo1968_p2 (x : ℕ) :
+    x ∈ solution_set ↔
+    x^2 = 10 * x + 22 + (Nat.digits 10 x).prod",n,
+15,c015,real_analysis,"Measure Convergence of Closed Thickenings to Closure Measure : For a set \( s \) in a pseudo-emetric space \( \alpha \) equipped with a measure \( \mu \), if there exists a positive radius \( R \) such that the measure of the closed \( R \)-thickening of \( s \) is finite, then the measure of the closed \( r \)-thickenings of \( s \) converges to the measure of the closure of \( s \) as \( r \) tends to \( 0 \).","theorem tendsto_measure_cthickening {μ : Measure α} {s : Set α}
+    (hs : ∃ R > 0, μ (cthickening R s) ≠ ∞) :
+    Tendsto (fun r => μ (cthickening r s)) (𝓝 0) (𝓝 (μ (closure s)))",n,
+16,c016,real_analysis,"Limit of \( \frac{x^n}{b \cdot \exp(x) + c} \) as \( x \to +\infty \) is Zero for Nonzero \( b \) : For any real numbers \( b \) and \( c \), and any natural number \( n \), if \( b \neq 0 \), then the function \( f(x) = \frac{x^n}{b \cdot \exp(x) + c} \) tends to 0 as \( x \) approaches \( +\infty \). Formally, this is expressed as:
+\[
+\lim_{x \to +\infty} \frac{x^n}{b \cdot \exp(x) + c} = 0.
+\]","theorem Real.tendsto_div_pow_mul_exp_add_atTop (b c : ℝ) (n : ℕ) (hb : 0 ≠ b) :
+    Tendsto (fun x => x ^ n / (b * exp x + c)) atTop (𝓝 0)",y,
+17,c017,real_analysis,"Open Thickening of Closed Thickening is Nested: \(\text{thickening} \, \epsilon \, (\text{cthickening} \, \delta \, s) \subseteq \text{thickening} \, (\epsilon + \delta) \, s\) : For any pseudo-emetric space \( \alpha \) and any nonnegative real number \( \delta \), the open \( \epsilon \)-thickening of the closed \( \delta \)-thickening of a set \( s \) is a subset of the open \( (\epsilon + \delta) \)-thickening of \( s \). Formally, if \( 0 \leq \delta \), then for any real number \( \epsilon \) and any set \( s \subseteq \alpha \), it holds that \( \text{Metric.thickening} \, \epsilon \, (\text{Metric.cthickening} \, \delta \, s) \subseteq \text{Metric.thickening} \, (\epsilon + \delta) \, s \).","theorem Metric.thickening_cthickening_subset (ε : ℝ) (hδ : 0 ≤ δ) (s : Set α) :
+    thickening ε (cthickening δ s) ⊆ thickening (ε + δ) s",n,
+18,c018,competition,"USA Mathematical Olympiad 1988, Problem 2. The cubic x^3 + ax^2 + bx + c has real coefficients and three real roots
+r ≥ s ≥ t. Show that k = a^2 - 3b ≥ 0 and that √k ≤ r - t.","theorem usa1988_p2 (a b c r s t : ℝ) (hrs : s ≤ r) (hst : t ≤ s)
+    (hroots : (X - C r) * (X - C s) * (X - C t)
+      = X ^ 3 + C a * X ^ 2 + C b * X + C c) :
+    0 ≤ a ^ 2 - 3 * b ∧ Real.sqrt (a ^ 2 - 3 * b) ≤ r - t",n,
+19,c019,real_analysis,"Existence of a Minimum Element for Functions Tending to Top Along the Cofinite Filter within a Nonempty Set : For any type \( \alpha \) and a linearly ordered type \( \beta \), if a set \( s \subseteq \alpha \) is nonempty and a function \( f : \alpha \to \beta \) tends to the top element of \( \beta \) along the cofinite filter on \( \alpha \), then there exists an element \( a_0 \in s \) such that for all \( a \in s \), \( f(a_0) \leq f(a) \).","theorem Filter.Tendsto.exists_within_forall_le {α β : Type*} [LinearOrder β] {s : Set α}
+    (hs : s.Nonempty) {f : α → β} (hf : Filter.Tendsto f Filter.cofinite Filter.atTop) :
+    ∃ a₀ ∈ s, ∀ a ∈ s, f a₀ ≤ f a",y,
+20,c020,algebra,"Idempotency Condition for Cotangent Module Subsingleton : For a commutative ring \( R \) and an ideal \( I \) in \( R \), the cotangent module \( I / I^2 \) is a subsingleton (i.e., it has at most one element) if and only if \( I \) is an idempotent ideal, meaning \( I^2 = I \).",theorem Ideal.cotangent_subsingleton_iff : Subsingleton I.Cotangent ↔ IsIdempotentElem I,n,
+21,c021,linear_algebra,"Induction on Submodule Powers: \( C(n, x, x \in M^n) \) : For any commutative semiring \( R \) and any \( R \)-algebra \( A \), let \( M \) be an \( R \)-submodule of \( A \). Given a property \( C \) that depends on a natural number \( n \) and an element \( x \in A \) such that \( x \in M^n \), if the following conditions hold:
+1. For any \( r \in R \), \( C(0, \text{algebraMap}(R, A)(r)) \) holds.
+2. For any \( x, y \in A \) and any \( i \in \mathbb{N} \) such that \( x \in M^i \) and \( y \in M^i \), if \( C(i, x, x \in M^i) \) and \( C(i, y, y \in M^i) \) hold, then \( C(i, x + y, x + y \in M^i) \) holds.
+3. For any \( m \in M \) and any \( i \in \mathbb{N} \) and any \( x \in A \) such that \( x \in M^i \), if \( C(i, x, x \in M^i) \) holds, then \( C(i + 1, m \cdot x, m \cdot x \in M^{i+1}) \) holds.
+
+Then, for any \( n \in \mathbb{N} \) and any \( x \in A \) such that \( x \in M^n \), the property \( C(n, x, x \in M^n) \) holds.","theorem Submodule.pow_induction_on_left' {C : ∀ (n : ℕ) (x), x ∈ M ^ n → Prop}
+    (algebraMap : ∀ r : R, C 0 (algebraMap _ _ r) (algebraMap_mem r))
+    (add : ∀ x y i hx hy, C i x hx → C i y hy → C i (x + y) (add_mem ‹_› ‹_›))
+    (mem_mul : ∀ m (hm : m ∈ M), ∀ (i x hx), C i x hx → C i.succ (m * x)
+      ((pow_succ' M i).symm ▸ (mul_mem_mul hm hx)))
+     
+    {n : ℕ} {x : A}
+    (hx : x ∈ M ^ n) : C n x hx",n,
+22,c022,linear_algebra,"For any vector space $E$ over a field $\mathbb{k}$, the orthogonal complement of the top submodule (the whole space $E$) is the bottom submodule (the zero subspace), i.e., $E^{\perp} = \{0\}$.",theorem Submodule.top_orthogonal_eq_bot : (⊤ : Submodule 𝕜 E)ᗮ = ⊥,n,
+23,c023,topology,"Continuity of Integer Power at Nonzero Points or Nonnegative Exponents : For any group with zero \( G_0 \) equipped with a topological space structure, a continuous inverse operation at nonzero points, and a continuous multiplication operation, and for any integer \( m \), the function \( x \mapsto x^m \) is continuous at any point \( x \in G_0 \) if \( x \neq 0 \) or \( m \geq 0 \).","theorem continuousAt_zpow₀ (x : G₀) (m : ℤ) (h : x ≠ 0 ∨ 0 ≤ m) :
+    ContinuousAt (fun x => x ^ m) x",n,
+24,c024,algebra,"Bijective Ring Homomorphism Maps Maximal Ideals to Maximal Ideals: \( f \) Bijective and \( I \) Maximal Implies \( \text{Ideal.map } f \, I \) Maximal : For any rings \( R \) and \( S \), and a ring homomorphism \( f : R \to S \), if \( f \) is bijective, then for any maximal ideal \( I \) in \( R \), the image of \( I \) under \( f \), denoted as \( \text{Ideal.map } f \, I \), is also a maximal ideal in \( S \).","theorem Ideal.map.isMaximal (hf : Function.Bijective f) {I : Ideal R} (H : IsMaximal I) :
+    IsMaximal (map f I)",n,
+25,c025,real_analysis,"For any point \( p = (x, y) \in \mathbb{R} \times \mathbb{R} \) such that \( x < 0 \), the function \( (x, y) \mapsto x^y \) is strictly differentiable at \( p \) with the derivative given by
+\[
+(x, y) \mapsto y \cdot x^{y-1} \cdot \text{Id}_{\mathbb{R}} + (x^y \cdot \log x - e^{y \cdot \log x} \cdot \sin(y \cdot \pi) \cdot \pi) \cdot \text{Id}_{\mathbb{R}},
+\]
+where \( \text{Id}_{\mathbb{R}} \) denotes the identity map on the real numbers.","theorem Real.hasStrictFDerivAt_rpow_of_neg (p : ℝ × ℝ) (hp : p.1 < 0) :
+    HasStrictFDerivAt (fun x : ℝ × ℝ => x.1 ^ x.2)
+      ((p.2 * p.1 ^ (p.2 - 1)) • ContinuousLinearMap.fst ℝ ℝ ℝ +
+        (p.1 ^ p.2 * log p.1 - exp (log p.1 * p.2) * sin (p.2 * π) * π) •
+          ContinuousLinearMap.snd ℝ ℝ ℝ) p",n,
+26,c026,topology,"Continuity on Subset Preserved by Agreement and Subset Inclusion: \( \text{ContinuousOn } f \, s \, \text{ and } \, g = f \, \text{ on } \, s_1 \, \text{ and } \, s_1 \subseteq s \, \text{ implies } \, \text{ContinuousOn } g \, s_1 \) : For any topological spaces \( X \) and \( Y \), and for any functions \( f, g : X \to Y \), if \( f \) is continuous on a subset \( s \subseteq X \) and \( g \) agrees with \( f \) on a subset \( s_1 \subseteq X \) (i.e., \( g(x) = f(x) \) for all \( x \in s_1 \)), and if \( s_1 \) is a subset of \( s \), then \( g \) is continuous on \( s_1 \).","theorem ContinuousOn.congr_mono {f g : α → β} {s s₁ : Set α} (h : ContinuousOn f s)
+    (h' : EqOn g f s₁) (h₁ : s₁ ⊆ s) : ContinuousOn g s₁",n,
+27,c027,complex_analysis,"Sum of Derivatives Equals Derivative of Sum in Complex Analysis : For any normed additive commutative group \( E \) and a set \( U \subseteq \mathbb{C} \) that is open, if the functions \( F : \iota \to \mathbb{C} \to E \) are differentiable on \( U \) and the norms of \( F(i, w) \) are uniformly bounded by a summable function \( u : \iota \to \mathbb{R} \) for all \( i \in \iota \) and \( w \in U \), then for any \( z \in U \), the sum of the derivatives \( \sum'_{i \in \iota} \text{deriv}(F_i, z) \) is equal to the derivative of the sum \( \text{deriv}(\sum'_{i \in \iota} F_i, z) \).","theorem Complex.hasSum_deriv_of_summable_norm {u : ι → ℝ} (hu : Summable u)
+    (hf : ∀ i : ι, DifferentiableOn ℂ (F i) U) (hU : IsOpen U)
+    (hF_le : ∀ (i : ι) (w : ℂ), w ∈ U → ‖F i w‖ ≤ u i) (hz : z ∈ U) :
+    HasSum (fun i : ι => deriv (F i) z) (deriv (fun w : ℂ => ∑' i : ι, F i w) z)",y,
+28,c028,complex_analysis,"Absolute Value of Tangent Tends to Infinity at Cosine Zeros : For any complex number \( x \) such that \( \cos(x) = 0 \), the absolute value of the complex tangent function, \( \text{abs}(\tan(x)) \), tends to infinity as \( x \) approaches \( x \) from within the complement of the set \(\{x\}\).","theorem Complex.tendsto_abs_tan_of_cos_eq_zero {x : ℂ} (hx : cos x = 0) :
+    Tendsto (fun x => abs (tan x)) (𝓝[≠] x) atTop",y,
+29,c029,linear_algebra,"Linearly Independent Set is Bounded by Basis Cardinality: \(\# \kappa \leq \# \iota\) : For any ring \( R \) satisfying the strong rank condition, and for any \( R \)-module \( M \), if \( b : \iota \to M \) is a basis for \( M \), then for any linearly independent family \( v : \kappa \to M \), the cardinality of \( \kappa \) is less than or equal to the cardinality of \( \iota \). In other words, the cardinality of any linearly independent set in \( M \) is bounded by the cardinality of the basis \( b \).","theorem linearIndependent_le_basis {ι : Type w} (b : Basis ι R M) {κ : Type w} (v : κ → M)
+    (i : LinearIndependent R v) : #κ ≤ #ι",n,
+30,c030,algebra,"Range of Canonical Homomorphism from Finite Family of Groups : For a group \( G \) and a finite type \( \iota \), let \( H_i \) be a family of groups indexed by \( \iota \), and let \( \phi_i : H_i \to G \) be a family of group homomorphisms such that the images of different homomorphisms commute. Then, the range of the canonical homomorphism \( \text{MonoidHom.noncommPiCoprod} \, \phi \, hcomm \) from the product group \( \prod_{i \in \iota} H_i \) to \( G \) is the supremum of the ranges of the individual homomorphisms \( \phi_i \), i.e., \( \text{range}(\text{MonoidHom.noncommPiCoprod} \, \phi \, hcomm) = \bigsqcup_i \text{range}(\phi_i) \).","theorem MonoidHom.noncommPiCoprod_range [Fintype ι]
+    {hcomm : Pairwise fun i j : ι => ∀ (x : H i) (y : H j), Commute (ϕ i x) (ϕ j y)} :
+    (noncommPiCoprod ϕ hcomm).range = ⨆ i : ι, (ϕ i).range",n,
+31,c031,algebra,"Integral Elements in Subring Closure are Integral: \( f \) Integral \( x \) and \( y \) → \( f \) Integral \( z \) in Subring Closure of \( \{x, y\} \) : For any commutative rings \( R \) and \( S \) and a ring homomorphism \( f : R \to S \), if elements \( x \) and \( y \) in \( S \) are integral over \( R \) with respect to \( f \), and \( z \) is in the subring closure of \( \{x, y\} \), then \( z \) is also integral over \( R \) with respect to \( f \). In other words, if \( x \) and \( y \) are roots of monic polynomials in \( R[X] \) when evaluated in \( S \) via \( f \), and \( z \) can be expressed as a combination of \( x \) and \( y \) using addition, multiplication, and inverses, then \( z \) is also a root of a monic polynomial in \( R[X] \) when evaluated in \( S \) via \( f \).","theorem RingHom.IsIntegralElem.of_mem_closure {x y z : S} (hx : f.IsIntegralElem x)
+    (hy : f.IsIntegralElem y) (hz : z ∈ Subring.closure ({x, y} : Set S)) : f.IsIntegralElem z",n,
+32,c032,competition,"International Mathematical Olympiad 1966, Problem 1. In a mathematical contest, three problems, A, B, C were posed. Among the
+participants there were 25 students who solved at least one problem each.
+Of all the contestants who did not solve problem A, the number who solved
+B was twice the number who solved C. The number of students who solved
+only problem A was one more than the number of students who solved A
+and at least one other problem. Of all students who solved just one problem,
+half did not solve problem A. How many students solved only problem B?","theorem imo1966_p1 (A B C : Finset U)
+    (h1 : (A ∪ B ∪ C).card = 25)
+    (h2 : (B \ A).card = 2 * (C \ A).card)
+    (h3 : ((A \ B) \ C).card = 1 + (A ∩ (B ∪ C)).card)
+    (h4 : ((A \ B) \ C).card = ((B \ A) \ C).card + ((C \ A) \ B).card) :
+    ((B \ A) \ C).card = solution",n,
+33,c033,complex_analysis,"Sine Triple Angle Formula: \(\sin(3x) = 3 \sin(x) - 4 \sin^3(x)\) : For any complex number \( x \), the sine of three times \( x \) is equal to three times the sine of \( x \) minus four times the sine of \( x \) cubed, i.e.,
+\[
+\sin(3x) = 3 \sin(x) - 4 \sin^3(x).
+\]",theorem Complex.sin_three_mul : sin (3 * x) = 3 * sin x - 4 * sin x ^ 3,y,
+34,c034,real_analysis,"Hölder's Inequality for Finite Sums: \(\sum_{i \in s} f(i) \cdot g(i) \leq \left( \sum_{i \in s} |f(i)|^p \right)^{1/p} \cdot \left( \sum_{i \in s} |g(i)|^q \right)^{1/q}\) : For any type \( \iota \) and finite set \( s \subseteq \iota \), and for any real-valued functions \( f, g : \iota \to \mathbb{R} \) and real numbers \( p, q \) such that \( p \) and \( q \) are conjugate exponents (i.e., \( \frac{1}{p} + \frac{1}{q} = 1 \)), the following inequality holds:
+\[
+\sum_{i \in s} f(i) \cdot g(i) \leq \left( \sum_{i \in s} |f(i)|^p \right)^{1/p} \cdot \left( \sum_{i \in s} |g(i)|^q \right)^{1/q}.
+\]
+This is known as Hölder's inequality for sums over finite sets.","theorem Real.inner_le_Lp_mul_Lq (hpq : IsConjExponent p q) :
+    ∑ i ∈ s, f i * g i ≤ (∑ i ∈ s, |f i| ^ p) ^ (1 / p) * (∑ i ∈ s, |g i| ^ q) ^ (1 / q)",y,
+35,c035,algebra,"Polynomial Ring is Not a Field : For any ring \( R \), the polynomial ring \( R[X] \) over \( R \) is never a field.",theorem Ideal.polynomial_not_isField : ¬IsField R[X],y,
+36,c036,real_analysis,"Diameter of Closed Thickening is Bounded by Diameter Plus Twice the Radius : For any set \( s \) in a pseudo-metric space \( \alpha \) and any non-negative real number \( \varepsilon \), the diameter of the closed \( \varepsilon \)-thickening of \( s \) is at most the diameter of \( s \) plus \( 2 \varepsilon \). Formally, if \( 0 \leq \varepsilon \), then \( \text{diam}(\text{cthickening} \, \varepsilon \, s) \leq \text{diam}(s) + 2 \varepsilon \).","theorem Metric.diam_cthickening_le {α : Type*} [PseudoMetricSpace α] (s : Set α) (hε : 0 ≤ ε) :
+    diam (cthickening ε s) ≤ diam s + 2 * ε",n,
+37,c037,complex_analysis,"Unconditional Convergence of Complex Exponential Series Implies Unconditional Convergence of Complex Product : For any type \(\alpha\) and any index type \(\iota\), and for any function \(f : \iota \to \alpha \to \mathbb{C}\) such that \(f(n, x) \neq 0\) for all \(x \in \alpha\) and \(n \in \iota\), if the series \(\sum_{n \in \iota} \log(f(n, x))\) converges unconditionally to \(\sum'_{n \in \iota} \log(f(n, x))\) for all \(x \in \alpha\), then the infinite product \(\prod_{n \in \iota} f(n, x)\) converges unconditionally to \(\prod'_{n \in \iota} f(n, x)\) for all \(x \in \alpha\).","theorem Complex.HasSum_cexp_HasProd (f : ι → α → ℂ) (hfn : ∀ x n, f n x ≠ 0)
+    (hf : ∀ x : α, HasSum (fun n => log (f n x)) (∑' i, log (f i x))) (a : α) :
+       HasProd (fun b ↦ f b a) (∏' n : ι, (f n a))",n,
+38,c038,competition,"USA Mathematical Olympiad 2017, Problem 6. Find the minimum possible value of
+`a / (b³ + 4) + b / (c³ + 4) + c / (d³ + 4) + d / (a³ + 4)`
+given that `a, b, c, d` are nonnegative real numbers such that `a + b + c + d = 4`.",theorem usa2017_p6 : IsLeast (f '' {x | Conditions x}) solution,n,
+39,c039,complex_analysis,"Cauchy-Goursat Theorem for a Disk: $\oint_{|z-c|=R} f(z) \, dz = 0$ : For any complex Banach space \( E \), if a function \( f : \mathbb{C} \to E \) is continuous on the closed disk \( \{ z \mid \|z - c\| \leq R \} \) and is complex differentiable at all but countably many points of its interior \( \{ z \mid \|z - c\| < R \} \), then the integral of \( f \) over the boundary of the disk \( \{ z \mid \|z - c\| = R \} \) is equal to zero, i.e.,
+\[
+\oint_{|z-c|=R} f(z) \, dz = 0.
+\]","theorem Complex.circleIntegral_eq_zero_of_differentiable_on_off_countable {R : ℝ} (h0 : 0 ≤ R) {f : ℂ → E}
+    {c : ℂ} {s : Set ℂ} (hs : s.Countable) (hc : ContinuousOn f (closedBall c R))
+    (hd : ∀ z ∈ ball c R \ s, DifferentiableAt ℂ f z) : (∮ z in C(c, R), f z) = 0",n,
+40,c040,real_analysis,"Hausdorff Distance Bounded by Diameter of Union : For any pseudo-metric space \( \alpha \) and any nonempty, bounded subsets \( s \) and \( t \) of \( \alpha \), the Hausdorff distance between \( s \) and \( t \) is less than or equal to the diameter of their union, i.e., \( \text{hausdorffDist}(s, t) \leq \text{diam}(s \cup t) \).","theorem Metric.hausdorffDist_le_diam (hs : s.Nonempty) (bs : IsBounded s) (ht : t.Nonempty)
+    (bt : IsBounded t) : hausdorffDist s t ≤ diam (s ∪ t)",n,
+41,c041,algebra,"Membership in Support of Cycle of Permutation: \( y \in (f.\text{cycleOf}(x)).\text{support} \iff f.\text{SameCycle}(x, y) \land x \in f.\text{support} \) : For any permutation \( f \) on a finite type \( \alpha \) with decidable equality, and for any elements \( x \) and \( y \) in \( \alpha \), \( y \) is in the support of the cycle of \( f \) containing \( x \) if and only if \( y \) is in the same cycle as \( x \) and \( x \) is in the support of \( f \). Formally, this is expressed as:
+\[ y \in (f.\text{cycleOf}(x)).\text{support} \iff f.\text{SameCycle}(x, y) \land x \in f.\text{support} \]","theorem Equiv.Perm.mem_support_cycleOf_iff [DecidableEq α] [Fintype α] :
+    y ∈ support (f.cycleOf x) ↔ SameCycle f x y ∧ x ∈ support f",n,
+42,c042,algebra,"Normal Closure is Contained in Normal Subgroup if Set is a Subset : For any set \( s \) in a group \( G \) and any normal subgroup \( N \) of \( G \), if \( s \) is a subset of \( N \), then the normal closure of \( s \) is contained in \( N \). In other words, if \( s \subseteq N \), then \( \text{normal closure}(s) \leq N \).",theorem Subgroup.normalClosure_le_normal {N : Subgroup G} [N.Normal] (h : s ⊆ N) : normalClosure s ≤ N,n,
+43,c043,real_analysis,"Summability of Series with Terms Bounded by a Converging Geometric Series : For any real number \( m \) such that \( 1 < m \), and any function \( f : \mathbb{N} \to \mathbb{N} \) such that \( i \leq f(i) \) for all \( i \in \mathbb{N} \), the series \( \sum_{i=0}^{\infty} \frac{1}{m^{f(i)}} \) is summable.","theorem summable_one_div_pow_of_le {m : ℝ} {f : ℕ → ℕ} (hm : 1 < m) (fi : ∀ i, i ≤ f i) :
+    Summable fun i ↦ 1 / m ^ f i",y,
+44,c044,real_analysis,"Exponential Function Bound: \(\exp(x) \leq \sum_{m=0}^{n-1} \frac{x^m}{m!} + \frac{x^n (n+1)}{n! \cdot n}\) for \(0 \leq x \leq 1\) and \(n > 0\) : For any real number \( x \) such that \( 0 \leq x \leq 1 \), and for any natural number \( n \) such that \( n > 0 \), the exponential function evaluated at \( x \) is bounded by the sum of the first \( n \) terms of the Taylor series expansion of \( \exp(x) \) plus the \( n \)-th term of the series multiplied by \( \frac{n+1}{n! \cdot n} \). Formally, this can be written as:
+\[
+\exp(x) \leq \sum_{m=0}^{n-1} \frac{x^m}{m!} + \frac{x^n (n+1)}{n! \cdot n}
+\]","theorem Real.exp_bound' {x : ℝ} (h1 : 0 ≤ x) (h2 : x ≤ 1) {n : ℕ} (hn : 0 < n) :
+    Real.exp x ≤ (∑ m ∈ Finset.range n, x ^ m / m.factorial) +
+      x ^ n * (n + 1) / (n.factorial * n)",y,
+45,c045,competition,"USA Mathematical Olympiad 1989, Problem 1. For each positive integer n, let
+  Sn = 1 + 1/2 + 1/3 + ··· + 1/n
+  Tn = S1 + S2 + S3 + ··· + Sn
+  Un = T1/2 + T2/3 + T3/4 + ··· + Tn/(n+1)
+Find, with proof, integers 0 < a, b, c, d < 1000000 such that
+  T1988 = a * S1989 - b
+  U1988 = c * S1989 - d","theorem usa1989_p1 :
+    t 1988 = solutions.1 * s 1989 - solutions.2.1 ∧
+    u 1988 = solutions.2.2.1 * s 1989 - solutions.2.2.2",n,
+46,c046,algebra,"Monoid Homomorphisms from Integers are Equal if They Agree on -1 and Natural Numbers : For any monoid \( M \) and any two monoid homomorphisms \( f, g : \mathbb{Z} \to M \), if \( f(-1) = g(-1) \) and \( f \) and \( g \) agree on the natural numbers (i.e., \( f(n) = g(n) \) for all \( n \in \mathbb{N} \)), then \( f \) and \( g \) are equal, i.e., \( f = g \).","theorem MonoidHom.ext_int {f g : ℤ →* M} (h_neg_one : f (-1) = g (-1))
+    (h_nat : f.comp Int.ofNatHom.toMonoidHom = g.comp Int.ofNatHom.toMonoidHom) : f = g",n,
+47,c047,topology,"Preconnectedness from Point to Set : For any set \( S \) in a topological space \( \alpha \) and any point \( x \in \alpha \), if for every point \( y \in S \) there exists a preconnected subset \( t \subseteq S \) such that \( x \in t \) and \( y \in t \), then \( S \) is preconnected.","theorem isPreconnected_of_forall {s : Set α} (x : α)
+    (H : ∀ y ∈ s, ∃ t, t ⊆ s ∧ x ∈ t ∧ y ∈ t ∧ IsPreconnected t) : IsPreconnected s",n,
+48,c048,complex_analysis,"Bound on Derivative Norm: \(\|f'(c)\| \leq \frac{C}{R}\) for Bounded Function on Boundary Circle : For any normed additive commutative group \( F \) and any function \( f : \mathbb{C} \to F \), if \( f \) is differentiable and continuous on the closed ball of radius \( R > 0 \) centered at \( c \) and the norm of \( f \) on the boundary circle of this ball is bounded by \( C \), then the norm of the derivative of \( f \) at \( c \) is at most \( \frac{C}{R} \). Formally, this is expressed as:
+\[
+\text{If } 0 < R, \text{ and } f \text{ is differentiable and continuous on } \overline{B}(c, R), \text{ and } \forall z \in \partial B(c, R), \, \|f(z)\| \leq C, \text{ then } \|f'(c)\| \leq \frac{C}{R}.
+\]","theorem Complex.norm_deriv_le_aux [CompleteSpace F] {c : ℂ} {R C : ℝ} {f : ℂ → F} (hR : 0 < R)
+    (hf : DiffContOnCl ℂ f (ball c R)) (hC : ∀ z ∈ sphere c R, ‖f z‖ ≤ C) :
+    ‖deriv f c‖ ≤ C / R",y,
+49,c049,algebra,"Membership in Supremum of Directed Family of Subrings : For any ring \( R \) and any nonempty index type \( \iota \), if \( S : \iota \to \text{Subring } R \) is a directed family of subrings of \( R \), then for any element \( x \in R \), \( x \) belongs to the supremum of the family \( S \) if and only if there exists some index \( i \in \iota \) such that \( x \) belongs to the subring \( S_i \). In other words, \( x \in \bigcup_{i \in \iota} S_i \) if and only if \( \exists i \in \iota, x \in S_i \).","theorem Subring.mem_iSup_of_directed {ι} [hι : Nonempty ι] {S : ι → Subring R} (hS : Directed (· ≤ ·) S)
+    {x : R} : (x ∈ ⨆ i, S i) ↔ ∃ i, x ∈ S i",n,
+50,c050,real_analysis,"Cauchy Sequence of Partial Sums from Eventually Bounded Norms in Seminormed Additive Commutative Group : In a seminormed additive commutative group \( E \), if \( g : \iota \to \mathbb{R} \) is a summable function and the norm of \( f : \iota \to E \) is eventually bounded by \( g \), i.e., for all but finitely many \( i \in \iota \), \( \| f(i) \| \leq g(i) \), then the sequence of partial sums \( \left( \sum_{i \in s} f(i) \right)_{s \in \text{Finset}(\iota)} \) is a Cauchy sequence.","theorem cauchySeq_finset_of_norm_bounded_eventually {f : ι → E} {g : ι → ℝ} (hg : Summable g)
+    (h : ∀ᶠ i in cofinite, ‖f i‖ ≤ g i) : CauchySeq fun s => ∑ i ∈ s, f i",n,
+51,c051,real_analysis,"Exponential Bound on Interval \((0, 1)\) : For any real number \( x \) such that \( 0 < x \) and \( x < 1 \), the exponential function evaluated at \( x \) is strictly less than \( \frac{1}{1 - x} \), i.e., \( \exp(x) < \frac{1}{1 - x} \).","theorem Real.exp_bound_div_one_sub_of_interval' {x : ℝ} (h1 : 0 < x) (h2 : x < 1) :
+    Real.exp x < 1 / (1 - x)",y,
+52,c052,topology,"Image of Topological Basis under Quotient Map and Open Map is a Topological Basis : For any topological spaces \( X \) and \( Y \), and a function \( \pi : X \to Y \), if \( V \) is a topological basis for \( X \) and \( \pi \) is a quotient map and an open map, then the image of \( V \) under \( \pi \), denoted \( \pi '' V \), is a topological basis for \( Y \).","theorem TopologicalSpace.IsTopologicalBasis.quotientMap {V : Set (Set X)} (hV : IsTopologicalBasis V)
+    (h' : QuotientMap π) (h : IsOpenMap π) : IsTopologicalBasis (Set.image π '' V)",n,
+53,c053,real_analysis,"Open Thickening of Open Thickening is a Subset of Open Thickening with Summed Radius : For any pseudo-emetric space \( \alpha \), any real numbers \( \epsilon \) and \( \delta \), and any subset \( s \subseteq \alpha \), the open \( \epsilon \)-thickening of the open \( \delta \)-thickening of \( s \) is a subset of the open \( (\epsilon + \delta) \)-thickening of \( s \). Formally, this is expressed as:
+\[
+\text{thickening } \epsilon \, (\text{thickening } \delta \, s) \subseteq \text{thickening } (\epsilon + \delta) \, s
+\]
+where \(\text{thickening } \delta \, s\) is the set of all points \( x \in \alpha \) such that the infimum of the distances from \( x \) to any point in \( s \) is less than \( \delta \).","theorem Metric.thickening_thickening_subset (ε δ : ℝ) (s : Set α) :
+    thickening ε (thickening δ s) ⊆ thickening (ε + δ) s",n,
+54,c054,real_analysis,"Multiplication by Positive Constant Preserves Tendsto to Infinity in Linearly Ordered Archimedean Semirings : For any type \( \alpha \) and a linearly ordered archimedean semiring \( R \), if \( r \) is a positive element of \( R \) and a function \( f : \alpha \to R \) tends to infinity along a filter \( l \) on \( \alpha \), then the function \( r \cdot f \) also tends to infinity along the same filter \( l \). Formally, if \( 0 < r \) and \( \lim_{x \to l} f(x) = \infty \), then \( \lim_{x \to l} (r \cdot f(x)) = \infty \).","theorem Filter.Tendsto.const_mul_atTop' (hr : 0 < r) (hf : Tendsto f l atTop) :
+    Tendsto (fun x => r * f x) l atTop",n,
+55,c055,competition,"USA Mathematical Olympiad 1975, Problem 2. Let A, B, C, D be four points in Euclidean space. Write AB for the
+distance from A to B, and similarly for the other pairs. Prove that
+
+  AC² + BD² + AD² + BC² ≥ AB² + CD².","theorem usa1975_p2
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (A B C D : E) :
+    ‖A - C‖ ^ 2 + ‖B - D‖ ^ 2 + ‖A - D‖ ^ 2 + ‖B - C‖ ^ 2
+      ≥ ‖A - B‖ ^ 2 + ‖C - D‖ ^ 2",n,
+56,c056,algebra,"Finite Presentation of Ring Homomorphism via Localization of Spanning Set Generating Unit Ideal: \( S \) is Finitely Presented if Localizations at Spanning Set are Finitely Presented : For any commutative rings \( R \), \( S \), and \( A \), where \( A \) is a finitely presented \( R \)-algebra, and a surjective \( R \)-algebra homomorphism \( f : A \to S \), if the set \( t \subseteq A \) generates the unit ideal of \( A \) (i.e., \( \text{span}(t) = A \)), and for each \( g \in t \), the localization \( S_{f(g)} \) of \( S \) at \( f(g) \) is finitely presented as an \( R \)-algebra, then \( S \) is finitely presented as an \( R \)-algebra.","theorem RingHom.finitePresentation_ofLocalizationSpanTarget_aux 
+    {R S A : Type*} [CommRing R] [CommRing S] [CommRing A] [Algebra R S] [Algebra R A]
+    [Algebra.FinitePresentation R A] (f : A →ₐ[R] S) (hf : Function.Surjective f)
+    (t : Finset A) (ht : Ideal.span (t : Set A) = ⊤)
+    (H : ∀ g : t, Algebra.FinitePresentation R (Localization.Away (f g))) :
+    Algebra.FinitePresentation R S",n,
+57,c057,real_analysis,"Convexity of the Logarithm of the Gamma Function on \( (0, \infty) \) : The function \( \log \circ \Gamma \) is convex on the open interval \( (0, \infty) \). This means that for any two points \( x, y \in (0, \infty) \) and any real numbers \( a, b \geq 0 \) such that \( a + b = 1 \), the following inequality holds:
+\[
+\log \Gamma(a \cdot x + b \cdot y) \leq a \cdot \log \Gamma(x) + b \cdot \log \Gamma(y).
+\]",theorem Real.convexOn_log_Gamma : ConvexOn ℝ (Ioi 0) (log ∘ Gamma),n,
+58,c058,linear_algebra,"For any linear map \( f : m \to n \) between two \( R \)-modules \( M \) and \( N \), if \( f \) is injective, then show that the induced map \( \text{funLeft}_R(M, f) : \text{Hom}(N, M) \to \text{Hom}(m, M) \) is surjective.","theorem LinearMap.funLeft_surjective_of_injective (f : m → n) (hf : Injective f) :
+    Surjective (funLeft R M f)",n,
+59,c059,linear_algebra,"For any set of indices $\iota$ with decidable equality, and given a family of submodules $p(i)$ over $R$ for each $i \in \iota$, show that for any index $i$, the submodule $p(i)$ is contained in the preimage under the linear map $\text{single}_R(\varphi i)$ of the product submodule $\Pi_{\text{univ}} p$ over the entire set of indices $\text{univ}$. In other words, prove $p(i) \leq \text{comap}(\text{single}_R(\varphi i))( \Pi_{\text{univ}} p)$.","theorem Submodule.le_comap_single_pi [DecidableEq ι] (p : (i : ι) → Submodule R (φ i)) {i} :
+    p i ≤ Submodule.comap (LinearMap.single R φ i : φ i →ₗ[R] _) (Submodule.pi Set.univ p)",n,
+60,c060,competition,"IMO 2005 Q4. Problem: Determine all positive integers relatively prime to all the terms of the infinite sequence
+`a n = 2 ^ n + 3 ^ n + 6 ^ n - 1`, for `n ≥ 1`.
+
+This is quite an easy problem, in which the key point is a modular arithmetic calculation with
+the sequence `a n` relative to an arbitrary prime.","theorem imo2005_q4 {k : ℕ} (hk : 0 < k) : (∀ n : ℕ, 1 ≤ n → IsCoprime (a n) k) ↔ k = 1",n,
+61,c061,real_analysis,"Pointwise Convergence of Indicator Functions: \(\lim_{i \to L} \mathbf{1}_{As_i}(x) = \mathbf{1}_A(x) \leftrightarrow \forall^\mathcal{F} i, x \in As_i \leftrightarrow x \in A\) : For any type \( \alpha \), a set \( A \subseteq \alpha \), a type \( \beta \) with a zero element and a topological space structure, and a filter \( L \) on an index type \( \iota \), if the complement of the set \(\{0\}\) is in the neighborhood filter of \( b \) and the complement of the set \(\{b\}\) is in the neighborhood filter of \( 0 \), then for every element \( x \in \alpha \), the following are equivalent:
+
+1. The indicator functions of the sets \( As_i \) evaluated at \( x \) tend to the indicator function of the set \( A \) evaluated at \( x \) pointwise with respect to the filter \( L \).
+2. For \( L \)-almost all \( i \), \( x \in As_i \) if and only if \( x \in A \).
+
+Formally, this is expressed as:
+\[
+\left( \lim_{i \to L} \mathbf{1}_{As_i}(x) = \mathbf{1}_A(x) \right) \leftrightarrow \left( \forall^\mathcal{F} i \in L, x \in As_i \leftrightarrow x \in A \right)
+\]","theorem tendsto_indicator_const_apply_iff_eventually' (b : β)
+    (nhd_b : {0}ᶜ ∈ 𝓝 b) (nhd_o : {b}ᶜ ∈ 𝓝 0) (x : α) :
+    Tendsto (fun i ↦ (As i).indicator (fun (_ : α) ↦ b) x) L (𝓝 (A.indicator (fun (_ : α) ↦ b) x))
+      ↔ ∀ᶠ i in L, (x ∈ As i ↔ x ∈ A)",y,
+62,c062,topology,"Continuity of Reduction to Interval \([a, a + p)\) at Left Endpoint : For any type \( \mathbb{𝕜} \) that is a linearly ordered additive commutative group with an Archimedean property and a topological space structure, and for any \( p \in \mathbb{𝕜} \) such that \( p > 0 \), the function \( \text{toIocMod}(p, a, \cdot) \) that reduces a number \( b \) to the interval \([a, a + p)\) modulo \( p \) is continuous at any point \( x \) within the left-infinite right-closed interval \((-\infty, x] \). Specifically, for any \( a, x \in \mathbb{𝕜} \), the function \( \text{toIocMod}(p, a, \cdot) \) is continuous at \( x \) within the interval \((-\infty, x] \).",theorem continuous_left_toIocMod : ContinuousWithinAt (toIocMod hp a) (Iic x) x,n,
+63,c063,topology,"Integrability of Continuous Functions on Compact Measurable Sets : For any function \( f : X \to E \) that is continuous on a compact set \( K \subseteq X \) and any measure \( \mu \) on \( X \) that is finite on compact sets, if \( K \) is measurable, then \( f \) is integrable on \( K \) with respect to \( \mu \).","theorem ContinuousOn.integrableOn_compact' 
+    (hK : IsCompact K) (h'K : MeasurableSet K) (hf : ContinuousOn f K) :
+    IntegrableOn f K μ",n,
+64,c064,linear_algebra,"Unit Property of the Reverse Characteristic Polynomial for Nilpotent Matrices : For any matrix \( M \) over a commutative ring \( R \) with a finite index type \( n \), if \( M \) is nilpotent, then the reverse of the characteristic polynomial of \( M \), denoted as \( \text{charpolyRev}(M) \), is a unit in the polynomial ring \( R[X] \).","theorem Matrix.isUnit_charpolyRev_of_isNilpotent (hM : IsNilpotent M) :
+    IsUnit M.charpolyRev",n,
+65,c065,complex_analysis,"Absolute Value of Complex Number is Bounded by \(\sqrt{2} \cdot \max(|\text{Re}(z)|, |\text{Im}(z)|)\) : For any complex number \( z \), the absolute value of \( z \) is less than or equal to \(\sqrt{2}\) times the maximum of the absolute values of its real and imaginary parts, i.e., \( |z| \leq \sqrt{2} \cdot \max(|\text{Re}(z)|, |\text{Im}(z)|) \).",theorem Complex.abs_le_sqrt_two_mul_max (z : ℂ) : Complex.abs z ≤ Real.sqrt 2 * max |z.re| |z.im|,y,
+66,c066,competition,"USA Mathematical Olympiad 2003, Problem 5. Prove that for a,b,c > 0:
+(2a+b+c)² / (2a²+(b+c)²) + (2b+c+a)² / (2b²+(c+a)²) + (2c+a+b)² / (2c²+(a+b)²) ≤ 8","theorem usa2003_p5 {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
+    (2*a+b+c)^2/(2*a^2+(b+c)^2) + (2*b+c+a)^2/(2*b^2+(c+a)^2) +
+    (2*c+a+b)^2/(2*c^2+(a+b)^2) ≤ 8",n,
+67,c067,linear_algebra,"Membership in Pushforward Submodule via Semilinear Equivalence: \( x \in \text{Submodule.map}(e)(p) \iff e^{-1}(x) \in p \) : For any semirings \( R \) and \( R_2 \), and modules \( M \) and \( M_2 \) over \( R \) and \( R_2 \) respectively, if \( \tau_{12} : R \to R_2 \) and \( \tau_{21} : R_2 \to R \) are semiring homomorphisms that form a ring homomorphism inverse pair, and \( p \) is a submodule of \( M \), then for any semilinear equivalence \( e : M \equiv_{\tau_{12}} M_2 \) and any element \( x \in M_2 \), the following holds:
+\[ x \in \text{Submodule.map}(e)(p) \iff e^{-1}(x) \in p. \]","theorem Submodule.mem_map_equiv {e : M ≃ₛₗ[τ₁₂] M₂} {x : M₂} :
+    x ∈ p.map (e : M →ₛₗ[τ₁₂] M₂) ↔ e.symm x ∈ p",n,
+68,c068,complex_analysis,"For any positive real number $r$ and real number $\theta$, show that the argument of the complex number $r(\cos \theta + \sin \theta \cdot i)$ is equal to the modulo $2\pi$ value of $\theta$ in the interval $(-\pi, \pi]$.","theorem Complex.arg_mul_cos_add_sin_mul_I_eq_toIocMod {r : ℝ} (hr : 0 < r) (θ : ℝ) :
+    arg (r * (cos θ + sin θ * I)) = toIocMod Real.two_pi_pos (-π) θ",y,
+69,c069,real_analysis,"Right Addition Preserves Strict Inequality in Natural Numbers : For any natural numbers \( n \) and \( m \) such that \( n < m \), and for any natural number \( k \), it holds that \( n + k < m + k \).","theorem summable_schlomilch_iff_of_nonneg {C : ℕ} {u : ℕ → ℕ} {f : ℕ → ℝ} (h_nonneg : ∀ n, 0 ≤ f n)
+    (hf : ∀ ⦃m n⦄, 0 < m → m ≤ n → f n ≤ f m) (h_pos : ∀ n, 0 < u n)
+    (hu_strict : StrictMono u) (hC_nonzero : C ≠ 0) (h_succ_diff : SuccDiffBounded C u) :
+    (Summable fun k : ℕ => (u (k + 1) - (u k : ℝ)) * f (u k)) ↔ Summable f",y,
+70,c070,algebra,"Closure of Preimage under Natural Homomorphism Equals Top Subgroup : For any group $G$ and any set $s$ of elements from $G$, the closure of the preimage of $s$ under the natural group homomorphism from the closure of $s$ to $G$ is equal to the top subgroup, which is the entire group $G$ itself. In other words, the smallest subgroup containing all elements whose image under the natural homomorphism is in $s$ is the whole group $G$.",theorem Subgroup.closure_preimage_eq_top (s : Set G) : closure ((closure s).subtype ⁻¹' s) = ⊤,n,
+71,c071,competition,"USA Mathematical Olympiad 1976, Problem 1. The squares of a 4 x 7 chess board are colored red or blue. Show that however
+the coloring is done, we can find a rectangle with four distinct corner
+squares all the same color. Find a counter-example to show that this is not
+true for a 4 x 6 board.",theorem usa1976_p1_first (c : Fin 4 → Fin 7 → Bool) : HasMonoRectangle c,n,
+72,c072,complex_analysis,"Differentiability and Continuity of Inverse Interpolation on Vertical Strip: \( \text{invInterpStrip}(f, z, \varepsilon) \) is \( \text{diffContOnCl} \) on \( \text{Re}(z) \in (0, 1) \) : For any normed additive commutative group \( E \) and a function \( f : \mathbb{C} \to E \), if \( \varepsilon > 0 \), then the function \( z \mapsto \text{invInterpStrip}(f, z, \varepsilon) \) is differentiable and continuous on the closure of the vertical strip \( \text{Re}(z) \in (0, 1) \). Here, \( \text{invInterpStrip}(f, z, \varepsilon) \) is defined as \( (\varepsilon + M(0))^{z - 1} \cdot (\varepsilon + M(1))^{-z} \), where \( M(x) \) is the supremum of the norms of \( f \) on the vertical line \( \text{Re}(z) = x \).","theorem Complex.HadamardThreeLines.diffContOnCl_invInterpStrip {ε : ℝ} (hε : ε > 0) :
+    DiffContOnCl ℂ (fun z ↦ invInterpStrip f z ε) (verticalStrip 0 1)",n,
+73,c073,linear_algebra,"For any matrices $A, B \in \mathcal{M}_{n \times n}(R)$ where $R$ is a ring, if $A$ and $B$ are elements of the submodule of skew-adjoint matrices with respect to a given involution $J$, show that the bracket $[A, B]$ defined as $AB - BA$ is also an element of the submodule of skew-adjoint matrices with respect to $J$.","theorem Matrix.isSkewAdjoint_bracket {A B : Matrix n n R} (hA : A ∈ skewAdjointMatricesSubmodule J)
+    (hB : B ∈ skewAdjointMatricesSubmodule J) : ⁅A, B⁆ ∈ skewAdjointMatricesSubmodule J",n,
+74,c074,linear_algebra,"For a reflexive bilinear map $B : M \to M \to M_1$ over a ring $R$, and a submodule $W$ of $M$, if $W$ has a trivial intersection with its orthogonal complement with respect to $B$, that is, $W \cap W^{\perp_B} = \{0\}$, then the restriction of $B$ to $W \times W$ is nondegenerate.","theorem LinearMap.nondegenerate_restrict_of_disjoint_orthogonal {B : M →ₗ[R] M →ₗ[R] M₁} (hB : B.IsRefl)
+    {W : Submodule R M} (hW : Disjoint W (W.orthogonalBilin B)) :
+    (B.domRestrict₁₂ W W).Nondegenerate",n,
+75,c075,real_analysis,"Arctangent Addition Identity: \(\arctan(x) + \arctan(y) = \arctan\left(\frac{x + y}{1 - x \cdot y}\right) + \pi\) for \( 1 < x \cdot y \) and \( 0 < x \) : For any real numbers \( x \) and \( y \) such that \( 1 < x \cdot y \) and \( 0 < x \), the sum of their arctangents is equal to the arctangent of \(\frac{x + y}{1 - x \cdot y}\) plus \(\pi\), i.e., \(\arctan(x) + \arctan(y) = \arctan\left(\frac{x + y}{1 - x \cdot y}\right) + \pi\).","theorem Real.arctan_add_eq_add_pi {x y : ℝ} (h : 1 < x * y) (hx : 0 < x) :
+    arctan x + arctan y = arctan ((x + y) / (1 - x * y)) + π",y,
+76,c076,real_analysis,"Derivative of q-ary Entropy Function is Not Continuous at Zero : For any natural number \( q \), the derivative of the \( q \)-ary entropy function \( \text{q-ary entropy}(q, p) \) is not continuous at \( p = 0 \).","theorem Real.not_continuousAt_deriv_qaryEntropy_zero :
+    ¬ContinuousAt (deriv (qaryEntropy q)) 0",n,
+77,c077,linear_algebra,"Eigenvalue from Root of Minimal Polynomial: \( \mu \) is an Eigenvalue if \( \mu \) is a Root of \( \minpoly(f) \) : For any field \( K \) and any finite-dimensional vector space \( V \) over \( K \), if \( f \) is a linear map from \( V \) to \( V \) and \( \mu \) is a root of the minimal polynomial of \( f \), then \( \mu \) is an eigenvalue of \( f \). In other words, if \( \mu \) is a root of the minimal polynomial of \( f \), then there exists a nonzero vector \( x \in V \) such that \( f(x) = \mu \cdot x \).",theorem Module.End.hasEigenvalue_of_isRoot (h : (minpoly K f).IsRoot μ) : f.HasEigenvalue μ,n,
+78,c078,competition,"International Mathematical Olympiad 2001, Problem 6. Let a, b, c, d be integers with a > b > c > d > 0. Suppose that
+
+  ac + bd = (a + b - c + d) * (-a + b + c + d).
+
+Prove that ab + cd is not prime.","theorem imo2001_p6 {a b c d : ℤ} (hd : 0 < d) (hdc : d < c) (hcb : c < b) (hba : b < a)
+    (h : a * c + b * d = (a + b - c + d) * (-a + b + c + d)) : ¬Prime (a * b + c * d)",n,
+79,c079,topology,"Closed Set Multiplied by Closure of Identity Equals Closed Set: \( F \cdot \overline{\{1\}} = F \) : For any topological group \( G \) and any closed subset \( F \subseteq G \), the product of \( F \) with the closure of the singleton set containing the identity element is equal to \( F \), i.e., \( F \cdot \overline{\{1\}} = F \).","theorem IsClosed.mul_closure_one_eq {F : Set G} (hF : IsClosed F) :
+    F * (closure {1} : Set G) = F",n,
+80,c080,topology,"Finite Subcover of Neighborhoods for Compact Sets : For any topological space \( X \) and a compact set \( s \subseteq X \), if \( U \) is a family of sets such that for every \( x \in s \) and every proof \( hx \) that \( x \in s \), \( U(x, hx) \) is a neighborhood of \( x \), then there exists a finite subset \( t \subseteq s \) such that the union of the sets \( U(x, hx) \) for \( x \in t \) is a neighborhood of \( s \). Formally, this means:
+\[
+\text{If } s \text{ is compact and } U \text{ is a family of sets such that } U(x, hx) \in \mathcal{N}(x) \text{ for all } x \in s \text{ and } hx : x \in s, \text{ then there exists a finite } t \subseteq s \text{ such that } \bigcup_{x \in t} U(x, hx) \in \mathcal{N}^s.
+\]","theorem IsCompact.elim_nhds_subcover_nhdsSet' (hs : IsCompact s) (U : ∀ x ∈ s, Set X)
+    (hU : ∀ x hx, U x hx ∈ 𝓝 x) : ∃ t : Finset s, (⋃ x ∈ t, U x.1 x.2) ∈ 𝓝ˢ s",y,
+81,c081,competition,"USA Mathematical Olympiad 1972, Problem 1. Let (a, b, ... , k) denote the greatest common divisor of the integers a, b, ... k
+and [a, b, ... , k] denote their least common multiple.
+
+Show that for any positive integers a, b, c we have
+(a, b, c)² [a, b] [b, c] [c, a] = [a, b, c]² (a, b) (b, c) (c, a).","theorem usa1972_p1 (a b c : ℕ) :
+  (gcd a (gcd b c)) ^ 2 * lcm a b * lcm b c * lcm c a =
+  (lcm a (lcm b c)) ^ 2 * gcd a b * gcd b c * gcd c a",n,
+82,c082,complex_analysis,"Argument of Complex Number is Less Than \(\frac{\pi}{2}\) if and only if Real Part is Positive, Imaginary Part is Negative, or \( z = 0 \) : For any complex number \( z \), the argument of \( z \) is strictly less than \(\frac{\pi}{2}\) if and only if the real part of \( z \) is strictly greater than 0, or the imaginary part of \( z \) is strictly less than 0, or \( z \) is the zero complex number, i.e., \(\arg(z) < \frac{\pi}{2} \leftrightarrow 0 < \text{Re}(z) \lor \text{Im}(z) < 0 \lor z = 0\).",theorem Complex.arg_lt_pi_div_two_iff {z : ℂ} : arg z < π / 2 ↔ 0 < re z ∨ im z < 0 ∨ z = 0,y,
+83,c083,algebra,"Existence of Prime Ideal Over a Prime Ideal in an Integral Domain Extension : For any commutative rings \( R \) and \( S \) with \( S \) being an \( R \)-algebra and \( S \) being an integral extension of \( R \), and for any prime ideal \( P \) of \( R \) and any prime ideal \( I \) of \( S \), if the preimage of \( I \) under the canonical ring homomorphism \( \text{algebraMap} : R \to S \) is contained in \( P \), then there exists a prime ideal \( Q \) of \( S \) such that \( Q \) contains \( I \) and the preimage of \( Q \) under \( \text{algebraMap} \) is equal to \( P \).","theorem Ideal.exists_ideal_over_prime_of_isIntegral_of_isPrime 
+    [Algebra.IsIntegral R S] (P : Ideal R) [IsPrime P]
+    (I : Ideal S) [IsPrime I] (hIP : I.comap (algebraMap R S) ≤ P) :
+    ∃ Q ≥ I, IsPrime Q ∧ Q.comap (algebraMap R S) = P",n,
+84,c084,topology,"Countable Cover of Neighborhoods in a Second-Countable Topology: \(\alpha \subseteq \bigcup_{x \in s} f(x)\) : For any topological space \( \alpha \) with a second-countable topology, and for any function \( f : \alpha \to \text{Set}(\alpha) \), if \( f(x) \) is a neighborhood of \( x \) for every \( x \in \alpha \), then there exists a countable subset \( s \subseteq \alpha \) such that the union of the sets \( f(x) \) for \( x \in s \) covers the entire space \( \alpha \). Formally, this can be written as:
+\[
+\forall x \in \alpha, f(x) \in \mathcal{N}(x) \implies \exists s \subseteq \alpha, \, s \text{ is countable} \land \alpha \subseteq \bigcup_{x \in s} f(x)
+\]","theorem TopologicalSpace.countable_cover_nhds [SecondCountableTopology α] {f : α → Set α} (hf : ∀ x, f x ∈ 𝓝 x) :
+    ∃ s : Set α, s.Countable ∧ ⋃ x ∈ s, f x = univ",n,
+85,c085,competition,"IMO 1985 Q2. Fix a natural number $n ≥ 3$ and define $N=\{1, 2, 3, \dots, n-1\}$. Fix another natural number
+$j ∈ N$ coprime to $n$. Each number in $N$ is now colored with one of two colors, say red or black,
+so that:
+
+1. $i$ and $n-i$ always receive the same color, and
+2. $i$ and $|j-i|$ receive the same color for all $i ∈ N, i ≠ j$.
+
+Prove that all numbers in $N$ must receive the same color.
+
+## Solution
+
+Let $a \sim b$ denote that $a$ and $b$ have the same color.
+Because $j$ is coprime to $n$, every number in $N$ is of the form $kj\bmod n$ for a unique
+$1 ≤ k < n$, so it suffices to show that $kj\bmod n \sim (k-1)j\bmod n$ for $1 < k < n$.
+In this range of $k$, $kj\bmod n ≠ j$, so
+
+* if $kj\bmod n > j$, $kj\bmod n \sim kj\bmod n - j = (k-1)j\bmod n$ using rule 2;
+* if $kj\bmod n < j$, $kj\bmod n \sim j - kj\bmod n \sim n - j + kj\bmod n = (k-1)j\bmod n$
+  using rule 2 then rule 1.","theorem result {n j : ℕ} (hn : 3 ≤ n) (hj : j ∈ Set.Ico 1 n) (cpj : Coprime n j)
+    {C : ℕ → Fin 2} (hC : Condition n j C) {i : ℕ} (hi : i ∈ Set.Ico 1 n) :
+    C i = C j",n,
+86,c086,real_analysis,"Logarithm of a Natural Number Equals Sum of Logarithms of Prime Factors: \(\log(n) = \sum_{p \mid n} \text{padicValNat}(p, n) \cdot \log(p)\) : For any natural number \( n \), the logarithm of \( n \) (considered as a real number) is equal to the sum of the logarithms of its prime factors, each multiplied by their respective multiplicity. Formally, for any \( n \in \mathbb{N} \),
+\[
+\log(n) = \sum_{p \in \text{prime factors of } n} \text{multiplicity}(p, n) \cdot \log(p).
+\]
+Here, \(\text{multiplicity}(p, n)\) is the \( p \)-adic valuation of \( n \), denoted as \(\text{padicValNat}(p, n)\).","theorem Real.log_nat_eq_sum_factorization (n : ℕ) :
+    log n = n.factorization.sum fun p t => t * log p",y,
+87,c087,topology,"Measurability of Piecewise Continuous Functions : If functions \( f \) and \( g \) are continuous on a set \( s \) and its complement \( s^c \) respectively, and \( s \) is a measurable set, then the piecewise function defined as:
+\[
+h(x) = 
+\begin{cases} 
+f(x) & \text{if } x \in s \\
+g(x) & \text{if } x \notin s 
+\end{cases}
+\]
+is measurable.","theorem ContinuousOn.measurable_piecewise {f g : α → γ} {s : Set α} [∀ j : α, Decidable (j ∈ s)]
+    (hf : ContinuousOn f s) (hg : ContinuousOn g sᶜ) (hs : MeasurableSet s) :
+    Measurable (s.piecewise f g)",n,
+88,c088,real_analysis,"Derivative of a Function Multiplied by a Constant in a Normed Field : For any nontrivially normed field \(\mathbb{𝕜}\), any normed field \(\mathbb{𝕜}'\), and any normed algebra \(\mathbb{𝕜} \to \mathbb{𝕜}'\), if \(u : \mathbb{𝕜} \to \mathbb{𝕜}'\) is differentiable at a point \(x \in \mathbb{𝕜}\), and \(v \in \mathbb{𝕜}'\) is a constant, then the derivative of the function \(y \mapsto u(y) \cdot v\) at \(x\) is given by \(\text{deriv}(u \cdot v, x) = \text{deriv}(u, x) \cdot v\).",theorem deriv_mul_const_field (v : 𝕜') : deriv (fun y => u y * v) x = deriv u x * v,y,
+89,c089,real_analysis,"Cosine of Pi Over Three Equals One Half : The cosine function evaluated at \( x = \frac{\pi}{3} \) is equal to \( \frac{1}{2} \), i.e., \( \cos\left(\frac{\pi}{3}\right) = \frac{1}{2} \).",theorem Real.cos_pi_div_three : cos (π / 3) = 1 / 2,y,
+90,c090,topology,"Tychonoff's Theorem: Infinite Product of Compact Sets is Compact : For any type \( \iota \) and a family of topological spaces \( X \) indexed by \( \iota \), if each set \( s_i \) in \( X_i \) is compact, then the set of all functions \( x : \prod_{i : \iota} X_i \) such that \( x(i) \in s_i \) for all \( i \in \iota \) is also compact. In other words, if \( s_i \) is a compact set in \( X_i \) for each \( i \), then the set \( \{ x \mid \forall i, x(i) \in s_i \} \) is compact in the product space \( \prod_{i : \iota} X_i \).","theorem isCompact_pi_infinite {s : ∀ i, Set (X i)} :
+    (∀ i, IsCompact (s i)) → IsCompact { x : ∀ i, X i | ∀ i, x i ∈ s i }",n,
+91,c091,algebra,"Jacobson Radical Equals Ideal if and Only if Elements Outside Ideal are Not in Maximal Ideals Containing It: \( I^{\text{Jacobson}} = I \leftrightarrow \forall x \notin I, \exists M \, (I \leq M \text{ and } M \text{ is maximal}) \, (x \notin M) \) : For any ring \( R \) and any ideal \( I \) of \( R \), the Jacobson radical of \( I \) is equal to \( I \) if and only if for every element \( x \) not in \( I \), there exists a maximal ideal \( M \) containing \( I \) such that \( x \) is not in \( M \). In other words, \( I^{\text{Jacobson}} = I \) if and only if every element outside \( I \) is also outside some maximal ideal containing \( I \).","theorem Ideal.eq_jacobson_iff_not_mem :
+    I.jacobson = I ↔ ∀ (x) (_ : x ∉ I), ∃ M : Ideal R, (I ≤ M ∧ M.IsMaximal) ∧ x ∉ M",n,
+92,c092,real_analysis,"Closed Thickening as Intersection of Open Thickenings with Radii in a Nonempty Subset : For any pseudo-emetric space \( \alpha \) and any non-negative real number \( \delta \), if \( s \) is a subset of the interval \( (0, \infty) \) such that for every \( \epsilon > \delta \), the intersection \( s \cap [\delta, \epsilon) \) is nonempty, then the closed \( \delta \)-thickening of a set \( E \subseteq \alpha \) is equal to the intersection of all open thickenings of \( E \) with radii \( \epsilon \) in \( s \). Formally, for \( \delta \geq 0 \),
+\[ \text{Metric.cthickening } \delta \, E = \bigcap_{\epsilon \in s} \text{Metric.thickening } \epsilon \, E. \]","theorem Metric.cthickening_eq_iInter_thickening' {δ : ℝ} (δ_nn : 0 ≤ δ) (s : Set ℝ) (hsδ : s ⊆ Ioi δ)
+    (hs : ∀ ε, δ < ε → (s ∩ Ioc δ ε).Nonempty) (E : Set α) :
+    cthickening δ E = ⋂ ε ∈ s, thickening ε E",n,
+93,c093,complex_analysis,"Continuity of the Absolute Value of the Circle Transform Function on the Product of a Closed Ball and the Real Line : For any real numbers \( R \) and \( r \) such that \( r < R \), and for any complex number \( z \), the function \( w \mapsto \left| \frac{1}{(z + R e^{2\pi i t}) - w} \right| \) is continuous on the set \( \text{closedBall}(z, r) \times \mathbb{R} \).","theorem Complex.continuousOn_abs_circleTransformBoundingFunction {R r : ℝ} (hr : r < R) (z : ℂ) :
+    ContinuousOn (abs ∘ circleTransformBoundingFunction R z) (closedBall z r ×ˢ univ)",y,
+94,c094,algebra,"Equivalence of Left Multiplication by Subgroup Element in Complement Decomposition : For any group \( G \) and subgroups \( H \) and \( T \) of \( G \) such that \( H \) and \( T \) are complements, if \( h \in H \) and \( g \in G \), then the equivalence \( \text{equiv} \) defined by the complement property satisfies:
+\[
+\text{equiv}(h \cdot g) = (h \cdot (hHT.\text{equiv}(g).1), hHT.\text{equiv}(g).2)
+\]
+where \( hHT.\text{equiv} \) is the equivalence map from \( G \) to \( H \times T \).","theorem Subgroup.IsComplement.equiv_mul_left (h : H) (g : G) :
+    hHT.equiv (h * g) = (h * (hHT.equiv g).fst, (hHT.equiv g).snd)",y,
+95,c095,competition,"USA Mathematical Olympiad 1994, Problem 1. a₁, a₂, a₃, ... are positive integers such that aₙ > aₙ₋₁ + 1.
+Put bₙ = a₁ + a₂ + ... + aₙ. Show that there is always a square in the
+range bₙ, bₙ+1, bₙ+2, ... , bₙ₊₁-1.","theorem usa1994_p1 (a : ℕ → ℕ) (ha : ∀ i, 0 < a i)
+    (h : ∀ i, a i + 1 < a (i + 1)) (n : ℕ) (hn : 1 ≤ n) :
+    ∃ m : ℕ, (∑ i ∈ Finset.range n, a i) ≤ m ^ 2 ∧
+      m ^ 2 < ∑ i ∈ Finset.range (n + 1), a i",n,
+96,c096,competition,"USA Mathematical Olympiad 2004, Problem 5. Prove that for a,b,c > 0,
+(a⁵ - a² + 3) (b⁵ - b² + 3) (c⁵ - c² + 3) ≥ (a + b + c)³.","theorem usa2004_p5 {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
+    (a + b + c) ^ 3 ≤ (a^5 - a^2 + 3) * (b^5 - b^2 + 3) * (c^5 - c^2 + 3)",n,
+97,c097,topology,"Cantor's Intersection Theorem for Directed Families of Compact Closed Sets : For any topological space \( X \) and a directed family of nonempty, compact, and closed sets \( \{t_i\}_{i \in \iota} \) in \( X \), the intersection of all sets in the family is nonempty, i.e., \( \bigcap_{i \in \iota} t_i \neq \emptyset \).","theorem IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed 
+    {ι : Type v} [hι : Nonempty ι] (t : ι → Set X) (htd : Directed (· ⊇ ·) t)
+    (htn : ∀ i, (t i).Nonempty) (htc : ∀ i, IsCompact (t i)) (htcl : ∀ i, IsClosed (t i)) :
+    (⋂ i, t i).Nonempty",y,
+98,c098,algebra,"Injective Monoid Homomorphism Preserves Finitely Generated Submonoids: \( e(P) \) finitely generated implies \( P \) finitely generated : For any monoids \( M \) and \( M' \), and a submonoid \( P \) of \( M \), if the monoid homomorphism \( e : M \to M' \) is injective and the image of \( P \) under \( e \), denoted as \( e(P) \), is finitely generated, then \( P \) itself is finitely generated.","theorem Submonoid.FG.map_injective {M' : Type*} [Monoid M'] {P : Submonoid M} (e : M →* M')
+    (he : Function.Injective e) (h : (P.map e).FG) : P.FG",n,
+99,c099,algebra,"Complementary Subgroups are Complement Elements in the Lattice of Subgroups: \( H \sqcup K = G \) and \( H \sqcap K = \{1\} \) : For any group \( G \) and subgroups \( H \) and \( K \) of \( G \), if \( H \) and \( K \) are complements (i.e., \( H \) and \( K \) are disjoint and every element \( g \in G \) can be written uniquely as a product \( h \cdot k \) for \( h \in H \) and \( k \in K \)), then \( H \) and \( K \) are complement elements in the lattice of subgroups of \( G \). This means that the join (supremum) of \( H \) and \( K \) is the top element \( \top \) (i.e., \( H \sqcup K = G \)) and the meet (infimum) of \( H \) and \( K \) is the bottom element \( \bot \) (i.e., \( H \sqcap K = \{1\}\)).",theorem Subgroup.IsComplement'.isCompl (h : IsComplement' H K) : IsCompl H K,n,
+100,c100,topology,"Continuity of Gaussian Integral Function at Complex Numbers with Positive Real Part: \( f(c) = \int_{\mathbb{R}} \exp(-c x^2) \, dx \) is Continuous at \( b \) if \( 0 < \text{Re}(b) \) : For any complex number \( b \) with a positive real part, the function \( f(c) = \int_{\mathbb{R}} \exp(-c x^2) \, dx \) is continuous at \( b \). In other words, if \( 0 < \text{Re}(b) \), then the function \( f \) defined by the Gaussian integral is continuous at \( b \).","theorem continuousAt_gaussian_integral (b : ℂ) (hb : 0 < re b) :
+    ContinuousAt (fun c : ℂ => ∫ x : ℝ, cexp (-c * (x : ℂ) ^ 2)) b",n,
+101,c101,competition,"IMO 2000 Q2. Let `A`, `B`, `C` be positive reals with `ABC = 1`. Prove that
+`(A - 1 + 1 / B)(B - 1 + 1 / C)(C - 1 + 1 / A) ≤ 1`.
+
+## Solution
+
+We follow the first solution from
+<https://artofproblemsolving.com/wiki/index.php?title=2000_IMO_Problems/Problem_2>.
+
+We parametrize `A = x / y`, `B = y / z`, `C = z / x` where `x, y, z > 0`.
+This reduces the problem to proving `(x - y + z)(y - z + x)(z - x + y) ≤ xyz`.
+
+Writing `u = x - y + z`, `v = y - z + x`, `w = z - x + y`, we have `u + v = 2x`,
+`v + w = 2y`, `w + u = 2z`, so any two of `u`, `v`, `w` have a positive sum and hence
+at most one of them can be nonpositive. If one is nonpositive the left-hand side is
+nonpositive and the inequality is clear. Otherwise all three are positive, and by AM-GM
+`uv ≤ ((u + v) / 2) ^ 2 = x ^ 2`, and similarly `vw ≤ y ^ 2` and `wu ≤ z ^ 2`; multiplying
+these gives `(uvw) ^ 2 ≤ (xyz) ^ 2`, from which the inequality follows.
+
+## References
+
+* <https://artofproblemsolving.com/wiki/index.php?title=2000_IMO_Problems/Problem_2>","theorem imo2000_q2 {A B C : ℝ}
+    (A_pos : 0 < A) (B_pos : 0 < B) (C_pos : 0 < C) (h_prod : A * B * C = 1) :
+    (A - 1 + 1 / B) * (B - 1 + 1 / C) * (C - 1 + 1 / A) ≤ 1",n,
+102,c102,linear_algebra,"Operator Norm of Matrix Product is Bounded by Product of Operator Norms : For any types \( m \), \( n \), and \( l \), and any ring \( \mathbb{𝕜} \) that is an instance of `RCLike`, the operator norm of the product of two matrices \( A \) and \( B \) is bounded by the product of their operator norms. Specifically, for matrices \( A : \text{Matrix } m \, n \, \mathbb{𝕜} \) and \( B : \text{Matrix } n \, l \, \mathbb{𝕜} \), it holds that \( \|A * B\| \leq \|A\| * \|B\| \).","theorem Matrix.l2_opNorm_mul (A : Matrix m n 𝕜) (B : Matrix n l 𝕜) :
+    ‖A * B‖ ≤ ‖A‖ * ‖B‖",n,
+103,c103,linear_algebra,"In finite dimensions, for any linear endomorphism \(f\) on vector space \(V\) over field \(K\), and for any submodule \(p\) of \(V\) invariant under \(f\), if the generalized eigenspaces of \(f\) span the whole space \(V\), then the generalized eigenspaces of the restriction of \(f\) to \(p\) also span the whole submodule \(p\). That is, \(\bigvee_{\mu} \bigvee_{k} \text{genEigenspace}(f, \mu, k) = \top\) implies \(\bigvee_{\mu} \bigvee_{k} \text{genEigenspace}(\text{restrict}(f, p), \mu, k) = \top\).","theorem Module.End.iSup_genEigenspace_restrict_eq_top 
+    {p : Submodule K V} {f : Module.End K V} [FiniteDimensional K V]
+    (h : ∀ x ∈ p, f x ∈ p) (h' : ⨆ μ, ⨆ k, f.genEigenspace μ k = ⊤) :
+    ⨆ μ, ⨆ k, Module.End.genEigenspace (LinearMap.restrict f h) μ k = ⊤",n,
+104,c104,linear_algebra,"Span of \( \mathbb{Z} \)-basis of a \( \mathbb{Z} \)-lattice equals the lattice : For any normed linear ordered field \( K \) with a solid norm and a floor ring structure, and for any finite-dimensional normed vector space \( E \) over \( K \) that is also a proper space, if \( L \) is a discrete additive subgroup of \( E \) that is a \( \mathbb{Z} \)-lattice, and \( b \) is a \( \mathbb{Z} \)-basis of \( L \), then the span of the range of the \( K \)-basis obtained from \( b \) via the function `Basis.ofZlatticeBasis` is equal to \( L \). Formally, this can be written as:
+\[
+\text{Submodule.span}(\mathbb{Z}, \text{Set.range}(b)) = L
+\]
+where \( b \) is the \( \mathbb{Z} \)-basis of \( L \) and \( \text{Set.range}(b) \) is the set of all elements in \( E \) that are in the range of \( b \).","theorem Basis.ofZlatticeBasis_span :
+    (span ℤ (Set.range (b.ofZlatticeBasis K))).toAddSubgroup = L",n,
+105,c105,real_analysis,"Infimum of Scalar Multiplication by Nonpositive Scalar Equals Scalar Times Supremum : For any type \(\alpha\) that is a linear ordered field, and for any scalar \(a \in \alpha\) such that \(a \leq 0\), and for any set \(s \subseteq \mathbb{R}\), the infimum of the set \(a \cdot s\) is equal to \(a\) times the supremum of the set \(s\). In other words, \(\inf (a \cdot s) = a \cdot \sup s\).",theorem Real.sInf_smul_of_nonpos (ha : a ≤ 0) (s : Set ℝ) : sInf (a • s) = a • sSup s,y,
+106,c106,complex_analysis,"Integral of Derivative on Circle is Zero: \( \oint_{|z-c|=R} f'(z) \, dz = 0 \) : For any complex Banach space \( E \), if \( f : \mathbb{C} \to E \) is a function that has a derivative \( f' : \mathbb{C} \to E \) on the circle \( |z - c| = R \) with \( R > 0 \), and if \( f' \) is differentiable at every point on this circle, then the integral of \( f' \) over the circle is zero, i.e.,
+\[
+\oint_{|z-c|=R} f'(z) \, dz = 0.
+\]","theorem circleIntegral.integral_eq_zero_of_hasDerivWithinAt' [CompleteSpace E] {f f' : ℂ → E} {c : ℂ} {R : ℝ}
+    (h : ∀ z ∈ sphere c |R|, HasDerivWithinAt f (f' z) (sphere c |R|) z) :
+    (∮ z in C(c, R), f' z) = 0",y,
+107,c107,complex_analysis,"Exponential of Conjugate Equals Conjugate of Exponential in Complex Numbers : For any complex number \( x \in \mathbb{C} \), the complex exponential function evaluated at the complex conjugate of \( x \) is equal to the complex conjugate of the complex exponential function evaluated at \( x \), i.e., \(\exp(\overline{x}) = \overline{\exp(x)}\).",theorem Complex.exp_conj : exp (conj x) = conj (exp x),y,
+108,c108,algebra,"Finite Group of Order Dividing a Prime is Cyclic : For any finite group \( G \) of order dividing a prime number \( p \), \( G \) is cyclic. In other words, if the cardinality of \( G \) is a divisor of a prime number \( p \), then \( G \) is generated by a single element.","theorem isCyclic_of_card_dvd_prime {α : Type u} [Group α] {p : ℕ} [hp : Fact p.Prime]
+    (h : Nat.card α ∣ p) : IsCyclic α",y,
+109,c109,linear_algebra,"Block Diagonal of Diagonal Matrices Equals Diagonal of Block Diagonal: $\text{blockDiagonal}'(k \mapsto \text{diagonal}(d k)) = \text{diagonal}((i, k) \mapsto d i k)$ : For any type \( o \), a family of types \( m' : o \to \text{Type} \), and a type \( \alpha \) with decidable equality on \( o \) and a zero element in \( \alpha \), and for any function \( d : o \to m' i \to \alpha \), the block diagonal matrix constructed from the diagonal matrices \( \text{diagonal}(d k) \) for each \( k \in o \) is equal to the diagonal matrix formed by the function \( d \) applied to the dependent pairs \( (i, k) \). Formally, if \( d : o \to m' i \to \alpha \) is a function, then the block diagonal matrix \( \text{blockDiagonal}'(k \mapsto \text{diagonal}(d k)) \) is equal to the diagonal matrix \( \text{diagonal}((i, k) \mapsto d i k) \).","theorem Matrix.blockDiagonal'_diagonal [∀ i, DecidableEq (m' i)] (d : ∀ i, m' i → α) :
+    (blockDiagonal' fun k => diagonal (d k)) = diagonal fun ik => d ik.1 ik.2",n,
+110,c110,topology,"Every Closed Set in a Noetherian Space is a Finite Union of Irreducible Closed Sets : In a Noetherian space \( \alpha \), every closed set \( s \subseteq \alpha \) can be expressed as a finite union of irreducible closed sets. Formally, if \( s \) is a closed set in \( \alpha \), then there exists a finite set \( S \) of closed sets such that each set \( t \in S \) is irreducible and \( s = \bigcup_{t \in S} t \).","theorem TopologicalSpace.NoetherianSpace.exists_finite_set_isClosed_irreducible [NoetherianSpace α]
+    {s : Set α} (hs : IsClosed s) : ∃ S : Set (Set α), S.Finite ∧
+      (∀ t ∈ S, IsClosed t) ∧ (∀ t ∈ S, IsIrreducible t) ∧ s = ⋃₀ S",n,
+111,c111,linear_algebra,"Nil-rank is Bounded by Trailing Degree of Characteristic Polynomial: \(\text{nil-rank}(\varphi) \leq \text{natTrailingDegree}(\text{charpoly}(\varphi(x)))\) : For any finite free modules \( L \) and \( M \) over a nontrivial commutative ring \( R \), and for any linear family of endomorphisms \( \varphi : L \to_{\text{lin}} R \, \text{End}_R M \), the nil-rank of \( \varphi \) is less than or equal to the trailing degree of the characteristic polynomial of \( \varphi(x) \) for any \( x \in L \). Mathematically, this is expressed as:
+\[
+\text{nil-rank}(\varphi) \leq \text{natTrailingDegree}(\text{charpoly}(\varphi(x)))
+\]","theorem LinearMap.nilRank_le_natTrailingDegree_charpoly (x : L) :
+    nilRank φ ≤ (φ x).charpoly.natTrailingDegree",n,
+112,c112,complex_analysis,"Cosine of Complex Number Equals Zero if and only if \(\theta = \frac{(2k + 1)\pi}{2}\) : For any complex number \(\theta\), the cosine function \(\cos(\theta)\) is equal to 0 if and only if there exists an integer \(k\) such that \(\theta = \frac{(2k + 1)\pi}{2}\).","theorem Complex.cos_eq_zero_iff {θ : ℂ} : cos θ = 0 ↔ ∃ k : ℤ, θ = (2 * k + 1) * π / 2",y,
+113,c113,linear_algebra,"For any finite support function $f : \iota \to R$ and any index $i \in \iota$, show that the linear combination of the dual basis elements $b.dualBasis$ evaluated at $f$ and $b(i)$ is equal to the value of $f$ at $i$, i.e., $\sum_{j \in \iota} b.dualBasis_j \cdot f(j) |_{j = i} = f(i)$.","theorem Basis.linearCombination_dualBasis (f : ι →₀ R) (i : ι) :
+    Finsupp.linearCombination R b.dualBasis f (b i) = f i",n,
+114,c114,linear_algebra,"For any bilinear form \(B\) on \(M\) over \(R\) that is nondegenerate, and for any submodule \(N\) of \(M\) over \(R\) such that the span of \(N\) over \(S\) is the whole space \(M\), show that the map from the dual submodule of \(N\) to the dual space of \(M\) induced by \(B\) is injective.","theorem LinearMap.BilinForm.dualSubmoduleToDual_injective (hB : B.Nondegenerate) [NoZeroSMulDivisors R S]
+    (N : Submodule R M) (hN : Submodule.span S (N : Set M) = ⊤) :
+    Function.Injective (B.dualSubmoduleToDual N)",n,
+115,c115,competition,"USA Mathematical Olympiad 1997, Problem 5. Let a, b, c be positive reals.
+Prove that
+1 / (a³ + b³ + abc) + 1 / (b³ + c³ + abc) + 1 / (c³ + a³ + abc) ≤ 1 / abc","theorem usa1997_p5 (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
+    1 / (a^3 + b^3 + a*b*c) + 1 / (b^3 + c^3 + a*b*c) + 1 / (c^3 + a^3 + a*b*c) ≤ 1 / (a*b*c)",n,
+116,c116,complex_analysis,"Derivative of the Complex Exponential Function : For any complex number \( x \), the complex exponential function \( \exp \) has the derivative \( \exp(x) \) at \( x \).",theorem Complex.hasDerivAt_exp (x : ℂ) : HasDerivAt exp (exp x) x,y,
+117,c117,topology,"For a natural number $n \neq 0$, the frontier of the range of the model with corners in the Euclidean half-space of dimension $n$, denoted as $\mathcal{R}_{\partial}^n$, is the set of points $y$ such that the first coordinate of $y$ is $0$, i.e., $\{ y \mid y_0 = 0 \}$.","theorem frontier_range_modelWithCornersEuclideanHalfSpace (n : ℕ) [NeZero n] :
+    frontier (range (𝓡∂ n)) = { y | 0 = y 0 }",n,
+118,c118,topology,"Closed Set's Balanced Core is Closed : For any set \( U \) in a topological vector space \( E \) over a normed division ring \( \mathbb{K} \), if \( U \) is closed, then the balanced core of \( U \) is also closed. The balanced core of \( U \), denoted as \( \text{balancedCore}(\mathbb{K}, U) \), is the largest balanced subset of \( U \), where a set \( t \) is balanced if for every scalar \( a \in \mathbb{K} \) with \( \|a\| \leq 1 \), the set \( a \cdot t \) is contained in \( t \).",theorem IsClosed.balancedCore (hU : IsClosed U) : IsClosed (balancedCore 𝕜 U),n,
+119,c119,competition,"IMO 2001 Q2. Let $a$, $b$, $c$ be positive reals. Prove that
+$$
+\frac{a}{\sqrt{a^2 + 8bc}} +
+\frac{b}{\sqrt{b^2 + 8ca}} +
+\frac{c}{\sqrt{c^2 + 8ab}} ≥ 1.
+$$
+
+## Solution
+
+This proof is based on the bound
+$$
+\frac{a}{\sqrt{a^2 + 8bc}} ≥
+\frac{a^{\frac43}}{a^{\frac43} + b^{\frac43} + c^{\frac43}}.
+$$","theorem imo2001_q2 (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : ↑1 ≤
+    a / sqrt (a ^ 2 + ↑8 * b * c) + b / sqrt (b ^ 2 + ↑8 * c * a) + c / sqrt (c ^ 2 + ↑8 * a * b)",n,
+120,c120,real_analysis,"Sign of Integer Homomorphism to Real Numbers Equals Homomorphism of Integer Sign : For any integer \( z \), the sign of the canonical homomorphism of \( z \) to the real numbers, denoted as \(\text{sign}(z)\), is equal to the canonical homomorphism of the sign of \( z \) to the real numbers, i.e., \(\text{sign}(z) = \text{sign}(z)\).",theorem Real.sign_intCast (z : ℤ) : sign (z : ℝ) = ↑(Int.sign z),n,
+121,c121,algebra,"Intersection of Two Blocks is a Block : For any group \( G \) acting on a type \( X \), if \( B_1 \) and \( B_2 \) are blocks in \( X \), then their intersection \( B_1 \cap B_2 \) is also a block in \( X \).","theorem MulAction.IsBlock.inter {B₁ B₂ : Set X} (h₁ : IsBlock G B₁) (h₂ : IsBlock G B₂) :
+    IsBlock G (B₁ ∩ B₂)",n,
+122,c122,competition,"USA Mathematical Olympiad 1974, Problem 1. Let a, b, c be three distinct integers, and let P be a polynomial
+with integer coefficients. Show that in this case the conditions
+P (a) = b, P (b) = c, P (c) = a cannot be satisfied simultaneously.","theorem usa1974_p1 {P : Polynomial ℤ} (a b c : ℤ) (h_neq : a ≠ b ∧ b ≠ c ∧ c ≠ a) :
+  ¬(P.eval a = b ∧ P.eval b = c ∧ P.eval c = a)",n,
+123,c123,algebra,"Support of Composition of Disjoint Permutations is Union of Supports : For any permutations \( f \) and \( g \) of a type \( \alpha \) with decidable equality and a finite number of elements, if \( f \) and \( g \) are disjoint, then the support of the permutation \( f * g \) (i.e., the composition of \( f \) and \( g \)) is the union of the supports of \( f \) and \( g \). Formally, if \( f \) and \( g \) are disjoint, then \((f * g).support = f.support \cup g.support\).",theorem Equiv.Perm.Disjoint.support_mul (h : Disjoint f g) : (f * g).support = f.support ∪ g.support,n,
+124,c124,real_analysis,"Derivative of Function Update at a Point in Product Type: \(\frac{d}{dy} \text{Function.update}(x, i, y) = \text{Pi.single}_i 1\) : For a nontrivially normed field \(\mathbb{K}\) and a finite type \(\iota\), if \( x : \iota \to \mathbb{K} \) is a function from \(\iota\) to \(\mathbb{K}\), \( i \in \iota \) is an index, and \( y \in \mathbb{K} \) is a scalar, then the function \( \text{Function.update}(x, i, y) \) has the derivative \( \text{Pi.single}_i 1 \) at \( y \). Specifically, the derivative at \( y \) is the function that is \( 1 \) at index \( i \) and \( 0 \) elsewhere.","theorem hasDerivAt_update (x : ι → 𝕜) (i : ι) (y : 𝕜) :
+    HasDerivAt (Function.update x i) (Pi.single i (1 : 𝕜)) y",n,
+125,c125,competition,"International Mathematical Olympiad 1966, Problem 4. Prove that for every natural number n and for every real
+number x that is not of the form kπ/2ᵗ for t a non-negative
+integer and k any integer,
+
+ 1 / (sin 2x) + 1 / (sin 4x) + ... + 1 / (sin 2ⁿx) = cot x - cot 2ⁿ x.","theorem imo1966_p4 (n : ℕ) (x : ℝ)
+    (hx : ∀ t : ℕ, ∀ k : ℤ, x ≠ k * Real.pi / 2^t) :
+    ∑ i ∈ Finset.range n, 1 / Real.sin (2^(i + 1) * x) =
+    Real.cot x - Real.cot (2^n * x)",n,
+126,c126,linear_algebra,"Cardinality of Finite Basis is Bounded by Cardinality of Finite Spanning Set : For any ring \( R \) and module \( M \) over \( R \) that satisfy the rank condition, if \( \iota \) is a finite type and \( v \) is a basis for \( M \) indexed by \( \iota \), and \( w \) is a finite spanning set of \( M \), then the cardinality of \( \iota \) is less than or equal to the cardinality of \( w \). Formally, this is expressed as \(\text{card}(\iota) \leq \text{card}(w)\).","theorem Basis.le_span'' {ι : Type*} [Fintype ι] (b : Basis ι R M) {w : Set M} [Fintype w]
+    (s : span R w = ⊤) : Fintype.card ι ≤ Fintype.card w",n,
+127,c127,topology,"Openness of If-Then-Else Set: \( \forall x \in \partial t, x \in s \leftrightarrow x \in s' \) Implies \( t.ite(s, s') \) is Open : For any topological space \( X \) and sets \( s, s', t \subseteq X \), if \( s \) and \( s' \) are open sets and for every point \( x \) in the frontier of \( t \), \( x \) belongs to \( s \) if and only if \( x \) belongs to \( s' \), then the if-then-else set \( t.ite(s, s') \) is also an open set. Formally, if \( s \) and \( s' \) are open, and \( \forall x \in \partial t, x \in s \leftrightarrow x \in s' \), then \( t.ite(s, s') \) is open.","theorem IsOpen.ite' {s s' t : Set α} (hs : IsOpen s) (hs' : IsOpen s')
+    (ht : ∀ x ∈ frontier t, x ∈ s ↔ x ∈ s') : IsOpen (t.ite s s')",y,
+128,c128,competition,"Singapore Math Olympiad (Senior) 2019 (Round 1), Problem 2. http://www.realsutra.com/limjeck/SMO_Senior_2019.pdf
+
+Simplify $(sqrt{10} - sqrt{2})^{1/3} * (sqrt{10} + sqrt{2})^{7/3}$.",theorem singapore2019_r1_p2 : (√10 - √2)^(1 / 3 : ℝ) * (√10 + √2)^(7 / 3 : ℝ) = solution,n,
+129,c129,algebra,"Injectivity of Product Map for Disjoint Subgroups : For any group \( G \) and subgroups \( H_1 \) and \( H_2 \) of \( G \), if \( H_1 \) and \( H_2 \) are disjoint, then the function \( g \mapsto g_1 \cdot g_2 \) (where \( g = (g_1, g_2) \) with \( g_1 \in H_1 \) and \( g_2 \in H_2 \)) is injective. In other words, if \( H_1 \) and \( H_2 \) are disjoint, then for any \( g_1, g_1' \in H_1 \) and \( g_2, g_2' \in H_2 \), the equation \( g_1 \cdot g_2 = g_1' \cdot g_2' \) implies \( g_1 = g_1' \) and \( g_2 = g_2' \).","theorem Subgroup.mul_injective_of_disjoint {H₁ H₂ : Subgroup G} (h : Disjoint H₁ H₂) :
+    Function.Injective (fun g => g.1 * g.2 : H₁ × H₂ → G)",y,
+130,c130,topology,"Preconnected Subset is Contained in Connected Component in a Set : For any topological space \( \alpha \), if \( s \) is a preconnected subset of \( \alpha \) and \( x \) is a point in \( s \), and if \( s \) is a subset of \( F \), then \( s \) is also a subset of the connected component of \( x \) in \( F \). Formally, if \( s \) is preconnected, \( x \in s \), and \( s \subseteq F \), then \( s \subseteq \text{connectedComponentIn}(F, x) \).","theorem IsPreconnected.subset_connectedComponentIn {x : α} {F : Set α} (hs : IsPreconnected s)
+    (hxs : x ∈ s) (hsF : s ⊆ F) : s ⊆ connectedComponentIn F x",n,
+131,c131,topology,"Continuity of Gauge Rescale Map between Convex Neighborhoods : For any real topological vector space \( E \) and any two convex von Neumann bounded neighborhoods \( s \) and \( t \) of the origin in \( E \), the gauge rescale map \( \text{gaugeRescale}(s, t) \) is continuous. Formally, if \( s \) and \( t \) are convex, \( s \) and \( t \) are neighborhoods of the origin, and \( t \) is von Neumann bounded, then the function \( \text{gaugeRescale}(s, t) : E \to E \) defined by:
+\[ \text{gaugeRescale}(s, t)(x) = \left( \frac{\text{gauge}(s, x)}{\text{gauge}(t, x)} \right) \cdot x \]
+is continuous.","theorem continuous_gaugeRescale {s t : Set E} (hs : Convex ℝ s) (hs₀ : s ∈ 𝓝 0)
+    (ht : Convex ℝ t) (ht₀ : t ∈ 𝓝 0) (htb : IsVonNBounded ℝ t) :
+    Continuous (gaugeRescale s t)",n,
+132,c132,real_analysis,"Logarithm of Natural Number Power: $\log(x^n) = n \cdot \log(x)$ : For any real number $x$ and any natural number $n$, the logarithm of $x$ raised to the power of $n$ is equal to $n$ times the logarithm of $x$, i.e., $\log(x^n) = n \cdot \log(x)$.",theorem Real.log_pow (x : ℝ) (n : ℕ) : log (x ^ n) = n * log x,y,
+133,c133,topology,"Continuity of Complex Power Function in the Slit Plane : For any pair of complex numbers \((z, w)\) such that \(z\) is in the slit plane \(\mathbb{C} \setminus (-\infty, 0]\), the function \( f(z, w) = z^w \) is continuous at \((z, w)\).","theorem continuousAt_cpow {p : ℂ × ℂ} (hp_fst : p.fst ∈ slitPlane) :
+    ContinuousAt (fun x : ℂ × ℂ => x.1 ^ x.2) p",y,
+134,c134,linear_algebra,"For any linear map \( (inr : R \to M \to M_2) \), show that the range of \( inr \) is equal to the kernel of the corresponding linear map \( (fst : R \to M \to M_2) \), i.e., \( \text{range}(inr) = \text{ker}(fst) \).",theorem LinearMap.range_inr : range (inr R M M₂) = ker (fst R M M₂),n,
+135,c135,algebra,"Image of Subgroup under Inverse Isomorphism Equals Subgroup if and Only if Image under Isomorphism Equals Subgroup : For any groups \( G \) and \( N \), and for any multiplicative isomorphism \( e : G \simeq N \), the image of a subgroup \( H \) of \( N \) under the inverse isomorphism \( e^{-1} \) is equal to a subgroup \( K \) of \( G \) if and only if the image of \( K \) under the isomorphism \( e \) is equal to \( H \). Formally, this is expressed as:
+\[ \text{Subgroup.map}(e^{-1})(H) = K \iff \text{Subgroup.map}(e)(K) = H \]","theorem Subgroup.map_symm_eq_iff_map_eq {H : Subgroup N} {e : G ≃* N} :
+    H.map ↑e.symm = K ↔ K.map ↑e = H",y,
+136,c136,competition,"IMO 2005 Q3. Let `x`, `y` and `z` be positive real numbers such that `xyz ≥ 1`. Prove that:
+`(x^5 - x^2)/(x^5 + y^2 + z^2) + (y^5 - y^2)/(y^5 + z^2 + x^2) + (z^5 - z^2)/(z^5 + x^2 + y^2) ≥ 0`
+
+## Solution
+The solution by Iurie Boreico from Moldova is presented, which won a special prize during the exam.
+The key insight is that `(x^5-x^2)/(x^5+y^2+z^2) ≥ (x^2-y*z)/(x^2+y^2+z^2)`, which is proven by
+factoring `(x^5-x^2)/(x^5+y^2+z^2) - (x^5-x^2)/(x^3*(x^2+y^2+z^2))` into a non-negative expression
+and then making use of `xyz ≥ 1` to show `(x^5-x^2)/(x^3*(x^2+y^2+z^2)) ≥ (x^2-y*z)/(x^2+y^2+z^2)`.","theorem imo2005_q3 (x y z : ℝ) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) (h : x * y * z ≥ 1) :
+    (x ^ 5 - x ^ 2) / (x ^ 5 + y ^ 2 + z ^ 2) + (y ^ 5 - y ^ 2) / (y ^ 5 + z ^ 2 + x ^ 2) +
+        (z ^ 5 - z ^ 2) / (z ^ 5 + x ^ 2 + y ^ 2) ≥
+      0",n,
+137,c137,real_analysis,"Range of Cauchy Sequence is Totally Bounded : For any uniform space \( \alpha \) and any Cauchy sequence \( s : \mathbb{N} \to \alpha \), the range of the sequence \( s \) is totally bounded. In other words, for any entourage \( d \) in the uniform structure \( \mathcal{U}(\alpha) \), there exists a finite set of points \( t \) such that every element in the range of \( s \) is \( d \)-near to some element of \( t \).","theorem CauchySeq.totallyBounded_range {s : ℕ → α} (hs : CauchySeq s) :
+    TotallyBounded (range s)",y,
+138,c138,linear_algebra,"Continuity of Linear Maps in Finite-Dimensional Hausdorff Spaces : For any complete nontrivially normed field \( \mathbb{K} \), any finite-dimensional Hausdorff topological vector space \( E \) over \( \mathbb{K} \), and any topological vector space \( F' \) over \( \mathbb{K} \), every linear map \( f : E \to_{\mathbb{K}} F' \) is continuous. This means that the function \( f \) preserves the topological structure, i.e., the preimage of every open set in \( F' \) is an open set in \( E \).","theorem LinearMap.continuous_of_finiteDimensional [T2Space E] [FiniteDimensional 𝕜 E]
+    (f : E →ₗ[𝕜] F') : Continuous f",n,
+139,c139,complex_analysis,"Conjugate Symmetry of the Gamma Function : For any complex number \( s \), the Gamma function evaluated at the complex conjugate of \( s \) is equal to the complex conjugate of the Gamma function evaluated at \( s \). Specifically, if \( \overline{s} \) denotes the complex conjugate of \( s \), then:
+\[
+\Gamma(\overline{s}) = \overline{\Gamma(s)}
+\]
+This property holds for the Gamma function defined by Euler's integral.",theorem Complex.GammaIntegral_conj (s : ℂ) : GammaIntegral (conj s) = conj (GammaIntegral s),n,
+140,c140,real_analysis,"Fundamental Theorem of Calculus: Right Differentiability and Lebesgue Integration on \([a, b]\) : For any real numbers \( a \) and \( b \) such that \( a \leq b \), and for any functions \( f, f' : \mathbb{R} \to E \) where \( E \) is a normed additive commutative group and a normed space over the real numbers, if \( f \) is continuous on the closed interval \([a, b]\) and has a right derivative \( f' \) at every point in the open interval \((a, b)\), and if \( f' \) is interval integrable on \([a, b]\) with respect to the Lebesgue measure, then the integral of \( f' \) from \( a \) to \( b \) is equal to the difference \( f(b) - f(a) \). Formally, this is expressed as:
+\[
+\int_{a}^{b} f'(y) \, dy = f(b) - f(a).
+\]","theorem intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le (hab : a ≤ b) (hcont : ContinuousOn f (Icc a b))
+    (hderiv : ∀ x ∈ Ioo a b, HasDerivWithinAt f (f' x) (Ioi x) x)
+    (f'int : IntervalIntegrable f' volume a b) : ∫ y in a..b, f' y = f b - f a",y,
+141,c141,topology,"Closedness of Lower Closure in Finite Product Spaces: \( \text{IsClosed} \, s \, \text{and} \, \text{BddAbove} \, s \, \text{implies} \, \text{IsClosed} \, \text{lowerClosure} \, s \) : For any finite type \( \iota \) and a set \( s \) of functions from \( \iota \) to the real numbers \( \mathbb{R} \), if \( s \) is a closed set and is bounded above, then the lower closure of \( s \) is also a closed set. The lower closure of \( s \) is defined as the set of all points \( y \) in \( \mathbb{R}^\iota \) such that there exists a point \( x \) in \( s \) with \( y \leq x \).","theorem IsClosed.lowerClosure_pi (hs : IsClosed s) (hs' : BddAbove s) :
+    IsClosed (lowerClosure s : Set (ι → ℝ))",n,
+142,c142,real_analysis,"Product Rule for Derivatives within a Subset: \((c \cdot d)' = c' \cdot d + c \cdot d'\) : For a nontrivially normed field \(\mathbb{𝕜}\) and a normed ring \(\mathbb{𝔸}\) that is also a normed algebra over \(\mathbb{𝕜}\), let \( c \) and \( d \) be functions from \(\mathbb{𝕜}\) to \(\mathbb{𝔸}\). If \( c \) has a derivative \( c' \) at a point \( x \) within a subset \( s \) of \(\mathbb{𝕜}\), and \( d \) has a derivative \( d' \) at the same point \( x \) within the subset \( s \), then the function \( f(y) = c(y) \cdot d(y) \) has a derivative \( c' \cdot d(x) + c(x) \cdot d' \) at \( x \) within the subset \( s \).","theorem HasDerivWithinAt.mul (hc : HasDerivWithinAt c c' s x) (hd : HasDerivWithinAt d d' s x) :
+    HasDerivWithinAt (fun y => c y * d y) (c' * d x + c x * d') s x",y,
+143,c143,complex_analysis,"Derivative of Circle Integral Transform with Respect to \( w \) : For any normed additive commutative group \( E \) and normed space over the complex numbers \( \mathbb{C} \), the derivative of the circle integral transform of a function \( f \) with respect to \( w \) is given by:
+\[
+\frac{d}{dw} \left( \frac{1}{2\pi i} \int_{\theta} \frac{f(z + R e^{i\theta})}{z + R e^{i\theta} - w} \, d\theta \right) = \frac{1}{2\pi i} \int_{\theta} \frac{f(z + R e^{i\theta})}{(z + R e^{i\theta} - w)^2} \, d\theta
+\]
+where \( z \) is the center of the circle, \( R \) is the radius, and \( \theta \) is the parameter that varies along the circle.","theorem Complex.circleTransformDeriv_eq (f : ℂ → E) : circleTransformDeriv R z w f =
+    fun θ => (circleMap z R θ - w)⁻¹ • circleTransform R z w f θ",y,
+144,c144,topology,"Continuous Function from Connected Space to Disjoint Union Can Be Lifted to a Component : For any topological space \( \alpha \) that is connected, and for any family of topological spaces \( \pi : \iota \to \text{Type} \) indexed by a type \( \iota \), if \( f : \alpha \to \Sigma i, \pi i \) is a continuous function, then there exists an index \( i \in \iota \) and a continuous function \( g : \alpha \to \pi i \) such that \( f \) can be expressed as \( f = \Sigma.mk(i) \circ g \). In other words, \( f \) can be lifted to a continuous function into one of the components \( \pi i \).","theorem Continuous.exists_lift_sigma [ConnectedSpace α] [∀ i, TopologicalSpace (π i)]
+    {f : α → Σ i, π i} (hf : Continuous f) :
+    ∃ (i : ι) (g : α → π i), Continuous g ∧ f = Sigma.mk i ∘ g",n,
+145,c145,topology,"Continuity of Function with Respect to Infimum Topology on Second Argument in Product Topology : For any topological spaces \( X \), \( Y \), and \( Z \), and for any function \( f : X \times Y \to Z \), if \( t_X \) is an element of a set of topologies \( \mathcal{T}_X \) on \( X \) and \( t_Y \) is an element of a set of topologies \( \mathcal{T}_Y \) on \( Y \), and if \( f \) is continuous with respect to the product topology \( t_X \times t_Y \), then \( f \) is also continuous with respect to the product topology \( t_X \times t_Y \).","theorem continuous_sInf_dom₂ {X Y Z} {f : X → Y → Z} {tas : Set (TopologicalSpace X)}
+    {tbs : Set (TopologicalSpace Y)} {tX : TopologicalSpace X} {tY : TopologicalSpace Y}
+    {tc : TopologicalSpace Z} (hX : tX ∈ tas) (hY : tY ∈ tbs)
+    (hf : Continuous fun p : X × Y => f p.1 p.2) : by
+    haveI",n,
+146,c146,real_analysis,"Integrability of the Gamma Function Integrand on \( (0, \infty) \) : For any real number \( s \) such that \( 0 < s \), the function \( x \mapsto \exp(-x) \cdot x^{s-1} \) is integrable on the interval \( (0, \infty) \) with respect to the Lebesgue measure.","theorem Real.GammaIntegral_convergent {s : ℝ} (h : 0 < s) :
+    IntegrableOn (fun x : ℝ => exp (-x) * x ^ (s - 1)) (Ioi 0)",n,
+147,c147,topology,"Preconnected Set Contained in Open Set with Limit Points : For any topological space \( \alpha \), if a preconnected set \( s \) intersects an open set \( u \), and the limit points of \( u \) inside \( s \) are contained in \( u \), then the entire set \( s \) is contained in \( u \). Mathematically, this can be expressed as:
+If \( s \) is preconnected, \( u \) is open, \( s \cap u \neq \emptyset \), and \( \overline{u} \cap s \subseteq u \), then \( s \subseteq u \).","theorem IsPreconnected.subset_of_closure_inter_subset (hs : IsPreconnected s) (hu : IsOpen u)
+    (h'u : (s ∩ u).Nonempty) (h : closure u ∩ s ⊆ u) : s ⊆ u",n,
+148,c148,complex_analysis,"Derivative of \( (n+1) \)-th Taylor Polynomial of Complex Logarithm at \( z \) : For any natural number \( n \) and any complex number \( z \), the \( (n+1) \)-th Taylor polynomial of the complex logarithm function \(\log\) at \( 1 \), denoted as \(\text{logTaylor}_{n+1}(z)\), has the derivative \(\sum_{j=0}^{n-1} (-1)^j z^j\) at \( z \).","theorem Complex.hasDerivAt_logTaylor (n : ℕ) (z : ℂ) :
+    HasDerivAt (logTaylor (n + 1)) (∑ j ∈ Finset.range n, (-1) ^ j * z ^ j) z",y,
+149,c149,complex_analysis,"Interpolation of Supremum Norms on Vertical Strip: \( \text{interpStrip}(f, z) = M(0)^{1 - \text{Re}(z)} \cdot M(1)^{\text{Re}(z)} \) : For any normed additive commutative group \( E \) and any function \( f : \mathbb{C} \to E \), if \( z \) is in the vertical strip \( \{ z \in \mathbb{C} \mid 0 \leq \text{Re}(z) \leq 1 \} \), then the interpolation function \( \text{interpStrip}(f, z) \) is given by:
+\[ \text{interpStrip}(f, z) = M(0)^{1 - \text{Re}(z)} \cdot M(1)^{\text{Re}(z)}, \]
+where \( M(x) \) is the supremum of the norms of \( f \) on the vertical line \( \{ z \in \mathbb{C} \mid \text{Re}(z) = x \} \).","theorem Complex.HadamardThreeLines.interpStrip_eq_of_mem_verticalStrip (z : ℂ) (hz : z ∈ verticalStrip 0 1) :
+    interpStrip f z = (sSupNormIm f 0) ^ (1 - z) * (sSupNormIm f 1) ^ z",n,
+150,c150,algebra,"For any schemes $X$, $Y$, and $S$, with $X$, $Y$, and $S$ being affine, and given morphisms $f: X \to S$ and $g: Y \to S$, along with properties $hP$ and $hP'$ indicating that $P$ is stable under base change and respects isomorphisms, respectively, if $P$ holds for the application of $g$ at the top element ($g.app \top$), then show that $P$ also holds for the application of the first projection of the pullback of $f$ and $g$ at the top element, i.e., $P((pullback.fst\ f\ g).app\ \top)$.","theorem RingHom.StableUnderBaseChange.pullback_fst_app_top 
+    (hP : StableUnderBaseChange P) (hP' : RespectsIso P)
+    {X Y S : Scheme} [IsAffine X] [IsAffine Y] [IsAffine S] (f : X ⟶ S) (g : Y ⟶ S)
+    (H : P (g.app ⊤)) : P ((pullback.fst f g).app ⊤)",n,
+151,c151,complex_analysis,"Integrability of the Gamma Function Integrand for Complex Variables: \( \text{Re}(s) > 0 \) : For any complex number \( s \) such that \( \text{Re}(s) > 0 \), the function \( x \mapsto e^{-x} x^{s-1} \) is integrable on the interval \( (0, \infty) \) with respect to the Lebesgue measure. This means that the integral
+\[
+\int_{0}^{\infty} e^{-x} x^{s-1} \, dx
+\]
+converges.","theorem Complex.GammaIntegral_convergent {s : ℂ} (hs : 0 < s.re) :
+    IntegrableOn (fun x => (-x).exp * x ^ (s - 1) : ℝ → ℂ) (Ioi 0)",n,
+152,c152,linear_algebra,"Supremum of Rayleigh Quotient is Eigenvalue in Finite-Dimensional Inner Product Space : For a finite-dimensional nontrivial inner product space \( E \) over a field \( \mathbb{K} \) (where \( \mathbb{K} \) is either \( \mathbb{R} \) or \( \mathbb{C} \)), and a self-adjoint linear operator \( T : E \to E \), the supremum of the Rayleigh quotient \( \frac{\text{Re}(\langle T x, x \rangle)}{\|x\|^2} \) over all nonzero vectors \( x \in E \) is an eigenvalue of \( T \).","theorem LinearMap.IsSymmetric.hasEigenvalue_iSup_of_finiteDimensional [Nontrivial E] (hT : T.IsSymmetric) :
+    HasEigenvalue T ↑(⨆ x : { x : E // x ≠ 0 }, RCLike.re ⟪T x, x⟫ / ‖(x : E)‖ ^ 2 : ℝ)",n,
+153,c153,competition,"IMO 1986 Q5. Find all functions `f`, defined on the non-negative real numbers and taking nonnegative real values,
+such that:
+
+- $f(xf(y))f(y) = f(x + y)$ for all $x, y \ge 0$,
+- $f(2) = 0$,
+- $f(x) \ne 0$ for $0 \le x < 2$.
+
+We formalize the assumptions on `f` in `Imo1986Q5.IsGood` predicate,
+then prove `Imo1986Q5.IsGood f ↔ f = fun x ↦ 2 / (2 - x)`.
+
+Note that this formalization relies on the fact that Mathlib uses 0 as the ""garbage value"",
+namely for `2 ≤ x` we have `2 - x = 0` and `2 / (2 - x) = 0`.
+
+Formalization is based on
+[Art of Problem Solving](https://artofproblemsolving.com/wiki/index.php/1986_IMO_Problems/Problem_5)
+with minor modifications.",theorem isGood_iff {f : ℝ≥0 → ℝ≥0} : IsGood f ↔ f = fun x ↦ 2 / (2 - x),n,
+154,c154,competition,"IMO 1963 Q5. Prove that `cos (π / 7) - cos (2 * π / 7) + cos (3 * π / 7) = 1 / 2`.
+
+The main idea of the proof is to multiply both sides by `2 * sin (π / 7)`, then the result follows
+through basic algebraic manipulations with the use of some trigonometric identities.",theorem imo1963_q5 : cos (π / 7) - cos (2 * π / 7) + cos (3 * π / 7) = 1 / 2,n,
+155,c155,topology,"Open Set of Disjoint Neighborhood Pairs in Product Topology : For any topological space \( X \), the set of all pairs \( (x, y) \in X \times X \) such that the neighborhood filters \( \mathcal{N}(x) \) and \( \mathcal{N}(y) \) are disjoint is an open set in the product topology on \( X \times X \). Formally, the set \( \{ (x, y) \in X \times X \mid \mathcal{N}(x) \cap \mathcal{N}(y) = \emptyset \} \) is open.",theorem isOpen_setOf_disjoint_nhds_nhds : IsOpen { p : X × X | Disjoint (𝓝 p.1) (𝓝 p.2) },y,
+156,c156,linear_algebra,"Kernel and Range of Powers of Linear Endomorphism are Codisjoint in Artinian Modules: \(\ker(f^n) \perp \operatorname{range}(f^n)\) for Large \( n \) : For any ring \( R \) and any \( R \)-module \( M \) that is Artinian, and for any linear endomorphism \( f : M \to M \), the kernel and range of \( f^n \) are codisjoint for sufficiently large \( n \). Formally, there exists a natural number \( N \) such that for all \( n \geq N \), the submodules \( \ker(f^n) \) and \( \operatorname{range}(f^n) \) satisfy the condition that their supremum is the entire module \( M \).","theorem LinearMap.eventually_codisjoint_ker_pow_range_pow (f : M →ₗ[R] M) :
+    ∀ᶠ n in atTop, Codisjoint (LinearMap.ker (f ^ n)) (LinearMap.range (f ^ n))",n,
+157,c157,competition,"USA Mathematical Olympiad 1980, Problem 1. A balance has unequal arms and pans of unequal weight. It is used to weigh
+two objects of unequal weight. The first object balances against a weight A,
+when placed in the left pan and against a weight a, when placed in the right
+pan. The corresponding weights for the second object are B and b. A third
+object balances against a weight C, when placed in the left pan. What is its
+true weight?","theorem usa1980_p1 {A a B b C h k x₁ x₂ x₃ : ℝ} (hh : 0 < h)
+    (h1 : x₁ = h * A + k) (h2 : a = h * x₁ + k)
+    (h3 : x₂ = h * B + k) (h4 : b = h * x₂ + k)
+    (h5 : x₃ = h * C + k) (hne : x₁ ≠ x₂) :
+    x₃ = solution A a B b C",n,
+158,c158,complex_analysis,"Countability of Preimage under Complex Exponential Function: \( \exp^{-1}(s) \) is Countable if and only if \( s \) is Countable : For any set \( s \subseteq \mathbb{C} \), the preimage of \( s \) under the complex exponential function, denoted as \( \exp^{-1}(s) \), is countable if and only if \( s \) is countable. In other words, the set \( \{ z \in \mathbb{C} \mid \exp(z) \in s \} \) is countable if and only if \( s \) is countable.",theorem Complex.countable_preimage_exp {s : Set ℂ} : (exp ⁻¹' s).Countable ↔ s.Countable,y,
+159,c159,complex_analysis,"Strict Derivative of Constant Base Power Function in Complex Numbers: \( f'(y) = x^y \cdot \log x \) : For any complex numbers \( x \) and \( y \) such that \( x \neq 0 \) or \( y \neq 0 \), the function \( f(y) = x^y \) has a strict derivative at \( y \), and the derivative is given by \( f'(y) = x^y \cdot \log x \).","theorem Complex.hasStrictDerivAt_const_cpow {x y : ℂ} (h : x ≠ 0 ∨ y ≠ 0) :
+    HasStrictDerivAt (fun y => x ^ y) (x ^ y * log x) y",y,
+160,c160,real_analysis,"Tangent Identity: \( \tan(\psi) = \tan(\theta)^{-1} \) when \( 2\theta + 2\psi = \pi \) : For any angles \( \theta \) and \( \psi \) in the type `Real.Angle`, if \( 2 \theta + 2 \psi = \pi \), then the tangent of \( \psi \) is equal to the inverse of the tangent of \( \theta \), i.e., \( \tan(\psi) = \tan(\theta)^{-1} \).","theorem Real.Angle.tan_eq_inv_of_two_nsmul_add_two_nsmul_eq_pi {θ ψ : Angle}
+    (h : (2 : ℕ) • θ + (2 : ℕ) • ψ = π) : tan ψ = (tan θ)⁻¹",y,
+161,c161,competition,"USA Mathematical Olympiad 1973, Problem 2. The sequence an is defined by a1 = a2 = 1, an+2 = an+1 + 2an.
+The sequence bn is defined by b1 = 1, b2 = 7, bn+2 = 2bn+1 + 3bn.
+
+Show that the only integer in both sequences is 1.",theorem usa1973_p2 (n m : ℕ) (h : a n = b m): a n = 1,n,
+162,c162,algebra,"Canonical Map to Quotient Group is Closed if Subgroup is Compact : For any topological group \( G \) and any subgroup \( H \) of \( G \), if \( H \) is compact, then the canonical map from \( G \) to the quotient group \( G \, ⧸ \, H \) is a closed map. Formally, if \( H \) is compact, then for any closed set \( U \subseteq G \), the image \( \{ a \cdot H \mid a \in U \} \) is a closed set in \( G \, ⧸ \, H \).","theorem QuotientGroup.isClosedMap_coe {H : Subgroup G} (hH : IsCompact (H : Set G)) :
+    IsClosedMap ((↑) : G → G ⧸ H)",n,
+163,c163,topology,"Inclusion of Open Subsets Preserves Chart Inverses Locally : For any topological space \( H \) and a charted space \( M \) modelled on \( H \), and for any open subsets \( U \) and \( V \) of \( M \) such that \( U \subseteq V \), and for any point \( x \in U \), the inverse of the preferred chart at \( x \) in \( U \) is eventually equal to the composition of the inclusion map from \( U \) to \( V \) and the inverse of the preferred chart at \( x \) in \( V \) in a neighborhood of \( x \). Formally, this is expressed as:
+\[
+\text{chartAt}(H, x)_{U}^{-1} =_{\mathcal{N}(\text{chartAt}(H, x)_{U}^{-1}(x))} \text{inclusion}_{U \subseteq V} \circ \text{chartAt}(H, x)_{V}^{-1}
+\]
+where \( \text{chartAt}(H, x)_{U} \) and \( \text{chartAt}(H, x)_{V} \) are the preferred charts at \( x \) in \( U \) and \( V \) respectively, and \( \text{inclusion}_{U \subseteq V} \) is the inclusion map from \( U \) to \( V \).","theorem TopologicalSpace.Opens.chartAt_inclusion_symm_eventuallyEq {U V : Opens M} (hUV : U ≤ V) {x : U} :
+    (chartAt H (Set.inclusion hUV x)).symm
+    =ᶠ[𝓝 (chartAt H (Set.inclusion hUV x) (Set.inclusion hUV x))]
+    Set.inclusion hUV ∘ (chartAt H x).symm",n,
+164,c164,competition,"IMO 1982 Q1. The function `f` is defined for all positive integers `n` and takes on
+non-negative integer values. Also, for all `m`, `n`
+
+`f (m + n) - f(m) - f(n) = 0` or `1`
+`f 2 = 0`, `f 3 > 0`, and `f 9999 = 3333`.
+
+Determine `f 1982`.
+
+The solution is based on the one at the
+[Art of Problem Solving](https://artofproblemsolving.com/wiki/index.php/1982_IMO_Problems/Problem_1)
+website.
+
+We prove the helper lemmas:
+1. `f m + f n ≤ f(m + n)` `superadditive`.
+2. `n * f(m) ≤ f(m * n)` `superhomogeneous`.
+3. `a * f a  + c * f d ≤ f (a * b + c * d)` `superlinear`, (derived from 1. and 2.).
+
+So we can establish on the one hand that `f 1980 ≤ 660`,
+by observing that `660 * 1 = 660 * f3 ≤ f 1980 = f (660 * 3)`.
+
+On the other hand, we establish that `f 1980 ≥ 660`
+from `5 * f 1980 + 33 * f 3 ≤ f (5 * 1980 + 33 * 1) = f 9999 = 3333`.
+
+We then conclude `f 1980 = 660` and then eventually determine that either
+`f 1982 = 660` or `f 1982 = 661`.
+
+In the latter case we derive a contradiction, because if `f 1982 = 661` then
+`3334 = 5 * f 1982 + 29 * f(3) + f(2) ≤ f (5 * 1982 + 29 * 3 + 2) = f 9999 = 3333`.",lemma imo1982_q1 {f : ℕ+ → ℕ} (hf : IsGood f) : f 1982 = 660,n,
+165,c165,topology,"Span of Separable Set is Separable in Topological Module : For any semiring \( R \) and module \( M \) over \( R \), if \( s \subseteq M \) is a separable set in the topological space \( M \) and \( R \) is a separable topological space, then the span of \( s \) in \( M \), denoted as \(\text{span}_R(s)\), is also a separable set in \( M \). Formally, if \( s \) is separable, then \(\text{span}_R(s)\) is contained in the closure of a countable set.","theorem TopologicalSpace.IsSeparable.span {R M : Type*} [AddCommMonoid M] [Semiring R] [Module R M]
+    [TopologicalSpace M] [TopologicalSpace R] [SeparableSpace R]
+    [ContinuousAdd M] [ContinuousSMul R M] {s : Set M} (hs : IsSeparable s) :
+    IsSeparable (Submodule.span R s : Set M)",n,
+166,c166,algebra,"For any family of ideals \( J : \iota \to \text{Ideal } R \) indexed by \( \iota \), and for any finite set \( s \subseteq \iota \), if for every \( j \in s \) the ideals \( I \) and \( J j \) are coprime, then show that \( I \) and the infimum of \( J j \) over \( j \in s \) are also coprime, i.e., \( I \) and \( \bigwedge_{j \in s} J j \) are coprime.","theorem Ideal.isCoprime_biInf {J : ι → Ideal R} {s : Finset ι}
+    (hf : ∀ j ∈ s, IsCoprime I (J j)) : IsCoprime I (⨅ j ∈ s, J j)",n,
+167,c167,algebra,"Simple Group of Prime Order: \( |G| = p \implies G \text{ is simple} \) : For any finite group \( G \) of prime order \( p \), \( G \) is a simple group. This means that if the cardinality of \( G \) is a prime number \( p \), then \( G \) has exactly two normal subgroups: the trivial subgroup \(\{1\}\) and the group \( G \) itself.","theorem isSimpleGroup_of_prime_card {α : Type u} [Group α] [Fintype α] {p : ℕ} [hp : Fact p.Prime]
+    (h : Fintype.card α = p) : IsSimpleGroup α",y,
+168,c168,competition,"International Mathematical Olympiad 1975, Problem 1. Let `x₁, x₂, ... , xₙ` and `y₁, y₂, ... , yₙ` be two sequences of real numbers, such that
+`x₁ ≥ x₂ ≥ ... ≥ xₙ` and `y₁ ≥ y₂ ≥ ... ≥ yₙ`. Prove that if `z₁, z₂, ... , zₙ` is any permutation
+of `y₁, y₂, ... , yₙ`, then `∑ (xᵢ - yᵢ)^2 ≤ ∑ (xᵢ - zᵢ)^2`","theorem imo1975_p1
+    (hx : AntitoneOn x (Finset.Icc 1 n)) (hy : AntitoneOn y (Finset.Icc 1 n))
+    (hσ : {x | σ x ≠ x} ⊆ Finset.Icc 1 n) :
+    ∑ i ∈ Finset.Icc 1 n, (x i - y i) ^ 2 ≤ ∑ i ∈ Finset.Icc 1 n, (x i - y (σ i)) ^ 2",n,
+169,c169,complex_analysis,"Gamma Function Auxiliary Recurrence Relation: \(\text{Complex.GammaAux}(n, s) = \frac{\text{Complex.GammaAux}(n, s + 1)}{s}\) : For any complex number \( s \) and natural number \( n \), if \( -\text{Re}(s) < n \), then the Gamma function auxiliary function \( \text{Complex.GammaAux}(n, s) \) satisfies the recurrence relation:
+\[ \text{Complex.GammaAux}(n, s) = \frac{\text{Complex.GammaAux}(n, s + 1)}{s}. \]","theorem Complex.GammaAux_recurrence1 (s : ℂ) (n : ℕ) (h1 : -s.re < ↑n) :
+    GammaAux n s = GammaAux n (s + 1) / s",n,
+170,c170,competition,"USA Mathematical Olympiad 1974, Problem 4. A, B, C play a series of games. Each game is between two players.
+The next game is between the winner and the person who was not playing.
+The series continues until one player has won two games. He wins the series.
+A is the weakest player, C the strongest. Each player has a fixed probability
+of winning against a given opponent. A chooses who plays the first game.
+Show that he should choose to play himself against B.","theorem usa1974_p4
+    (win : Player → Player → ℝ)
+    (hwin : ∀ x y : Player, x ≠ y → 0 < win x y ∧ win x y + win y x = 1)
+
+    (hweak : win Player.A Player.C < win Player.A Player.B) :
+    probFirstBC win < probFirstAB win ∧ probFirstAC win < probFirstAB win",n,
+171,c171,algebra,"Ideal Contained in its Homogeneous Hull : For any ideal \( I \) of a semiring \( A \) and a graded ring \(\mathcal{A} : \iota \to \sigma\), it holds that \( I \) is contained in the ideal generated by its homogeneous hull, i.e., \( I \leq (I^{\text{hom}}) \).",theorem Ideal.le_toIdeal_homogeneousHull : I ≤ (Ideal.homogeneousHull 𝒜 I).toIdeal,n,
+172,c172,real_analysis,"For any type \(\alpha\), a filter \(l\) on \(\alpha\), functions \(f: \alpha \to L^p(E, p, \nu)\), \(f_0: L^p(E, p, \nu)\), \(g: \alpha \to C(X, Y)\), and \(g_0: C(X, Y)\), if \(f\) tends to \(f_0\) along \(l\), \(g\) tends to \(g_0\) along \(l\), \(g(a)\) is a measure-preserving function for every \(a\), \(g_0\) is a measure-preserving function, and \(p\) is not infinity, then the composition of \(g(a)\) with \(f(a)\) in the \(L^p\) space tends to the composition of \(g_0\) with \(f_0\) in the \(L^p\) space along \(l\).","theorem Filter.Tendsto.compMeasurePreservingLp {α : Type*} {l : Filter α}
+    {f : α → Lp E p ν} {f₀ : Lp E p ν} {g : α → C(X, Y)} {g₀ : C(X, Y)}
+    (hf : Tendsto f l (𝓝 f₀)) (hg : Tendsto g l (𝓝 g₀))
+    (hgm : ∀ a, MeasurePreserving (g a) μ ν) (hgm₀ : MeasurePreserving g₀ μ ν) (hp : p ≠ ∞) :
+    Tendsto (fun a ↦ Lp.compMeasurePreserving (g a) (hgm a) (f a)) l
+      (𝓝 (Lp.compMeasurePreserving g₀ hgm₀ f₀))",n,
+173,c173,complex_analysis,"Maximum Modulus Principle: Norm is Constant on Closed Ball if Maximum is at Center : For any normed complex spaces \( E \) and \( F \), if \( f : E \to F \) is a function that is complex differentiable on the open ball \( B(z, r) \) and continuous on its closure, and if the norm of \( f \) takes its maximum value on \( B(z, r) \) at the center \( z \), then the norm of \( f \) is constant on the closed ball \( \overline{B}(z, r) \). In other words, for all \( w \in \overline{B}(z, r) \), it holds that \( \|f(w)\| = \|f(z)\| \).","theorem Complex.norm_eqOn_closedBall_of_isMaxOn {f : E → F} {z : E} {r : ℝ}
+    (hd : DiffContOnCl ℂ f (ball z r)) (hz : IsMaxOn (norm ∘ f) (ball z r) z) :
+    EqOn (norm ∘ f) (const E ‖f z‖) (closedBall z r)",y,
+174,c174,linear_algebra,"Determinant of Nonsingular Inverse: \(\det(A^{-1}) = (\det(A))^{-1}\) : For any square matrix \( A \) of type \( \text{Matrix } n \, n \, \alpha \) where \( n \) is a finite type and \( \alpha \) is a commutative ring, the determinant of the nonsingular inverse \( A^{-1} \) is equal to the multiplicative inverse of the determinant of \( A \), i.e., \(\det(A^{-1}) = (\det(A))^{-1}\).",theorem Matrix.det_nonsing_inv : A⁻¹.det = Ring.inverse A.det,y,
+175,c175,complex_analysis,"Gamma Function of Complex Conjugate Equals Conjugate of Gamma Function: \(\Gamma(\overline{s}) = \overline{\Gamma(s)}\) : For any complex number \( s \), the Gamma function of the complex conjugate of \( s \) is equal to the complex conjugate of the Gamma function of \( s \), i.e., \(\Gamma(\overline{s}) = \overline{\Gamma(s)}\).",theorem Complex.Gamma_conj (s : ℂ) : Gamma (conj s) = conj (Gamma s),n,
+176,c176,algebra,"Covariant Right Multiplication is Equivalent to Contravariant Right Multiplication in Groups : For any group \( N \) and any relation \( r \) on \( N \), the action of multiplying on the right by an element of \( N \) is covariant with respect to \( r \) if and only if it is contravariant with respect to \( r \). Specifically, for all \( a, b, c \in N \), the relation \( a \cdot c \, r \, b \cdot c \) holds if and only if \( a \, r \, b \) holds.","theorem Group.covariant_swap_iff_contravariant_swap [Group N] :
+    Covariant N N (swap (· * ·)) r ↔ Contravariant N N (swap (· * ·)) r",n,
+177,c177,linear_algebra,"Linear Independence of Union of Families in Submodule and Quotient Module : For any ring \( R \) and module \( M \) over \( R \), and for any submodule \( M' \) of \( M \), if \( f : \iota_1 \to M' \) is a linearly independent family of vectors in \( M' \) and \( g : \iota_2 \to M \) is a linearly independent family of vectors in the quotient module \( M / M' \), then the family of vectors \( \iota_1 \cup \iota_2 \to M \) defined by \( \text{Sum.elim} (f \circ \text{Subtype.val}) (g) \) is also linearly independent in \( M \).","theorem LinearIndependent.sum_elim_of_quotient 
+    {M' : Submodule R M} {ι₁ ι₂} {f : ι₁ → M'} (hf : LinearIndependent R f) (g : ι₂ → M)
+    (hg : LinearIndependent R (Submodule.Quotient.mk (p := M') ∘ g)) :
+      LinearIndependent R (Sum.elim (f · : ι₁ → M) g)",n,
+178,c178,competition,"IMO 1960 Q1. Determine all three-digit numbers $N$ having the property that $N$ is divisible by 11, and
+$\dfrac{N}{11}$ is equal to the sum of the squares of the digits of $N$.
+
+Since Lean doesn't have a way to directly express problem statements of the form
+""Determine all X satisfying Y"", we express two predicates where proving that one implies the
+other is equivalent to solving the problem. A human solver also has to discover the
+second predicate.
+
+The strategy here is roughly brute force, checking the possible multiples of 11.",theorem imo1960_q1 (n : ℕ) : ProblemPredicate n ↔ SolutionPredicate n,n,
+179,c179,competition,"USA Mathematical Olympiad 1973, Problem 4. Find all complex numbers x, y, z which satisfy
+  x + y + z = x² + y² + z² = x³ + y³ + z³ = 3.","theorem usa1973_p4 (x y z : ℂ) :
+    x + y + z = 3 ∧
+    x ^ 2 + y ^ 2 + z ^ 2 = 3 ∧
+    x ^ 3 + y ^ 3 + z ^ 3 = 3 ↔ ⟨x,y,z⟩ ∈ solution_set",n,
+180,c180,topology,"Complement of Compact Set in Filter: \( s^\complement \in f \) if Neighborhood Complements are in \( f \) : For any topological space \( X \) and any compact set \( s \subseteq X \), if for every point \( x \in s \) there exists a neighborhood \( t \) of \( x \) within \( s \) such that the complement \( t^\complement \) belongs to a filter \( f \), then the complement \( s^\complement \) belongs to the filter \( f \).","theorem IsCompact.compl_mem_sets_of_nhdsWithin (hs : IsCompact s) {f : Filter X}
+    (hf : ∀ x ∈ s, ∃ t ∈ 𝓝[s] x, tᶜ ∈ f) : sᶜ ∈ f",n,
+181,c181,linear_algebra,"Matrix-Vector Product of Standard Basis Matrix Equals Updated Zero Vector : For any types \( m \) and \( n \) and a semiring \( \alpha \), and for any elements \( i \in n \) and \( j \in m \), and any scalar \( c \in \alpha \), and any vector \( x : m \to \alpha \), the matrix-vector product of the standard basis matrix \( \text{stdBasisMatrix}(i, j, c) \) with the vector \( x \) is equal to the vector obtained by updating the zero vector at position \( i \) with the value \( c \cdot x(j) \). Formally, this can be written as:
+\[ (\text{stdBasisMatrix}(i, j, c) \cdot x)_k = \begin{cases} 
+c \cdot x(j) & \text{if } k = i \\
+0 & \text{otherwise}
+\end{cases} \]","theorem Matrix.mulVec_stdBasisMatrix [Fintype m] (i : n) (j : m) (c : α) (x : m → α) :
+    mulVec (stdBasisMatrix i j c) x = Function.update (0 : n → α) i (c * x j)",n,
+182,c182,complex_analysis,"Norm of Prime to the Negative Complex Power is Less Than or Equal to One Half: \( \|p^{-s}\| \leq \frac{1}{2} \) for \( \text{Re}(s) > 1 \) : For any prime number \( p \) and any complex number \( s \) such that the real part of \( s \) is greater than 1, the norm of \( p^{-s} \) is less than or equal to \( \frac{1}{2} \), i.e., \( \|p^{-s}\| \leq \frac{1}{2} \).","theorem Complex.norm_prime_cpow_le_one_half (p : Nat.Primes) {s : ℂ} (hs : 1 < s.re) :
+    ‖(p : ℂ) ^ (-s)‖ ≤ 1 / 2",y,
+183,c183,real_analysis,"Nonnegativity of Logarithm of Integers: \( 0 \leq \log(n) \) : For any integer \( n \), the real logarithm of \( n \) is nonnegative, i.e., \( 0 \leq \log(n) \).",theorem Real.log_intCast_nonneg (n : ℤ) : 0 ≤ log n,y,
+184,c184,linear_algebra,"Inverse of Diagonal Matrix is Diagonal Matrix of Inverses : For any type \( n \) and commutative ring \( \alpha \), and for any function \( v : n \to \alpha \), the inverse of the diagonal matrix \( \text{Matrix.diagonal } v \) is the diagonal matrix of the inverses of the elements of \( v \), i.e., \((\text{Matrix.diagonal } v)^{-1} = \text{Matrix.diagonal } (\text{Ring.inverse } v)\).",theorem Matrix.inv_diagonal (v : n → α) : (diagonal v)⁻¹ = diagonal (Ring.inverse v),y,
+185,c185,linear_algebra,"Identity Matrix to Degree 1 Monomial: $\text{Matrix.toMvPolynomial } 1 = X$ : For any type \( n \) and any commutative semiring \( R \), the multivariate polynomial corresponding to the identity matrix \( 1 \) in the matrix type \( \text{Matrix } n \times n \) over \( R \) is equal to the degree 1 monomial \( X \) in the multivariate polynomial ring \( R[X_i : i \in n] \). Mathematically, this can be expressed as:
+\[
+\text{Matrix.toMvPolynomial } 1 = X
+\]
+where \( X \) is the degree 1 monomial in the multivariate polynomial ring.",theorem Matrix.toMvPolynomial_one [DecidableEq n] : (1 : Matrix n n R).toMvPolynomial = X,n,
+186,c186,linear_algebra,"For any finite support function $f : \iota \to R$ and any index $i \in \iota$, show that the dual basis element $b^*$ applied to the linear combination of the basis $b$ with coefficients given by $f$, evaluated at the basis element $b_i$, equals the coefficient $f_i$, i.e., $b^*(\sum_{j \in \iota} f_j b_j)(b_i) = f_i$.","theorem Basis.toDual_linearCombination_left (f : ι →₀ R) (i : ι) :
+    b.toDual (Finsupp.linearCombination R b f) (b i) = f i",n,
+187,c187,competition,"International Mathematical Olympiad 1976, Problem 6. The sequence u_0, u_1, u_2, ... is defined by:
+u_0 = 2, u_1 = 5/2, u_{n+1} = u_n(u_{n-1}^2 - 2) - u_1 for n = 1, 2, ... .
+Prove that ⌊u_n⌋ = 2^(2^n - (-1)^n)/3 for all positive n,
+where ⌊x⌋ denotes the greatest integer less than or equal to x.","theorem imo1976_p6 (u : ℕ → ℝ)
+    (h₀ : u 0 = 2)
+    (h₁ : u 1 = 5 / 2)
+    (h₂ : ∀ n, u (n + 2) = u (n + 1) * ((u n) ^ 2 - 2) - u 1) :
+      ∀ n > 0, ⌊u n⌋  = (2 : ℝ) ^ ((2^n - (-1 : ℝ) ^ n) / 3)",n,
+188,c188,algebra,"Element in Subgroup Generated by Another Element if and only if it is a Power of the Generator : For any group \( G \) and elements \( x, y \in G \), \( y \) is in the subgroup generated by \( x \) if and only if there exists an integer \( n \) such that \( x^n = y \).","theorem Subgroup.mem_closure_singleton {x y : G} : y ∈ closure ({x} : Set G) ↔ ∃ n : ℤ, x ^ n = y",y,
+189,c189,competition,"IMO 1959 Q1. Prove that the fraction `(21n+4)/(14n+3)` is irreducible for every natural number `n`.
+
+Since Lean doesn't have a concept of ""irreducible fractions"" per se, we just formalize this
+as saying the numerator and denominator are relatively prime.","theorem imo1959_q1 : ∀ n : ℕ, Coprime (21 * n + 4) (14 * n + 3)",n,
+190,c190,linear_algebra,"Existence and Uniqueness of Elements in Submodule Graph : For a ring \( R \), let \( E \) and \( F \) be vector spaces over \( R \). Given a submodule \( g \) of the product space \( E \times F \), if for every element \( (x_1, x_2) \) in \( g \), \( x_1 = 0 \) implies \( x_2 = 0 \), then for any element \( a \) in \( E \) that lies in the image of \( g \) under the projection onto the first component, there exists a unique element \( b \) in \( F \) such that the pair \( (a, b) \) is in \( g \).","theorem Submodule.existsUnique_from_graph {g : Submodule R (E × F)}
+    (hg : ∀ {x : E × F} (_hx : x ∈ g) (_hx' : x.fst = 0), x.snd = 0) {a : E}
+    (ha : a ∈ g.map (LinearMap.fst R E F)) : ∃! b : F, (a, b) ∈ g",n,
+191,c191,algebra,"Bound on Commutator Subgroup Size: \( |[\![G, G]\!]| \leq \text{Subgroup.cardCommutatorBound}(|\{ [p, q] \mid p, q \in G \}|) \) : For any group \( G \) with a finite set of commutators, the cardinality of the commutator subgroup of \( G \) is bounded by the function \( \text{Subgroup.cardCommutatorBound} \) applied to the cardinality of the commutator set. Formally, if the set of commutators \(\{ [p, q] \mid p, q \in G \}\) is finite, then the cardinality of the commutator subgroup \(\langle \{ [p, q] \mid p, q \in G \} \rangle\) is less than or equal to \(\text{Subgroup.cardCommutatorBound}(\text{Nat.card}(\{ [p, q] \mid p, q \in G \}))\).","theorem Subgroup.card_commutator_le_of_finite_commutatorSet [Finite (commutatorSet G)] :
+    Nat.card (_root_.commutator G) ≤ cardCommutatorBound (Nat.card (commutatorSet G))",n,
+192,c192,competition,"IMO 2001 Q3. Twenty-one girls and twenty-one boys took part in a mathematical competition. It turned out that
+
+1. each contestant solved at most six problems, and
+2. for each pair of a girl and a boy, there was at least one problem that was solved by
+   both the girl and the boy.
+
+Show that there is a problem that was solved by at least three girls and at least three boys.
+
+## Solution
+
+Note that not all of the problems a girl $g$ solves can be ""hard"" for boys, in the sense that
+at most two boys solved it. If that was true, by condition 1 at most $6 × 2 = 12$ boys solved
+some problem $g$, but by condition 2 that property holds for all 21 boys, which is a
+contradiction.
+
+Hence there are at most 5 problems $g$ solved that are hard for boys, and the number of girl-boy
+pairs who solved some problem in common that was hard for boys is at most $5 × 2 × 21 = 210$.
+By the same reasoning this bound holds when ""girls"" and ""boys"" are swapped throughout, but there
+are $21^2$ girl-boy pairs in all and $21^2 > 210 + 210$, so some girl-boy pairs solved only problems
+in common that were not hard for girls or boys. By condition 2 the result follows.","theorem result (h : Condition G B) : ∃ p, Easy G p ∧ Easy B p",n,
+193,c193,algebra,"Commuting Probability of Quotient Group is Less Than or Equal to Commuting Probability of Group Multiplied by Subgroup Cardinality: \(\text{commProb}(G \, ⧸ \, H) \leq \text{commProb}(G) \cdot \text{card}(H)\) : For any finite group \( G \) and any normal subgroup \( H \) of \( G \), the commuting probability of the quotient group \( G \, ⧸ \, H \) is less than or equal to the commuting probability of \( G \) multiplied by the cardinality of \( H \). Mathematically, this is expressed as:
+\[
+\text{commProb}(G \, ⧸ \, H) \leq \text{commProb}(G) \cdot \text{card}(H)
+\]
+where \(\text{commProb}(M)\) denotes the commuting probability of a finite type \( M \) with a multiplication operation, and \(\text{card}(S)\) denotes the cardinality of the set \( S \).",theorem Subgroup.commProb_quotient_le [H.Normal] : commProb (G ⧸ H) ≤ commProb G * Nat.card H,n,
+194,c194,complex_analysis,"Bound on \( F \) on the Edges of the Vertical Strip: \( \|F(z)\| \leq 1 \) : For any normed additive commutative group \( E \) and a function \( f : \mathbb{C} \to E \), if \( f \) is bounded on the vertical closed strip \( \text{re}^{-1}([0, 1]) \) and \( \varepsilon > 0 \), then for any complex number \( z \) on the edges of the strip (i.e., \( \text{re}(z) \in \{0, 1\} \)), the norm of the function \( F(f, \varepsilon, z) \) is less than or equal to 1. Here, \( F(f, \varepsilon, z) \) is defined as \( F(z) = \text{invInterpStrip}(f, z, \varepsilon) \cdot f(z) \), where \( \text{invInterpStrip}(f, z, \varepsilon) \) is the inverse of the interpolation between the supremum norms of \( f \) on the edges of the vertical strip.","theorem Complex.HadamardThreeLines.F_edge_le_one (f : ℂ → E) (ε : ℝ) (hε : ε > 0) (z : ℂ)
+    (hB : BddAbove ((norm ∘ f) '' (verticalClosedStrip 0 1))) (hz : z ∈ re ⁻¹' {0, 1}) :
+    ‖F f ε z‖ ≤ 1",n,
+195,c195,competition,"IMO 2008 Q4. Find all functions `f : (0,∞) → (0,∞)` (so, `f` is a function from the positive real
+numbers to the positive real numbers) such that
+      ```
+      (f(w)^2 + f(x)^2)/(f(y^2) + f(z^2)) = (w^2 + x^2)/(y^2 + z^2)
+      ```
+for all positive real numbers `w`, `x`, `y`, `z`, satisfying `wx = yz`.
+
+## Solution
+The desired theorem is that either `f = fun x => x` or `f = fun x => 1/x`","theorem imo2008_q4 (f : ℝ → ℝ) (H₁ : ∀ x > 0, 0 < f x) :
+    (∀ w x y z : ℝ, 0 < w → 0 < x → 0 < y → 0 < z → w * x = y * z →
+      (f w ^ 2 + f x ^ 2) / (f (y ^ 2) + f (z ^ 2)) = (w ^ 2 + x ^ 2) / (y ^ 2 + z ^ 2)) ↔
+    (∀ x > 0, f x = x) ∨ ∀ x > 0, f x = 1 / x",n,
+196,c196,real_analysis,"Locally Uniform Limit and Continuity within a Set Imply Pointwise Convergence: \( F_n(g_n) \to f(x) \) within \( s \) : For a topological space \( \alpha \), a uniform space \( \beta \), and a set \( s \subseteq \alpha \), if a sequence of functions \( F_n : \alpha \to \beta \) converges locally uniformly to a function \( f : \alpha \to \beta \) on a neighborhood of a point \( x \) within \( s \), and if a sequence \( g_n \) tends to \( x \) within \( s \), and if \( f \) is continuous at \( x \) within \( s \), then the sequence \( F_n(g_n) \) tends to \( f(x) \).","theorem tendsto_comp_of_locally_uniform_limit_within (h : ContinuousWithinAt f s x)
+    (hg : Tendsto g p (𝓝[s] x))
+    (hunif : ∀ u ∈ 𝓤 β, ∃ t ∈ 𝓝[s] x, ∀ᶠ n in p, ∀ y ∈ t, (f y, F n y) ∈ u) :
+    Tendsto (fun n => F n (g n)) p (𝓝 (f x))",n,
+197,c197,complex_analysis,"For any complex numbers $w, z \in \mathbb{C}$, the area form of $w$ and $z$ is equal to the imaginary part of the product of the conjugate of $w$ and $z$, i.e., $\text{areaForm}(w, z) = \text{Im}(\overline{w}z)$.",theorem Complex.areaForm (w z : ℂ) : Complex.orientation.areaForm w z = (conj w * z).im,y,
+198,c198,algebra,"For any polynomial $p$ in the polynomial ring $K[X]$, show that the factors of the ideal generated by $p$, denoted as $\text{factors}( \langle p \rangle )$, are equal to the ideals generated by each factor of $p$, that is, $\text{factors}(p)$ mapped to ideals generated by each factor $q$ of $p$, $\langle q \rangle$.",theorem Ideal.factors_span_eq {p : K[X]} : factors (span {p}) = (factors p).map (fun q ↦ span {q}),n,
+199,c199,complex_analysis,"Bounding Function for Circle Integral Transform is Bounded on Closed Ball : For any real numbers \( R \) and \( r \) such that \( r < R \) and \( 0 \leq r \), and for any complex number \( z \), there exists a complex number \( x \) such that for all \( y \) in the closed ball \( \text{closedBall}(z, r) \times [0, 2\pi] \), the absolute value of the circle integral transform bounding function evaluated at \( y \) is less than or equal to the absolute value of the circle integral transform bounding function evaluated at \( x \). Formally, this means:
+\[
+\forall R, r \in \mathbb{R}, \quad r < R \quad \text{and} \quad 0 \leq r, \quad \forall z \in \mathbb{C}, \quad \exists x \in \mathbb{C}, \quad \forall y \in \text{closedBall}(z, r) \times [0, 2\pi], \quad |\text{circleTransformBoundingFunction}(R, z, y)| \leq |\text{circleTransformBoundingFunction}(R, z, x)|
+\]","theorem Complex.abs_circleTransformBoundingFunction_le {R r : ℝ} (hr : r < R) (hr' : 0 ≤ r) (z : ℂ) :
+    ∃ x : closedBall z r ×ˢ [[0, 2 * π]], ∀ y : closedBall z r ×ˢ [[0, 2 * π]],
+    abs (circleTransformBoundingFunction R z y) ≤ abs (circleTransformBoundingFunction R z x)",y,
+200,c200,algebra,"Multiplicative Equivalence Preserves Unique Factorization Monoid Structure: \( \alpha \simeq* \beta \to \text{UFD}(\alpha) \to \text{UFD}(\beta) \) : For any types \( \alpha \) and \( \beta \) that are commutative monoids with zero, if there exists a multiplicative equivalence (ring isomorphism) \( f : \alpha \to \beta \), then \( \alpha \) being a unique factorization monoid (UFD) implies that \( \beta \) is also a unique factorization monoid.","theorem MulEquiv.uniqueFactorizationMonoid (e : α ≃* β) (hα : UniqueFactorizationMonoid α) :
+    UniqueFactorizationMonoid β",n,
+201,c201,topology,"Neighborhood Filter at Zero has Basis of Absolutely Convex Open Sets : For any seminormed field \( \mathbb{K} \) and any topological vector space \( E \) over \( \mathbb{K} \) and the real numbers \( \mathbb{R} \), the neighborhood filter \( \mathcal{N}(0) \) at the origin \( 0 \) in \( E \) has a basis consisting of absolutely convex open sets. Specifically, a set \( S \subseteq E \) is in the basis if and only if:
+- \( 0 \in S \)
+- \( S \) is open
+- \( S \) is balanced, meaning for any \( \lambda \in \mathbb{K} \) with \( |\lambda| \leq 1 \), \( \lambda \cdot S \subseteq S \)
+- \( S \) is convex, meaning for any \( x, y \in S \) and \( t \in [0, 1] \), \( t x + (1 - t) y \in S \)","theorem nhds_basis_abs_convex_open :
+    (𝓝 (0 : E)).HasBasis (fun s => (0 : E) ∈ s ∧ IsOpen s ∧ Balanced 𝕜 s ∧ Convex ℝ s) id",n,
+202,c202,complex_analysis,"Analyticity of Complex Exponentiation: \( f(z) ^ g(z) \) is Analytic if \( f(z) \) is Not a Nonpositive Real Number : For any normed additive commutative group \( E \) and any normed space \( E \) over the complex numbers \(\mathbb{C}\), if \( f \) and \( g \) are functions from \( E \) to \(\mathbb{C}\) and both \( f \) and \( g \) are analytic at a point \( x \in E \), and if \( f(x) \) is in the slit plane (i.e., \( f(x) \) is not a nonpositive real number), then the function \( h(z) = f(z) ^ g(z) \) is also analytic at \( x \).","theorem AnalyticAt.cpow (fa : AnalyticAt ℂ f x) (ga : AnalyticAt ℂ g x)
+    (m : f x ∈ slitPlane) : AnalyticAt ℂ (fun z ↦ f z ^ g z) x",y,
+203,c203,real_analysis,"Real Number is Less Than or Equal to Exponential of its Logarithm: $x \leq \exp(\log x)$ : For any real number $x$, it holds that $x \leq \exp(\log x)$.",theorem Real.le_exp_log (x : ℝ) : x ≤ exp (log x),y,
+204,c204,complex_analysis,"Asymptotic Equivalence of Exponential of Argument and Imaginary Part to Constant One : For any type \( \alpha \) and a filter \( l \) on \( \alpha \), if the function \( g : \alpha \to \mathbb{C} \) is bounded under the filter \( l \) in terms of the absolute value of its imaginary part, then the function \( \exp(\arg(f(x)) \cdot \text{Im}(g(x))) \) is asymptotically equivalent to the constant function 1 along the filter \( l \). Formally, this is expressed as:
+\[
+\exp(\arg(f(x)) \cdot \text{Im}(g(x))) = \Theta[l] 1
+\]","theorem Complex.isTheta_exp_arg_mul_im (hl : IsBoundedUnder (· ≤ ·) l fun x => |(g x).im|) :
+    (fun x => Real.exp (arg (f x) * im (g x))) =Θ[l] fun _ => (1 : ℝ)",n,
+205,c205,linear_algebra,"For any family of submodules $p : \iota \to \text{Submodule}_R N$, the supremum of this family, denoted $i\Sup p$, is equal to the range of the linear map given by the finite sum of non-zero elements from each $p(i)$, after coercing these elements to $N$ and summing them. In other words, every element in $i\Sup p$ can be obtained by summing a finite number of non-zero elements from the submodules $p(i)$, for various $i \in \iota$, where these elements are considered as elements of $N$.","theorem Submodule.iSup_eq_range_dfinsupp_lsum (p : ι → Submodule R N) :
+    iSup p = LinearMap.range (DFinsupp.lsum ℕ (M := fun i ↦ ↥(p i)) fun i => (p i).subtype)",n,
+206,c206,linear_algebra,"Closed Graph Theorem: Continuous Linear Map with Closed Graph : For any linear map \( g : E \to F \) between Banach spaces \( E \) and \( F \) over a nontrivially normed field \( \mathbb{K} \), if the graph of \( g \) is closed, then \( g \) is continuous.","theorem LinearMap.continuous_of_isClosed_graph (hg : IsClosed (g.graph : Set <| E × F)) :
+    Continuous g",n,
+207,c207,linear_algebra,"For any set $s$ of indices in some type and a family $p$ of submodules of $M$ over $R$ indexed by $s$, the supremum of the preimages of these submodules under the subtype inclusion maps is equal to the top submodule of $M$. In symbols, $\bigvee_{i \in s} (p(i)).\comap((\bigvee_{i \in s} p(i)).\subtype) = \top$.","theorem Submodule.biSup_comap_subtype_eq_top {ι : Type*} (s : Set ι) (p : ι → Submodule R M) :
+    ⨆ i ∈ s, (p i).comap (⨆ i ∈ s, p i).subtype = ⊤",n,
+208,c208,algebra,"For any non-zero ideal \(I\) in a ring \(R\) and any element \(v\) in the height one spectrum of \(R\), the multiplicity of \(v\) in the product \(\prod_{v} v^{\text{val}_v(I)}\) is equal to \(\text{val}_v(I)\). Specifically, the count of \(v\) in the factorization of the product of \(v^{\text{val}_v(I)}\) over all \(v\) in the height one spectrum of \(R\) dividing \(I\) is the same as the count of \(v\) in the factorization of \(I\).","theorem Ideal.finprod_count (I : Ideal R) (hI : I ≠ 0) : (Associates.mk v.asIdeal).count
+    (Associates.mk (∏ᶠ v : HeightOneSpectrum R, v.maxPowDividing I)).factors =
+    (Associates.mk v.asIdeal).count (Associates.mk I).factors",n,
+209,c209,linear_algebra,"Determinant of Submatrix under Equivalence is Equal to Original Determinant : For any types \( m \) and \( n \) with decidable equality and finite type instances, and for any commutative ring \( R \), if \( e : n \simeq m \) is an equivalence between \( n \) and \( m \), and \( A \) is a square matrix of size \( m \times m \) with entries in \( R \), then the determinant of the submatrix obtained by reindexing the rows and columns of \( A \) using \( e \) is equal to the determinant of \( A \). In other words, for any equivalence \( e \), it holds that \(\det(A.\text{submatrix } e \, e) = \det(A)\).","theorem Matrix.det_submatrix_equiv_self (e : n ≃ m) (A : Matrix m m R) :
+    det (A.submatrix e e) = det A",n,
+210,c210,topology,"Dense Subset Generates Order Topology : For any type \( \alpha \) equipped with a topological space structure, a linear order, and an order topology, if \( s \subseteq \alpha \) is a dense subset of \( \alpha \), then the topology on \( \alpha \) is equal to the topology generated by the union of the images of \( s \) under the left-open right-infinite intervals \( (a, \infty) \) and the left-infinite right-open intervals \( (-\infty, a) \). Formally, this can be written as:
+\[ \text{If } s \text{ is dense in } \alpha, \text{ then } \mathcal{T} = \text{generateFrom}((a, \infty)'' s \cup (-\infty, a)'' s), \]
+where \( \mathcal{T} \) is the topology on \( \alpha \).","theorem Dense.topology_eq_generateFrom [OrderTopology α] [DenselyOrdered α] {s : Set α}
+    (hs : Dense s) : ‹TopologicalSpace α› = .generateFrom (Ioi '' s ∪ Iio '' s)",n,
+211,c211,linear_algebra,"Induction Principle for Invertible Matrices via Transvections and Diagonal Matrices: \( \det(M) \neq 0 \) : For any matrix \( M \) over a field \( \mathbb{𝕜} \) with a non-zero determinant, if a property \( P \) holds for all invertible diagonal matrices, all transvections, and is stable under the product of invertible matrices, then \( P \) holds for \( M \). Specifically, if \( P \) holds for any diagonal matrix \( D \) with a non-zero determinant, any transvection \( t \), and for the product of any two matrices \( A \) and \( B \) with non-zero determinants, then \( P \) holds for \( M \).","theorem Matrix.diagonal_transvection_induction_of_det_ne_zero (P : Matrix n n 𝕜 → Prop) (M : Matrix n n 𝕜)
+    (hMdet : det M ≠ 0) (hdiag : ∀ D : n → 𝕜, det (diagonal D) ≠ 0 → P (diagonal D))
+    (htransvec : ∀ t : TransvectionStruct n 𝕜, P t.toMatrix)
+    (hmul : ∀ A B, det A ≠ 0 → det B ≠ 0 → P A → P B → P (A * B)) : P M",y,
+212,c212,complex_analysis,"Convergence of Taylor Series on Open Balls for Complex Differentiable Functions : For a function \( f : \mathbb{C} \to E \) that is complex differentiable on an open ball of radius \( r \) around a point \( c \in \mathbb{C} \), the Taylor series of \( f \) centered at \( c \) converges to \( f \) on this open ball. Specifically, for any \( z \) within the open ball \( \text{EMetric.ball}(c, r) \), the series \( \sum_{n=0}^{\infty} \frac{(z - c)^n}{n!} \cdot \text{iteratedDeriv}_n f(c) \) converges to \( f(z) \).","theorem Complex.hasSum_taylorSeries_on_emetric_ball :
+    HasSum (fun n : ℕ ↦ (n ! : ℂ)⁻¹ • (z - c) ^ n • iteratedDeriv n f c) (f z)",y,
+213,c213,complex_analysis,"Beta Function Identity: \(\Beta(u, 1) = \frac{1}{u}\) for \( u \) with Positive Real Part : For any complex number \( u \) with a positive real part, the Beta function evaluated at \( u \) and 1 is equal to the reciprocal of \( u \), i.e., \(\Beta(u, 1) = \frac{1}{u}\).",theorem Complex.betaIntegral_eval_one_right {u : ℂ} (hu : 0 < re u) : betaIntegral u 1 = 1 / u,n,
+214,c214,complex_analysis,"Neighborhood within Stolz Cone is Contained in Neighborhood within Stolz Set for Positive Real Numbers : For any real number \( s \) such that \( s > 0 \), there exists a real number \( M \) such that the neighborhood within the Stolz cone \( \text{StolzCone}(s) \) of the point \( 1 \) is contained in the neighborhood within the Stolz set \( \text{StolzSet}(M) \) of the point \( 1 \). Formally, this means:
+\[
+\forall s > 0, \exists M, \mathcal{N}[\text{StolzCone}(s)] 1 \leq \mathcal{N}[\text{StolzSet}(M)] 1
+\]
+where \(\mathcal{N}[\text{StolzCone}(s)] 1\) and \(\mathcal{N}[\text{StolzSet}(M)] 1\) are the neighborhood filters of the point \( 1 \) within the sets \(\text{StolzCone}(s)\) and \(\text{StolzSet}(M)\), respectively.","theorem Complex.nhdsWithin_stolzCone_le_nhdsWithin_stolzSet {s : ℝ} (hs : 0 < s) :
+    ∃ M, 𝓝[stolzCone s] 1 ≤ 𝓝[stolzSet M] 1",n,
+215,c215,topology,"Existence of Countable Dense Subset Excluding Bottom and Top Elements in a Dense Subset of a Nontrivial Separable Dense Linear Order : For any nontrivial separable dense linearly ordered set \( \alpha \) with a topology, and for any dense subset \( s \subseteq \alpha \) that is separable, there exists a countable dense subset \( t \subseteq s \) such that \( t \) does not contain the bottom or top elements of \( \alpha \).","theorem Dense.exists_countable_dense_subset_no_bot_top [Nontrivial α] {s : Set α} [SeparableSpace s]
+    (hs : Dense s) :
+    ∃ t, t ⊆ s ∧ t.Countable ∧ Dense t ∧ (∀ x, IsBot x → x ∉ t) ∧ ∀ x, IsTop x → x ∉ t",n,
+216,c216,linear_algebra,"Determinant of Adjugate of Adjugate Matrix : For any square matrix \( A \) with entries in a commutative ring \( \alpha \), the determinant of \( A \) times the adjugate of the adjugate of \( A \) is equal to the determinant of \( A \) raised to the power of the cardinality of the index type \( n \) minus one, times \( A \). Specifically,
+\[
+\det(A) \cdot \text{adj}(\text{adj}(A)) = \det(A)^{\text{card}(n) - 1} \cdot A.
+\]","theorem Matrix.det_smul_adjugate_adjugate (A : Matrix n n α) :
+    det A • adjugate (adjugate A) = det A ^ (Fintype.card n - 1) • A",n,
+217,c217,competition,"USA Mathematical Olympiad 1988, Problem 3. Let X be the set {1, 2, ... , 20} and let P be the set of all 9-element
+subsets of X. Show that for any map f : P → X we can find a 10-element
+subset Y of X, such that f(Y - {k}) ≠ k for any k in Y.","theorem usa1988_p3 (f : Finset ℕ → ℕ) :
+    ∃ Y : Finset ℕ, Y ⊆ Finset.Icc 1 20 ∧ Y.card = 10 ∧
+      ∀ k ∈ Y, f (Y.erase k) ≠ k",n,
+218,c218,competition,"Bulgarian Mathematical Olympiad 1998, Problem 8. The polynomials Pₙ(x,y) for n = 1, 2, ... are defined by P₁(x,y) = 1 and
+  Pₙ₊₁(x,y) = (x + y - 1)(y + 1)Pₙ(x,y+2) + (y - y²)Pₙ(x,y)
+Prove that Pₙ(x,y) = Pₙ(y,x) for all x,y,n.",theorem bulgaria1998_p8 (n : ℕ) (x y : R) : P n x y = P n y x,n,
+219,c219,linear_algebra,"Continuity of Inverse of Continuous Semilinear Equivalence : For any continuous semilinear equivalence \( e : E \equiv_{\sigma} F \) between Banach spaces \( E \) and \( F \) over nontrivially normed fields \( \mathbb{K} \) and \( \mathbb{K}' \) respectively, if the direct map \( e \) is continuous, then its inverse \( e^{-1} \) is also continuous. Specifically, if \( e : E \equiv_{\sigma} F \) is a semilinear equivalence and \( e \) is continuous, then \( e^{-1} : F \equiv_{\sigma'} E \) is also continuous.",theorem LinearEquiv.continuous_symm (e : E ≃ₛₗ[σ] F) (h : Continuous e) : Continuous e.symm,n,
+220,c220,algebra,"For any ideal $I$ in a ring $R$, a ring homomorphism $f$ from $R$ to $S$, and given that $I$ is contained in the kernel of $f$, prove that the kernel of the lifted homomorphism induced by $f$ on the quotient ring $R/I$ is the image under the quotient map of the kernel of $f$. In symbols, $\ker(f \circ q_I) = q_I(\ker(f))$, where $q_I$ is the canonical quotient map from $R$ to $R/I$.","theorem Ideal.ker_quotient_lift {I : Ideal R} (f : R →+* S)
+    (H : I ≤ ker f) :
+    ker (Ideal.Quotient.lift I f H) = f.ker.map (Quotient.mk I)",n,
+221,c221,linear_algebra,"The orthogonal complement \( K^\perp \) of a submodule \( K \) in a vector space \( E \) over a field \( \mathbb{K} \) can be characterized as the intersection of the kernels of the linear maps given by the inner product with each element \( v \) of \( K \), i.e., \( K^\perp = \bigcap_{v \in K} \ker(\langle v, \cdot \rangle) \).","theorem Submodule.orthogonal_eq_inter : Kᗮ = ⨅ v : K, LinearMap.ker (innerSL 𝕜 (v : E))",n,
+222,c222,real_analysis,"Differentiability of Jacobi Theta Function in the First Variable: \( \theta(z, \tau) \) has Derivative \( \theta'(z, \tau) \) for \( \tau \) with Positive Imaginary Part : For any complex number \( z \) and any complex number \( \tau \) with a positive imaginary part, the two-variable Jacobi theta function \( \theta(z, \tau) \) has the derivative \( \theta'(z, \tau) \) with respect to \( z \) at the point \( z \). Specifically, the function \( \theta(z, \tau) \) is differentiable in the first variable \( z \) at \( z \) with the derivative given by:
+\[
+\theta'(z, \tau) = \sum_{n \in \mathbb{Z}} 2 \pi i n \exp (2 \pi i n z + \pi i n^2 \tau).
+\]","theorem hasDerivAt_jacobiTheta₂_fst (z : ℂ) {τ : ℂ} (hτ : 0 < im τ) :
+    HasDerivAt (jacobiTheta₂ · τ) (jacobiTheta₂' z τ) z",n,
+223,c223,complex_analysis,"Closed Subfields of Complex Numbers are Real or Complex : For any subfield \( K \) of the complex numbers \(\mathbb{C}\), if \( K \) is closed in the topology of \(\mathbb{C}\), then \( K \) is either the subfield of real numbers \(\mathbb{R}\) or the entire field of complex numbers \(\mathbb{C}\).","theorem Complex.subfield_eq_of_closed {K : Subfield ℂ} (hc : IsClosed (K : Set ℂ)) :
+    K = ofReal.fieldRange ∨ K = ⊤",y,
+224,c224,competition,"IMO 2011 Q5. Let `f` be a function from the set of integers to the set
+of positive integers.  Suppose that, for any two integers
+`m` and `n`, the difference `f m - f n` is divisible by
+`f (m - n)`.  Prove that, for all integers `m` and `n` with
+`f m ≤ f n`, the number `f n` is divisible by `f m`.","theorem imo2011_q5 (f : ℤ → ℤ) (hpos : ∀ n : ℤ, 0 < f n) (hdvd : ∀ m n : ℤ, f (m - n) ∣ f m - f n) :
+    ∀ m n : ℤ, f m ≤ f n → f m ∣ f n",n,
+225,c225,topology,"Intermediate Value Theorem for Continuous Functions on Preconnected Sets: \( f \leq_{l_1} g \) and \( g \leq_{l_2} f \) implies \( \exists x \in s, f(x) = g(x) \) : For any topological space \( X \) and a linearly ordered topological space \( \alpha \) with an order-closed topology, if \( s \subseteq X \) is a preconnected set, and \( l_1, l_2 \) are nontrivial filters on \( X \) such that \( l_1 \) and \( l_2 \) are contained in the principal filter of \( s \), and \( f, g : X \to \alpha \) are continuous functions on \( s \), and \( f \) is eventually less than or equal to \( g \) along \( l_1 \), and \( g \) is eventually less than or equal to \( f \) along \( l_2 \), then there exists an element \( x \in s \) such that \( f(x) = g(x) \).","theorem IsPreconnected.intermediate_value₂_eventually₂ {s : Set X} (hs : IsPreconnected s)
+    {l₁ l₂ : Filter X} [NeBot l₁] [NeBot l₂] (hl₁ : l₁ ≤ 𝓟 s) (hl₂ : l₂ ≤ 𝓟 s) {f g : X → α}
+    (hf : ContinuousOn f s) (hg : ContinuousOn g s) (he₁ : f ≤ᶠ[l₁] g) (he₂ : g ≤ᶠ[l₂] f) :
+    ∃ x ∈ s, f x = g x",y,
+226,c226,complex_analysis,"Derivative of Logarithm Minus Taylor Polynomial in the Slit Plane : For any natural number \( n \) and any complex number \( z \) such that \( 1 + z \) is in the slit plane, the function \( f(z) = \log(1 + z) - \text{logTaylor}_{n+1}(z) \) has the derivative \( (-z)^n \cdot (1 + z)^{-1} \) at \( z \).","theorem Complex.hasDerivAt_log_sub_logTaylor (n : ℕ) {z : ℂ} (hz : 1 + z ∈ slitPlane) :
+    HasDerivAt (fun z : ℂ ↦ log (1 + z) - logTaylor (n + 1) z) ((-z) ^ n * (1 + z)⁻¹) z",y,
+227,c227,topology,"Density of Irrational Numbers in Real Numbers : The set of irrational numbers in the real numbers \(\mathbb{R}\) is dense. Formally, for every real number \( x \), \( x \) belongs to the closure of the set of irrational numbers. This means that every open neighborhood of \( x \) contains at least one irrational number.",theorem dense_irrational : Dense { x : ℝ | Irrational x },y,
+228,c228,algebra,"Complement of Singleton Set in a Group is the Universal Set: \( S = G \) : For any group \( G \) and any subset \( S \subseteq G \), the set \( S \) is a complement of the singleton set \( \{g\} \) if and only if \( S \) is the universal set \( G \). In other words, \( S \) and \( \{g\} \) are complements in \( G \) if and only if \( S = G \).",theorem Subgroup.isComplement_singleton_right {g : G} : IsComplement S {g} ↔ S = univ,n,
+229,c229,algebra,"Characterization of Blocks in Group Actions: \( B \) is a Block if \( g \cdot a \in B \) Implies \( g \cdot B = B \) : Given a group \( G \) acting on a set \( X \), a subset \( B \subseteq X \) is a block if and only if for every \( g \in G \) and every \( a \in B \), if \( g \cdot a \in B \), then \( g \cdot B = B \).","theorem MulAction.IsBlock.mk_mem {B : Set X} :
+    IsBlock G B ↔ ∀ (g : G) (a : X) (_ : a ∈ B) (_ : g • a ∈ B), g • B = B",n,
+230,c230,complex_analysis,"Derivative of the Gamma Function Integral for Positive Real Part : For any complex number \( s \) with \( \text{Re}(s) > 0 \), the derivative of the Gamma function integral \( \Gamma(s) \) at \( s \) is given by the Mellin transform of \( \log t \cdot e^{-t} \), i.e.,
+\[
+\Gamma'(s) = \int_{0}^{\infty} t^{s-1} \log t \cdot e^{-t} \, dt.
+\]","theorem Complex.hasDerivAt_GammaIntegral {s : ℂ} (hs : 0 < s.re) :
+    HasDerivAt GammaIntegral (∫ t : ℝ in Ioi 0, t ^ (s - 1) * (Real.log t * Real.exp (-t))) s",n,
+231,c231,real_analysis,"Sine of Positive Real Number is Less Than the Number: \( \sin(x) < x \) for \( 0 < x \) : For any real number \( x \) such that \( 0 < x \), it holds that \( \sin(x) < x \).",theorem Real.sin_lt (h : 0 < x) : sin x < x,y,
+232,c232,real_analysis,"Hausdorff Dimension of Neighborhood in Finite-Dimensional Real Space : For a set \( s \) in a finite-dimensional real normed space \( E \), if \( s \) is a neighborhood of a point \( x \in E \), then the Hausdorff dimension of \( s \) is equal to the finite dimension of \( E \), i.e., \( \text{dim}_H(s) = \text{finrank}(\mathbb{R}, E) \).",theorem Real.dimH_of_mem_nhds {x : E} {s : Set E} (h : s ∈ 𝓝 x) : dimH s = finrank ℝ E,n,
+233,c233,topology,"Compact Set Membership in Product Filter : For any topological spaces \( X \) and \( Y \), if \( K \subseteq X \) is a compact set and \( l \) is a filter on \( Y \), and if for every \( x \in K \), the set \( s \subseteq X \times Y \) belongs to the product filter \( \mathcal{N}(x) \times l \), then \( s \) belongs to the product filter \( \mathcal{N}^s(K) \times l \). In other words, there exists an open set \( U \subseteq X \) such that \( K \subseteq U \) and a set \( t \in l \) such that \( U \times t \subseteq s \).","theorem IsCompact.mem_nhdsSet_prod_of_forall {K : Set X} {Y} {l : Filter Y} {s : Set (X × Y)}
+    (hK : IsCompact K) (hs : ∀ x ∈ K, s ∈ 𝓝 x ×ˢ l) : s ∈ (𝓝ˢ K) ×ˢ l",n,
+234,c234,complex_analysis,"Local Maximum of Norm Implies Local Constancy in Norm: \( \|f(y)\| = \|f(c)\| \) : For any normed complex spaces \( E \) and \( F \), if \( f : E \to F \) is a function that is complex differentiable in a neighborhood of a point \( c \in E \) and the norm of \( f \) has a local maximum at \( c \), then the norm of \( f \) is locally constant in a neighborhood of \( c \). Formally, this means that for all \( y \) in a neighborhood of \( c \), \( \|f(y)\| = \|f(c)\| \).","theorem Complex.norm_eventually_eq_of_isLocalMax {f : E → F} {c : E}
+    (hd : ∀ᶠ z in 𝓝 c, DifferentiableAt ℂ f z) (hc : IsLocalMax (norm ∘ f) c) :
+    ∀ᶠ y in 𝓝 c, ‖f y‖ = ‖f c‖",y,
+235,c235,linear_algebra,"Surjective Linear Maps Ensure Bilinear Form Composition Injectivity: \( B_1 \circ (l, r) = B_2 \circ (l, r) \leftrightarrow B_1 = B_2 \) : For any commutative semiring \( R \) and modules \( M \) and \( M' \) over \( R \), and for any bilinear forms \( B_1, B_2 : M' \times M' \to R \), if the linear maps \( l, r : M \to M' \) are surjective, then the composition of \( B_1 \) and \( B_2 \) with \( l \) and \( r \) is equal if and only if \( B_1 \) and \( B_2 \) are equal. In other words, if \( l \) and \( r \) are surjective, then \( B_1(l(x), r(y)) = B_2(l(x), r(y)) \) for all \( x, y \in M \) if and only if \( B_1 = B_2 \).","theorem LinearMap.BilinForm.comp_inj (B₁ B₂ : BilinForm R M') {l r : M →ₗ[R] M'} (hₗ : Function.Surjective l)
+    (hᵣ : Function.Surjective r) : B₁.comp l r = B₂.comp l r ↔ B₁ = B₂",n,
+236,c236,algebra,"Three Subgroups Lemma: \(\left[ \left[ H_2, H_3 \right], H_1 \right] = \{1\} \) and \(\left[ \left[ H_3, H_1 \right], H_2 \right] = \{1\} \) implies \(\left[ \left[ H_1, H_2 \right], H_3 \right] = \{1\} \) : For any group \( G \) and subgroups \( H_1, H_2, H_3 \) of \( G \), if the commutator of the commutator of \( H_2 \) and \( H_3 \) with \( H_1 \) is the trivial subgroup, and the commutator of the commutator of \( H_3 \) and \( H_1 \) with \( H_2 \) is the trivial subgroup, then the commutator of the commutator of \( H_1 \) and \( H_2 \) with \( H_3 \) is also the trivial subgroup. In other words, if \( \left[ \left[ H_2, H_3 \right], H_1 \right] = \{1\} \) and \( \left[ \left[ H_3, H_1 \right], H_2 \right] = \{1\} \), then \( \left[ \left[ H_1, H_2 \right], H_3 \right] = \{1\} \).","theorem Subgroup.commutator_commutator_eq_bot_of_rotate (h1 : ⁅⁅H₂, H₃⁆, H₁⁆ = ⊥) (h2 : ⁅⁅H₃, H₁⁆, H₂⁆ = ⊥) :
+    ⁅⁅H₁, H₂⁆, H₃⁆ = ⊥",n,
+237,c237,complex_analysis,"Convergence of Beta Function on Left Half-Interval for Positive Real Part : For any complex number \( u \) with a positive real part, and for any complex number \( v \), the function \( f(x) = x^{u-1} (1 - x)^{v-1} \) is interval integrable on the interval \([0, \frac{1}{2}]\) with respect to the Lebesgue measure on the real numbers.","theorem Complex.betaIntegral_convergent_left {u : ℂ} (hu : 0 < re u) (v : ℂ) :
+    IntervalIntegrable (fun x =>
+      (x : ℂ) ^ (u - 1) * (1 - (x : ℂ)) ^ (v - 1) : ℝ → ℂ) volume 0 (1 / 2)",n,
+238,c238,topology,"Countable Subfamily Suffices for Union of Open Sets in Second-Countable Topological Spaces : In a second-countable topological space \( \alpha \), for any family of open sets \( \{ s_i \}_{i \in \iota} \) indexed by a type \( \iota \), if each \( s_i \) is open, then there exists a countable subset \( T \subseteq \iota \) such that the union of the sets \( s_i \) over \( T \) is equal to the union of the sets \( s_i \) over \( \iota \). Formally, if \( \forall i \in \iota, s_i \) is open, then there exists a countable set \( T \subseteq \iota \) such that \( \bigcup_{i \in T} s_i = \bigcup_{i \in \iota} s_i \).","theorem TopologicalSpace.isOpen_iUnion_countable [SecondCountableTopology α] {ι} (s : ι → Set α)
+    (H : ∀ i, IsOpen (s i)) : ∃ T : Set ι, T.Countable ∧ ⋃ i ∈ T, s i = ⋃ i, s i",n,
+239,c239,topology,"Continuity of the \( z \)-Derivative of the Jacobi Theta Function at Points with Positive Imaginary Part : For any complex number \( z \) and any complex number \( \tau \) with a positive imaginary part, the function \( \theta'(z, \tau) \) is continuous at the point \( (z, \tau) \). Here, \( \theta'(z, \tau) \) is the \( z \)-derivative of the Jacobi theta function, defined as:
+\[
+\theta'(z, \tau) = \sum_{n \in \mathbb{Z}} 2 \pi i n \exp (2 \pi i n z + \pi i n^2 \tau).
+\]","theorem continuousAt_jacobiTheta₂' (z : ℂ) {τ : ℂ} (hτ : 0 < im τ) :
+    ContinuousAt (fun p : ℂ × ℂ ↦ jacobiTheta₂' p.1 p.2) (z, τ)",n,
+240,c240,competition,"International Mathematical Olympiad 1989, Problem 1. Prove that the integers from 1 to 1989 can be partitioned in 117 sets
+of 17 elements each, all with the same sum of elements.","theorem imo1989_p1 : ∃ (P : Finpartition S),
+    P.parts.card = 117 ∧
+    (∀ p ∈ P.parts, p.card = 17) ∧
+    (∀ p ∈ P.parts, ∀ q ∈ P.parts, p.sum id = q.sum id)",n,
+241,c241,linear_algebra,"Non-Negative Eigenvalue Condition for Self-Adjoint Operators: \(0 \leq \mu\) : For any real number \(\mu\) and a self-adjoint operator \(T\) on an inner product space \(E\) over a field \(\mathbb{K}\), if \(\mu\) is an eigenvalue of \(T\) and for all vectors \(x \in E\), the real part of the inner product \(\langle x, T x \rangle_{\mathbb{K}}\) is non-negative, then \(\mu\) is non-negative. Formally, if \(T\) has an eigenvalue \(\mu\) and \(\forall x \in E, 0 \leq \text{Re}(\langle x, T x \rangle_{\mathbb{K}})\), then \(0 \leq \mu\).","theorem eigenvalue_nonneg_of_nonneg {μ : ℝ} {T : E →ₗ[𝕜] E} (hμ : HasEigenvalue T μ)
+    (hnn : ∀ x : E, 0 ≤ RCLike.re ⟪x, T x⟫) : 0 ≤ μ",n,
+242,c242,topology,"Existence of Countable Dense Subset Containing Bottom and Top Elements in a Separable Space : For any topological space \( \alpha \) with a partial order structure, if \( s \subseteq \alpha \) is a dense set and \( \alpha \) is separable, then there exists a countable dense subset \( t \subseteq s \) such that \( t \) contains the bottom and top elements of \( \alpha \) whenever they exist and belong to \( s \).","theorem Dense.exists_countable_dense_subset_bot_top {α : Type*} [TopologicalSpace α]
+    [PartialOrder α] {s : Set α} [SeparableSpace s] (hs : Dense s) :
+    ∃ t ⊆ s, t.Countable ∧ Dense t ∧ (∀ x, IsBot x → x ∈ s → x ∈ t) ∧
+      ∀ x, IsTop x → x ∈ s → x ∈ t",n,
+243,c243,algebra,"Element in Support of Swap-Composition Implies Element in Support of Original Permutation and Not Equal to Swapped Element : For any permutation \( f \) on a type \( \alpha \) and any elements \( x, y \in \alpha \), if \( y \) is in the support of the permutation \( \text{swap}(x, f(x)) \circ f \), then \( y \) is in the support of \( f \) and \( y \neq x \).","theorem Equiv.Perm.mem_support_swap_mul_imp_mem_support_ne {x y : α} (hy : y ∈ support (swap x (f x) * f)) :
+    y ∈ support f ∧ y ≠ x",n,
+244,c244,linear_algebra,"Diagonal Matrix Commutes with Unconditional Sum in Commutative Topological Additive Monoid : For any types \( X \) and \( n \) and any commutative topological additive monoid \( R \) that is also a Hausdorff space, if \( f : X \to n \to R \) is a function, then the diagonal matrix of the unconditional sum of \( f \) over \( X \) is equal to the unconditional sum of the diagonal matrices of \( f \) over \( X \). Formally, this can be written as:
+\[
+\text{diagonal}\left(\sum_{x \in X} f(x)\right) = \sum_{x \in X} \text{diagonal}(f(x)).
+\]","theorem Matrix.diagonal_tsum [DecidableEq n] [T2Space R] {f : X → n → R} :
+    diagonal (∑' x, f x) = ∑' x, diagonal (f x)",n,
+245,c245,algebra,"Sign of Right-Extended Product Permutation Equals Product of Signs : For any types \(\alpha\) and \(\beta\) with decidable equality and finite cardinality, and for any function \(\sigma : \alpha \to \text{Perm}(\beta)\), the sign of the permutation \(\text{prodCongrRight}(\sigma)\) is equal to the product of the signs of the permutations \(\sigma(k)\) for all \(k \in \alpha\). In other words, \(\text{sign}(\text{prodCongrRight}(\sigma)) = \prod_{k \in \alpha} \text{sign}(\sigma(k))\).","theorem Equiv.Perm.sign_prodCongrRight (σ : α → Perm β) : sign (prodCongrRight σ) = ∏ k, sign (σ k)",n,
+246,c246,algebra,"Covariant Left Multiplication if and only if Contravariant Left Multiplication in Groups : For any group \( N \) and a relation \( r \) on \( N \), the action of left multiplication by any element of \( N \) is covariant with respect to \( r \) if and only if it is contravariant with respect to \( r \). Specifically, for all \( a, b, c \in N \), the relation \( a \leq b \) implies \( c * a \leq c * b \) if and only if the relation \( c * a < c * b \) implies \( a < b \).","theorem Group.covariant_iff_contravariant [Group N] :
+    Covariant N N (· * ·) r ↔ Contravariant N N (· * ·) r",n,
+247,c247,linear_algebra,"Matrix is Regular if Determinant is Left Regular: \( \det(A) \) Left Regular Implies \( A \) Regular : For any matrix \( A \) over a commutative ring \( \alpha \) with a finite index type \( n \), if the determinant of \( A \) is a left regular element, then \( A \) is a regular matrix. In other words, if \( \det(A) \) is left regular, then \( A \) is regular, meaning that multiplication by \( A \) on both the left and the right is injective.","theorem Matrix.isRegular_of_isLeftRegular_det {A : Matrix n n α} (hA : IsLeftRegular A.det) :
+    IsRegular A",n,
+248,c248,linear_algebra,"Determinant of Transpose Equals Determinant: \(\det(M^T) = \det(M)\) : For any square matrix \( M \) of size \( n \times n \) with entries in a commutative ring \( R \), the determinant of the transpose of \( M \) is equal to the determinant of \( M \), i.e., \(\det(M^T) = \det(M)\).",theorem Matrix.det_transpose (M : Matrix n n R) : Mᵀ.det = M.det,y,
+249,c249,topology,"Clopen Set in Product of Compact Spaces is a Finite Union of Clopen Boxes : For any compact topological spaces \( X \) and \( Y \), and for any clopen set \( W \subseteq X \times Y \), there exists a finite set \( I \) of pairs of clopen sets \((U_i, V_i)\) such that \( W \) is equal to the union of the product sets \( U_i \times V_i \). Formally, this can be written as:
+\[ W = \bigcup_{i \in I} (U_i \times V_i) \]
+where each \( U_i \subseteq X \) and \( V_i \subseteq Y \) are clopen sets.","theorem TopologicalSpace.Clopens.exists_finset_eq_sup_prod (W : Clopens (X × Y)) :
+    ∃ (I : Finset (Clopens X × Clopens Y)), W = I.sup fun i ↦ i.1 ×ˢ i.2",n,
+250,c250,topology,"Discrete Topology from Continuous Function Tending to Cocompact Filter along Cofinite Filter : For any topological spaces $X$ and $Y$, if $X$ is a T1 space and $Y$ is a weakly locally compact space, and if a function $f : X \to Y$ is continuous and tends to the cocompact filter along the cofinite filter, then the topology on $X$ is discrete.","theorem Continuous.discrete_of_tendsto_cofinite_cocompact [T1Space X] [WeaklyLocallyCompactSpace Y]
+    (hf' : Continuous f) (hf : Tendsto f cofinite (cocompact _)) :
+    DiscreteTopology X",n,
+251,c251,algebra,"For any element \(a\) in the set \(X\) and any subgroup \(H\) of the group \(G\), if \(H\) contains the stabilizer of \(a\) in \(G\), then \(H\) is equal to the stabilizer of the orbit of \(a\) under the action of \(H\) on \(X\). Formally, if \(H\) includes the stabilizer of \(a\) in \(G\), then \(H\) is precisely the stabilizer of the set of all elements of \(X\) that can be reached by acting on \(a\) with elements of \(H\).","theorem MulAction.stabilizer_orbit_eq {a : X} {H : Subgroup G} (hH : stabilizer G a ≤ H) :
+    stabilizer G (orbit H a) = H",y,
+252,c252,linear_algebra,"Determinant of Matrix with Row Updated by Scalar Multiple and Sum of Scalar Multiples : For a square matrix \( M \) of size \( n \times n \) with entries in a commutative ring \( R \), if a row \( j \) is updated by adding a scalar multiple of another row \( a \cdot M_j \) and the sum of scalar multiples of other rows \( \sum_{k \in s} c_k \cdot M_k \), where \( j \notin s \), then the determinant of the updated matrix is given by \( a \cdot \det(M) \).","theorem Matrix.det_updateRow_sum_aux (M : Matrix n n R) {j : n} (s : Finset n) (hj : j ∉ s) (c : n → R)
+    (a : R) :
+    (M.updateRow j (a • M j + ∑ k ∈ s, (c k) • M k)).det = a • M.det",y,
+253,c253,topology,"Closure of Dilation by Scalar Equals Dilation of Closure in T1 Topological Spaces : For any topological space \( E \) that is a T1 space and any group with zero \( G_0 \) that acts on \( E \) with a continuous action in the second variable, if \( c \in G_0 \) and \( s \subseteq E \) is a set, then the closure of the set \( c \cdot s \) is equal to the set \( c \cdot \text{closure}(s) \). Formally, this is expressed as:
+\[
+\text{closure}(c \cdot s) = c \cdot \text{closure}(s)
+\]
+where \( c \cdot s \) denotes the dilation of the set \( s \) by the scalar \( c \).","theorem closure_smul₀ {E} [Zero E] [MulActionWithZero G₀ E] [TopologicalSpace E] [T1Space E]
+    [ContinuousConstSMul G₀ E] (c : G₀) (s : Set E) : closure (c • s) = c • closure s",n,
+254,c254,topology,"Countable Cover of Neighborhoods within a Set in a Second-Countable Topology : For any topological space \( \alpha \) with a second-countable topology, and for any function \( f : \alpha \to \text{Set}(\alpha) \) and any set \( s \subseteq \alpha \), if \( f(x) \) is a neighborhood of \( x \) within \( s \) for every \( x \in s \), then there exists a countable subset \( t \subseteq s \) such that \( s \) is contained in the union of the sets \( f(x) \) for \( x \in t \). Formally, this can be written as:
+\[
+\forall x \in s, f(x) \in \mathcal{N}_s(x) \implies \exists t \subseteq s, \, t \text{ is countable} \land s \subseteq \bigcup_{x \in t} f(x)
+\]","theorem TopologicalSpace.countable_cover_nhdsWithin [SecondCountableTopology α] {f : α → Set α} {s : Set α}
+    (hf : ∀ x ∈ s, f x ∈ 𝓝[s] x) : ∃ t ⊆ s, t.Countable ∧ s ⊆ ⋃ x ∈ t, f x",n,
+255,c255,linear_algebra,"Unit Linear Map if and only if Kernel is Zero Submodule : For any finite-dimensional vector space \( V \) over a division ring \( K \) and any linear map \( f : V \to V \), the map \( f \) is a unit (i.e., has a two-sided inverse) if and only if the kernel of \( f \) is the zero submodule, i.e., \( \ker(f) = \{0\} \).","theorem LinearMap.isUnit_iff_ker_eq_bot [FiniteDimensional K V] (f : V →ₗ[K] V) :
+    IsUnit f ↔ (LinearMap.ker f) = ⊥",n,
+256,c256,linear_algebra,"Trace of Nilpotent Matrix is Nilpotent : For any matrix \( M \) over a commutative ring \( R \) with a finite index type \( n \), if \( M \) is nilpotent, then the trace of \( M \) is also nilpotent. Formally, if \( M \in \text{Matrix}(n, n, R) \) and \( M \) is nilpotent, then \( \text{tr}(M) \) is nilpotent.","theorem Matrix.isNilpotent_trace_of_isNilpotent (hM : IsNilpotent M) :
+    IsNilpotent (trace M)",n,
+257,c257,topology,"Equivalent Definitions of Noetherian Space: \( \alpha \) is Noetherian if and only if the Open Set Relation is Well-Founded, Every Subset is Compact, and Every Open Subset is Compact : For a topological space \( \alpha \), the following conditions are equivalent:
+1. \( \alpha \) is a Noetherian space.
+2. The relation \( s < t \) on the open subsets of \( \alpha \) is well-founded.
+3. Every subset of \( \alpha \) is compact.
+4. Every open subset of \( \alpha \) is compact.","theorem TopologicalSpace.noetherianSpace_TFAE :
+    TFAE [NoetherianSpace α,
+      WellFounded fun s t : Closeds α => s < t,
+      ∀ s : Set α, IsCompact s,
+      ∀ s : Opens α, IsCompact (s : Set α)]",n,
+258,c258,linear_algebra,"Submodule is Zero if Rank is Zero: \( N = \{0\} \) if Every Linearly Independent Set in \( N \) is Empty : For any type \( \iota \), semiring \( R \), and module \( M \) over \( R \) with no zero divisors, if \( B \) is a basis of \( M \) over \( R \) and \( N \) is a submodule of \( M \), then \( N \) is the zero submodule (i.e., \( N = \{0\} \)) if and only if every linearly independent set in \( N \) has zero elements. Formally, this means that for any natural number \( m \) and any function \( v : \text{Fin}(m) \to N \), if the set \( \{ v(i) \mid i \in \text{Fin}(m) \} \) is linearly independent over \( R \), then \( m = 0 \).","theorem Basis.eq_bot_of_rank_eq_zero [NoZeroDivisors R] (b : Basis ι R M) (N : Submodule R M)
+    (rank_eq : ∀ {m : ℕ} (v : Fin m → N), LinearIndependent R ((↑) ∘ v : Fin m → M) → m = 0) :
+    N = ⊥",n,
+259,c259,topology,"Closedness of Set with Pairs Not in Entourage in \( T_0 \) Uniform Space : For any uniform space \( \alpha \) and any \( T_0 \) space \( \alpha \), if \( V_0 \) is an entourage in the uniformity filter of \( \alpha \), then for any subset \( s \subseteq \alpha \), if the pairs \( (x, y) \) are not in \( V_0 \) for all distinct \( x, y \in s \), the set \( s \) is closed in \( \alpha \).","theorem isClosed_of_spaced_out [T0Space α] {V₀ : Set (α × α)} (V₀_in : V₀ ∈ 𝓤 α) {s : Set α}
+    (hs : s.Pairwise fun x y => (x, y) ∉ V₀) : IsClosed s",n,
+260,c260,algebra,"Preimage of Quotient Map Image Equals Union of Preimages of Left Cosets : For any group \( \alpha \) and any subgroup \( N \) of \( \alpha \), the preimage of the image of a set \( s \subseteq \alpha \) under the canonical map \( \text{QuotientGroup.mk} \) to the quotient group \( \alpha \, ⧸ \, N \) is equal to the union of the preimages of \( s \) under the left multiplication by elements of \( \alpha \). Specifically,
+\[
+\text{QuotientGroup.mk}^{-1}(\text{QuotientGroup.mk}(s)) = \bigcup_{x \in \alpha} (x \cdot s)^{-1}(s)
+\]
+where \( x \cdot s \) denotes the left coset of \( s \) by \( x \), and \( (x \cdot s)^{-1}(s) \) denotes the preimage of \( s \) under the left multiplication by \( x \).","theorem QuotientGroup.preimage_image_mk (N : Subgroup α) (s : Set α) :
+    mk ⁻¹' ((mk : α → α ⧸ N) '' s) = ⋃ x : N, (· * (x : α)) ⁻¹' s",n,
+261,c261,linear_algebra,"For any field \( K \) and additive commutative group \( V \) that is a \( K \)-module with the property that the cardinality of the continuum is less than or equal to the rank of \( V \) as a \( K \)-module, the Erdős-Kaplansky Theorem asserts that the rank of the dual module \( V \rightarrow_{\scriptsize{[K]}} K \) is equal to the cardinality of the dual module \( V \rightarrow_{\scriptsize{[K]}} K \).","theorem rank_dual_eq_card_dual_of_aleph0_le_rank {K V} [Field K] [AddCommGroup V] [Module K V]
+    (h : ℵ₀ ≤ Module.rank K V) : Module.rank K (V →ₗ[K] K) = #(V →ₗ[K] K)",n,
+262,c262,topology,"Compact Set Has Finite Subcover from Open Cover : For a compact set \( s \) in a topological space \( X \), if \( \{c_i\}_{i \in b} \) is a family of open sets indexed by a set \( b \) such that \( s \) is contained in the union of these open sets, i.e., \( s \subseteq \bigcup_{i \in b} c_i \), then there exists a finite subset \( b' \subseteq b \) such that \( s \) is also contained in the union of the open sets indexed by \( b' \), i.e., \( s \subseteq \bigcup_{i \in b'} c_i \).","theorem IsCompact.elim_finite_subcover_image {b : Set ι} {c : ι → Set X} (hs : IsCompact s)
+    (hc₁ : ∀ i ∈ b, IsOpen (c i)) (hc₂ : s ⊆ ⋃ i ∈ b, c i) :
+    ∃ b', b' ⊆ b ∧ Set.Finite b' ∧ s ⊆ ⋃ i ∈ b', c i",n,
+263,c263,linear_algebra,"For any field \(\mathbb{K}\) equipped with a real closed field structure, normed additive commutative group \(E\), and inner product space structure over \(\mathbb{K}\), consider a linear map \(T : E \to E\) that is symmetric. Let \(n\) be a natural number such that the finite rank of \(E\) over \(\mathbb{K}\) is \(n\). For any element \(i\) in the finite type \(Fin\ n\), show that the eigenvalue of \(T\) corresponding to \(i\) in the subordinate orthonormal basis is equal to the real part of \(T\) applied to the element in the subordinate orthonormal basis indexed by \(i\).","theorem LinearMap.IsSymmetric.eigenvalues_def ∀ {𝕜 : Type u_3} [inst : RCLike 𝕜] {E : Type u_4} [inst_1 : NormedAddCommGroup E] [inst_2 : InnerProductSpace 𝕜 E]
+  {T : E →ₗ[𝕜] E} [inst_3 : FiniteDimensional 𝕜 E] (hT : T.IsSymmetric) {n : ℕ} (hn : FiniteDimensional.finrank 𝕜 E = n)
+  (i : Fin n), hT.eigenvalues hn i = RCLike.re (↑T (DirectSum.IsInternal.subordinateOrthonormalBasisIndex hn ⋯ i ⋯))",n,
+264,c264,linear_algebra,"Adjugate of Zero Matrix is Zero Matrix : For any type \( n \) and any commutative ring \( \alpha \), if \( n \) is nontrivial (i.e., has more than one element), then the adjugate of the zero matrix in \( \text{Matrix } n \, n \, \alpha \) is the zero matrix. In other words, if \( A \) is the zero matrix, then \( \text{adj}(A) = 0 \).",theorem Matrix.adjugate_zero [Nontrivial n] : adjugate (0 : Matrix n n α) = 0,y,
+265,c265,topology,"Analyticity on Open Sets: \( \text{AnalyticWithinOn} \leftrightarrow \text{AnalyticOn} \) : For any function \( f : E \to F \) and any open set \( s \subseteq E \), the function \( f \) is analytic within \( s \) if and only if \( f \) is analytic on \( s \). Formally, this means that for every \( x \in s \), \( f \) is analytic within \( s \) at \( x \) if and only if \( f \) is analytic at \( x \).","theorem IsOpen.analyticWithinOn_iff_analyticOn {f : E → F} {s : Set E} (hs : IsOpen s) :
+    AnalyticWithinOn 𝕜 f s ↔ AnalyticOn 𝕜 f s",y,
+266,c266,algebra,"Range of Monoid Homomorphism is the Entire Group if Homomorphisms from Quotient Group are Cancellable : For any commutative groups \( A \) and \( B \), and a monoid homomorphism \( f : A \to B \), if for all monoid homomorphisms \( u, v : B \to B / f(\text{range}) \), the condition \( u \circ f = v \circ f \) implies \( u = v \), then the range of \( f \) is the entire group \( B \), i.e., \( f(\text{range}) = B \).","theorem MonoidHom.range_eq_top_of_cancel {f : A →* B}
+    (h : ∀ u v : B →* B ⧸ f.range, u.comp f = v.comp f → u = v) : f.range = ⊤",n,
+267,c267,topology,"Topological Basis for Disjoint Union of Topological Spaces : For any topological spaces \( \alpha \) and \( \beta \) with topological bases \( \mathcal{B} \subseteq \mathcal{P}(\alpha) \) and \( \mathcal{B}_1 \subseteq \mathcal{P}(\beta) \), the collection of sets formed by taking the union of the images of \( \mathcal{B} \) and \( \mathcal{B}_1 \) under the left and right injections into the disjoint union \( \alpha \oplus \beta \) is a topological basis for \( \alpha \oplus \beta \). In other words, if \( \mathcal{B} \) is a topological basis for \( \alpha \) and \( \mathcal{B}_1 \) is a topological basis for \( \beta \), then the set \( \{ \text{Sum.inl}'' B \mid B \in \mathcal{B} \} \cup \{ \text{Sum.inr}'' B_1 \mid B_1 \in \mathcal{B}_1 \} \) is a topological basis for \( \alpha \oplus \beta \).","theorem TopologicalSpace.IsTopologicalBasis.sum {s : Set (Set α)} (hs : IsTopologicalBasis s) {t : Set (Set β)}
+    (ht : IsTopologicalBasis t) :
+    IsTopologicalBasis ((fun u => Sum.inl '' u) '' s ∪ (fun u => Sum.inr '' u) '' t)",n,
+268,c268,topology,"Continuity of Constant Base Exponentiation in Complex Numbers: \( a^x \) is Continuous at \( b \) for \( a \neq 0 \) : For any complex numbers \(a\) and \(b\) such that \(a \neq 0\), the function \( f(x) = a^x \) is continuous at \(b\). This means that for any neighborhood \( V \) of \( a^b \), there exists a neighborhood \( U \) of \( b \) such that \( f(U) \subseteq V \).",theorem continuousAt_const_cpow {a b : ℂ} (ha : a ≠ 0) : ContinuousAt (fun x : ℂ => a ^ x) b,y,
+269,c269,linear_algebra,"Determinant of Inverse Matrix in \( \text{SL}(2, R) \) : For any commutative ring \( R \), and any matrix \( A \) in the special linear group \( \text{SL}(2, R) \), the determinant of the matrix \( \begin{pmatrix} A_{11} & -A_{01} \\ -A_{10} & A_{00} \end{pmatrix} \) is equal to 1. Here, \( A_{ij} \) denotes the entry in the \( i \)-th row and \( j \)-th column of the matrix \( A \).","theorem Matrix.SpecialLinearGroup.SL2_inv_expl_det (A : SL(2, R)) :
+    det ![![A.1 1 1, -A.1 0 1], ![-A.1 1 0, A.1 0 0]] = 1",y,
+270,c270,topology,"For a topological space $X$ in the category $\mathbf{TopCat}$ and an open set $U \subseteq X$, demonstrate that the set-theoretic range of the forgetful map applied to the inclusion of $U$ into $X$ is equal to $U$ itself, when $U$ is viewed as a subset of $X$. That is, show $\text{range}(\text{forget}(\text{inclusion}(U))) = U$.","theorem TopologicalSpace.Opens.set_range_forget_map_inclusion {X : TopCat} (U : Opens X) :
+    Set.range ((forget TopCat).map (inclusion U)) = (U : Set X)",n,
+271,c271,linear_algebra,"For any linear map \( f : V_1 \to V_2 \) between vector spaces \( V_1 \) and \( V_2 \) over a field \( K \), show that the dimension of the range of the dual map \( f^* \) is equal to the dimension of the range of \( f \), i.e., \(\dim_K(\text{range}(f^*)) = \dim_K(\text{range}(f))\).","theorem LinearMap.finrank_range_dualMap_eq_finrank_range (f : V₁ →ₗ[K] V₂) :
+     
+    finrank K (LinearMap.range f.dualMap) = finrank K (LinearMap.range f)",y,
+272,c272,topology,"Continuous in Usual Topology if Scott Continuous: \( \text{Scott}(\alpha) \to \text{Scott}(\beta) \) : For any function \( f : \text{Scott}(\alpha) \to \text{Scott}(\beta) \) between Scott topological spaces, if \( f \) is continuous in the sense of \(\omega\)-complete partial orders (\(\omega\)-CPOs), then \( f \) is also continuous in the usual topological sense. Specifically, \( f \) is continuous in the usual topological sense if the preimage of every open set in \(\text{Scott}(\beta)\) is an open set in \(\text{Scott}(\alpha)\).","theorem continuous_of_scottContinuous {α β} [OmegaCompletePartialOrder α]
+    [OmegaCompletePartialOrder β] (f : Scott α → Scott β)
+    (hf : OmegaCompletePartialOrder.Continuous' f) : Continuous f",n,
+273,c273,topology,"Continuity of \(\delta\)-Thickened Indicator Function in Pseudo (e)Metric Spaces : For any pseudo (e)metric space \(\alpha\) and any positive real number \(\delta > 0\), the \(\delta\)-thickened indicator function of a set \(E \subseteq \alpha\) is continuous. Formally, the function \(\text{thickenedIndicatorAux}(\delta, E) : \alpha \to \mathbb{R}_{\geq 0} \cup \{\infty\}\) defined by:
+\[
+\text{thickenedIndicatorAux}(\delta, E)(x) = 1 - \frac{\text{infEdist}(x, E)}{\delta}
+\]
+is continuous, where \(\text{infEdist}(x, E)\) is the infimum of the distances from \(x\) to points in \(E\).","theorem continuous_thickenedIndicatorAux {δ : ℝ} (δ_pos : 0 < δ) (E : Set α) :
+    Continuous (thickenedIndicatorAux δ E)",n,
+274,c274,algebra,"Element in Subgroup Generated by Union if and Only if Product of Elements in Subgroups : For any commutative group \( G \) and any subsets \( S, T \subseteq G \), an element \( x \in G \) belongs to the subgroup generated by the union \( S \cup T \) if and only if there exist elements \( y \in \text{Group.closure}(S) \) and \( z \in \text{Group.closure}(T) \) such that \( y * z = x \).","theorem Group.mem_closure_union_iff {G : Type*} [CommGroup G] {s t : Set G} {x : G} :
+    x ∈ closure (s ∪ t) ↔ ∃ y ∈ closure s, ∃ z ∈ closure t, y * z = x",y,
+275,c275,linear_algebra,"Nonsingular Inverse Equals Ring Inverse for Square Matrices : For any square matrix \( A \) with entries in a commutative ring \( \alpha \), the nonsingular inverse of \( A \), denoted as \( A^{-1} \), is equal to the general ring inverse of \( A \), denoted as \( \text{Ring.inverse } A \). This means that if \( A \) is invertible, the matrix \( A^{-1} \) obtained by dividing the adjugate of \( A \) by its determinant is the same as the inverse defined by the ring structure, which is zero when no inverse exists.",theorem Matrix.nonsing_inv_eq_ring_inverse : A⁻¹ = Ring.inverse A,n,
+276,c276,linear_algebra,"For a submodule \( s \) of a vector space \( V \) over a field \( K \), where \( s \) is a free module over \( K \), show that the dimension of \( s \) is at most \( 1 \) if and only if there exists a vector \( v_0 \) in \( s \) such that \( s \) is contained in the span of \( v_0 \) over \( K \), i.e., \( s \subseteq \text{span}_K(v_0) \).","theorem rank_submodule_le_one_iff (s : Submodule K V) [Module.Free K s] :
+    Module.rank K s ≤ 1 ↔ ∃ v₀ ∈ s, s ≤ K ∙ v₀",n,
+277,c277,linear_algebra,"Module Rank 1 if and only if Nonempty Basis : For a ring \( K \) satisfying the strong rank condition and a free module \( V \) over \( K \), the module \( V \) has finite rank 1 if and only if there exists a basis of \( V \) indexed by a unique type \( \iota \). In other words, \( \text{finrank}(K, V) = 1 \) if and only if there is a nonempty set of bases for \( V \) indexed by a type \( \iota \) that has a unique element.","theorem finrank_eq_one_iff [Module.Free K V] (ι : Type*) [Unique ι] :
+    finrank K V = 1 ↔ Nonempty (Basis ι K V)",n,
+278,c278,algebra,"Left Multiplication Induction for Integer Powers in Groups : For any group \( G \) and any element \( g \in G \), if a property \( P \) holds for the identity element \( 1 \) of \( G \), and if \( P \) is closed under multiplication by \( g \) and \( g^{-1} \) on the left, then \( P \) holds for all integer powers of \( g \). Formally, if \( P(1) \) is true, and for all \( a \in G \), \( P(a) \) implies \( P(g \cdot a) \) and \( P(a) \) implies \( P(g^{-1} \cdot a) \), then for all \( n \in \mathbb{Z} \), \( P(g^n) \) is true.","theorem zpow_induction_left {g : G} {P : G → Prop} (h_one : P (1 : G))
+    (h_mul : ∀ a, P a → P (g * a)) (h_inv : ∀ a, P a → P (g⁻¹ * a)) (n : ℤ) : P (g ^ n)",n,
+279,c279,linear_algebra,"For a submodule \( s \) of a vector space \( V \) over a field \( K \), where \( s \) is a free module over \( K \), show that the dimension of \( s \) is at most \( 1 \) if and only if there exists a vector \( v_0 \) such that \( s \) is contained in the span of \( v_0 \) over \( K \), i.e., \( s \subseteq K \cdot v_0 \).","theorem rank_submodule_le_one_iff' (s : Submodule K V) [Module.Free K s] :
+    Module.rank K s ≤ 1 ↔ ∃ v₀, s ≤ K ∙ v₀",n,
+280,c280,linear_algebra,"For any nontrivial ring \( R \) and any submodule \( M' \) of an \( R \)-module \( M \), show that the rank of the quotient module \( M / M' \) plus the rank of \( M' \) is less than or equal to the rank of \( M \). That is, \(\text{rank}_R(M / M') + \text{rank}_R(M') \leq \text{rank}_R(M)\).","theorem rank_quotient_add_rank_le [Nontrivial R] (M' : Submodule R M) :
+    Module.rank R (M ⧸ M') + Module.rank R M' ≤ Module.rank R M",n,
+281,c281,topology,"Characterization of Open Sets in Finite Product Topology : For any finite type \( \iota \) and a family of types \( \pi \) indexed by \( \iota \), if each \( \pi_i \) is equipped with a topological space structure, then a set \( s \subseteq \prod_{i : \iota} \pi_i \) is open in the product topology if and only if for every function \( f \in s \), there exists a family of open sets \( u : \iota \to \text{Set}(\pi i) \) such that for all \( a \in \iota \), \( u(a) \) is open and \( f(a) \in u(a) \), and the product of these open sets over the entire index set \( \iota \) is contained in \( s \).","theorem isOpen_pi_iff' [Finite ι] {s : Set (∀ a, π a)} :
+    IsOpen s ↔
+      ∀ f, f ∈ s → ∃ u : ∀ a, Set (π a), (∀ a, IsOpen (u a) ∧ f a ∈ u a) ∧ univ.pi u ⊆ s",n,
+282,c282,linear_algebra,"Pullback of Submodule Equals Join with Kernel in Disjoint Case : For a division ring \( K \), a vector space \( V \) over \( K \), a submodule \( p \) of \( V \), and a linear map \( f : V \to V \) such that \( f \) maps elements of \( p \) back into \( p \), if \( p \) and the kernel of \( f \) are disjoint, then the pullback of \( p \) along \( f \) is equal to the join of \( p \) and the kernel of \( f \).","theorem LinearMap.comap_eq_sup_ker_of_disjoint {p : Submodule K V} [FiniteDimensional K p] {f : V →ₗ[K] V}
+    (h : ∀ x ∈ p, f x ∈ p) (h' : Disjoint p (ker f)) :
+    p.comap f = p ⊔ ker f",n,
+283,c283,linear_algebra,"For an indexed family $p : \iota \to P$ of points in $P$, where $P$ is equipped with decidable equality, and for any finite set $s$ of indices $\iota$ with cardinality $n + 1$, demonstrate that the dimension of the vector space spanned by the image of $s$ under $p$, denoted by $\text{vectorSpan}_k(p(s))$, is at most $n$.","theorem finrank_vectorSpan_image_finset_le [DecidableEq P] (p : ι → P) (s : Finset ι) {n : ℕ}
+    (hc : Finset.card s = n + 1) : finrank k (vectorSpan k (s.image p : Set P)) ≤ n",n,
+284,c284,algebra,"Cycle Induction on Permutations : For any finite type \( \beta \) and a permutation \( \sigma \in \text{Perm}(\beta) \), if a property \( P \) holds for the identity permutation and for all cyclic permutations, and if \( P \) is preserved under the multiplication of disjoint cyclic permutations, then \( P \) holds for \( \sigma \).","theorem Equiv.Perm.cycle_induction_on [Finite β] (P : Perm β → Prop) (σ : Perm β) (base_one : P 1)
+    (base_cycles : ∀ σ : Perm β, σ.IsCycle → P σ)
+    (induction_disjoint : ∀ σ τ : Perm β,
+      Disjoint σ τ → IsCycle σ → P σ → P τ → P (σ * τ)) : P σ",n,
+285,c285,linear_algebra,"Determinant of Submatrices with Zero Row Sums: \(\det(M_{\text{submatrix } \text{id } j_1.succAbove) = (-1)^{j_1 - j_2} \cdot \det(M_{\text{submatrix } \text{id } j_2.succAbove)\) : Let \( M \) be an \( n \times (n+1) \) matrix over a commutative ring \( R \) whose row sums to zero. Then for any two columns \( j_1 \) and \( j_2 \) of \( M \), the determinants of the matrices obtained by deleting column \( j_1 \) and column \( j_2 \) are related by:
+\[
+\det(M_{\text{submatrix } \text{id } j_1.succAbove) = (-1)^{j_1 - j_2} \cdot \det(M_{\text{submatrix } \text{id } j_2.succAbove)
+\]
+where \( M_{\text{submatrix } \text{id } j.succAbove} \) denotes the matrix obtained by deleting column \( j \) from \( M \).","theorem Matrix.submatrix_succAbove_det_eq_negOnePow_submatrix_succAbove_det' {n : ℕ}
+    (M : Matrix (Fin n) (Fin (n + 1)) R) (hv : ∀ i, ∑ j, M i j = 0) (j₁ j₂ : Fin (n + 1)) :
+    (M.submatrix id (Fin.succAbove j₁)).det =
+      Int.negOnePow (j₁ - j₂) • (M.submatrix id (Fin.succAbove j₂)).det",y,
+286,c286,algebra,"Unique Representation of Elements in a Cyclic Group by Powers of a Generator Modulo Group Order : For any finite group \( G \) and any element \( a \in G \), if every element of \( G \) is in the subgroup generated by \( a \), then for any element \( x \in G \), there exists a unique natural number \( n \) such that \( x = a^{n \mod |G|} \).","theorem IsCyclic.unique_zpow_zmod (ha : ∀ x : α, x ∈ zpowers a) (x : α) :
+    ∃! n : ZMod (Fintype.card α), x = a ^ n.val",y,
+287,c287,linear_algebra,"Nondegenerate Bilinear Form from Matrix with Nonzero Determinant: \(\det(M) \neq 0 \to M \text{ is nondegenerate}\) : For any matrix \( M \) over a commutative ring \( A \) with a nonzero determinant, the bilinear form associated with \( M \) on \( n \to A \) is nondegenerate. In other words, if \( \det(M) \neq 0 \), then for every vector \( v \), if \( v \neq 0 \), there exists a vector \( w \) such that the dot product \( w \cdot (M \cdot v) \neq 0 \).","theorem Matrix.nondegenerate_of_det_ne_zero [DecidableEq m] {M : Matrix m m A} (hM : M.det ≠ 0) :
+    Nondegenerate M",n,
+288,c288,algebra,"For any group \( G \), subgroup \( H \) of \( G \), and element \( a \) in a \( G \)-set \( X \) such that the stabilizer of \( a \) in \( G \) is contained in \( H \), the orbit of \( a \) under the action of \( H \) is a block with respect to the action of \( G \).","theorem MulAction.IsBlock.of_orbit {H : Subgroup G} {a : X} (hH : stabilizer G a ≤ H) :
+    IsBlock G (MulAction.orbit H a)",n,
+289,c289,topology,"Functor Composition on Open Sets: \((\text{IsOpenMap.functor } f) \circ (\text{Opens.map } f)(U) = \top \cap U\) : For any topological spaces \( X \) and \( Y \), and a continuous open map \( f : X \to Y \), and for any open set \( U \) in \( Y \), the functor \( \text{Opens.map } f \) applied to \( U \) and then the functor \( \text{IsOpenMap.functor } f \) applied to the result is equal to the meet (infimum) of the top element \( \top \) and \( U \) in the lattice of open sets of \( Y \). In other words, \( (\text{IsOpenMap.functor } f) \circ (\text{Opens.map } f)(U) = \top \cap U \).","theorem TopologicalSpace.Opens.functor_obj_map_obj {X Y : TopCat} {f : X ⟶ Y} (hf : IsOpenMap f) (U : Opens Y) :
+    hf.functor.obj ((Opens.map f).obj U) = hf.functor.obj ⊤ ⊓ U",n,
+290,c290,topology,"Continuous Function on Compact Set has a Lower Bound Strictly Above a Given Value : For any types \( \alpha \) and \( \beta \) where \( \alpha \) is a linearly ordered topological space with no maximum element, and \( s \subseteq \beta \) is a compact set, if a continuous function \( f : \beta \to \alpha \) is strictly greater than a given element \( a \in \alpha \) on \( s \), then there exists an element \( a' \in \alpha \) such that \( a < a' \) and \( a' \leq f(b) \) for all \( b \in s \).","theorem IsCompact.exists_forall_le' [ClosedIicTopology α] [NoMaxOrder α] {f : β → α}
+    {s : Set β} (hs : IsCompact s) (hf : ContinuousOn f s) {a : α} (hf' : ∀ b ∈ s, a < f b) :
+    ∃ a', a < a' ∧ ∀ b ∈ s, a' ≤ f b",y,
+291,c291,algebra,"Submonoid Containment in Product Monoid : For any monoids \( M \) and \( N \), given submonoids \( s \) of \( M \), \( t \) of \( N \), and \( u \) of the product monoid \( M \times N \), the following equivalence holds: \( u \leq s \times t \) if and only if the image of \( u \) under the first projection homomorphism \( \text{fst} : M \times N \to M \) is contained in \( s \) and the image of \( u \) under the second projection homomorphism \( \text{snd} : M \times N \to N \) is contained in \( t \).","theorem Submonoid.le_prod_iff {s : Submonoid M} {t : Submonoid N} {u : Submonoid (M × N)} :
+    u ≤ s.prod t ↔ u.map (fst M N) ≤ s ∧ u.map (snd M N) ≤ t",n,
+292,c292,linear_algebra,"Rank Condition for Linear Independence in Finite Sets: \( n \leq \text{rank}(f) \leftrightarrow \exists s, |s| = n \land \text{linearly independent} \{ f(x) \mid x \in s \} \) : For any division ring \( K \), \( K \)-modules \( V \) and \( V' \), and a linear map \( f : V \to_{K} V' \), the natural number \( n \) is less than or equal to the rank of \( f \) if and only if there exists a finite set \( s \) of cardinality \( n \) such that the family of vectors \( \{ f(x) \mid x \in s \} \) is linearly independent over \( K \).","theorem LinearMap.le_rank_iff_exists_linearIndependent_finset {n : ℕ} {f : V →ₗ[K] V'} :
+    ↑n ≤ rank f ↔ ∃ s : Finset V, s.card = n ∧ LinearIndependent K fun x : (s : Set V) => f x",n,
+293,c293,topology,"Closure of Open Interval Equals Closed Interval in Densely Ordered Sets : For any elements \( a \) and \( b \) in a densely ordered set \( \alpha \) with a linear order and an order topology, if \( a \neq b \), the closure of the open interval \((a, b)\) is the closed interval \([a, b]\). Formally, this is expressed as:
+\[
+\text{closure}((a, b)) = [a, b]
+\]
+where \((a, b) = \{ x \in \alpha \mid a < x < b \}\) and \([a, b] = \{ x \in \alpha \mid a \leq x \leq b \}\).",theorem closure_Ioo {a b : α} (hab : a ≠ b) : closure (Ioo a b) = Icc a b,y,
+294,c294,linear_algebra,"Determinant of a \( 3 \times 3 \) Matrix: \( \det\begin{pmatrix} a & b & c \\ d & e & f \\ g & h & i \end{pmatrix} = aei + bfg + cdh - ceg - bdi - afh \) : For any commutative ring \( R \) and a \( 3 \times 3 \) matrix \( A \) with entries in \( R \), the determinant of \( A \) is given by:
+\[
+\det(A) = A_{00} A_{11} A_{22} - A_{00} A_{12} A_{21} - A_{01} A_{10} A_{22} + A_{01} A_{12} A_{20} + A_{02} A_{10} A_{21} - A_{02} A_{11} A_{20}
+\]
+where \( A_{ij} \) denotes the entry in the \( i \)-th row and \( j \)-th column of \( A \).","theorem Matrix.det_fin_three (A : Matrix (Fin 3) (Fin 3) R) :
+    det A =
+      A 0 0 * A 1 1 * A 2 2 - A 0 0 * A 1 2 * A 2 1
+      - A 0 1 * A 1 0 * A 2 2 + A 0 1 * A 1 2 * A 2 0
+      + A 0 2 * A 1 0 * A 2 1 - A 0 2 * A 1 1 * A 2 0",y,
+295,c295,linear_algebra,"For any index \(i\) in the range of the matrix dimensions, show that the Cramer's rule applied to the transpose of matrix \(A\), using the \(i\)-th row of \(A\) as the right-hand side, yields the determinant of \(A\) multiplied by the characteristic function that evaluates to 1 at \(i\) and 0 elsewhere, i.e., \(A^\top.\text{cramer}(A_i) = \delta_i \cdot |A|\), where \(\delta_i\) is the Dirac delta function at \(i\) and \(|A|\) is the determinant of \(A\).",theorem Matrix.cramer_transpose_row_self (i : n) : Aᵀ.cramer (A i) = Pi.single i A.det,n,
+296,c296,linear_algebra,"For a group \( G \) with a finite commutator set, show that the rank of the subgroup generated by the closure of commutator representatives of \( G \) is less than or equal to twice the cardinality of the commutator set of \( G \). That is, \(\text{rank}(\text{closureCommutatorRepresentatives}(G)) \leq 2 \times |\text{commutatorSet}(G)|\).","theorem rank_closureCommutatorRepresentatives_le [Finite (commutatorSet G)] :
+    Group.rank (closureCommutatorRepresentatives G) ≤ 2 * Nat.card (commutatorSet G)",n,
+297,c297,linear_algebra,"Finite Rank Less Than Implies Cardinal Rank Less Than : For any ring \( R \) and any \( R \)-module \( M \), if a natural number \( n \) is strictly less than the finite rank of \( M \) over \( R \), then the canonical embedding of \( n \) into the cardinal numbers is strictly less than the rank of \( M \) over \( R \) (as a cardinal number). Formally, if \( n < \text{finrank}(R, M) \), then \( n < \text{rank}(R, M) \).",theorem FiniteDimensional.lt_rank_of_lt_finrank {n : ℕ} (h : n < finrank R M) : ↑n < Module.rank R M,n,
+298,c298,algebra,"Invariant Block is a Fixed Block under Group Action : For any group \( G \) acting on a type \( X \), if a set \( B \subseteq X \) is an invariant block, then it is also a fixed block. In other words, if for every \( g \in G \), the set \( g \cdot B \) is either equal to \( B \) or disjoint from \( B \), and if \( B \) is invariant under the action of \( G \), then \( g \cdot B = B \) for all \( g \in G \).","theorem MulAction.IsInvariantBlock.isFixedBlock {B : Set X} (hfB : IsInvariantBlock G B) :
+    IsFixedBlock G B",n,
+299,c299,topology,"Continuity of Extended Function on Closed Interval from Open Interval : For any topological spaces \( \alpha \) and \( \beta \), where \( \alpha \) is a linearly ordered set with a dense order and an order topology, and \( \beta \) is a regular topological space, if \( f : \alpha \to \beta \) is a function that is continuous on the open interval \((a, b)\) and has limits \( \lim_{x \to a^+} f(x) = la \) and \( \lim_{x \to b^-} f(x) = lb \) for some \( la, lb \in \beta \), and \( a \neq b \), then the function \( \text{extendFrom}((a, b), f) \) is continuous on the closed interval \([a, b]\).","theorem continuousOn_Icc_extendFrom_Ioo [TopologicalSpace α] [LinearOrder α] [DenselyOrdered α]
+    [OrderTopology α] [TopologicalSpace β] [RegularSpace β] {f : α → β} {a b : α} {la lb : β}
+    (hab : a ≠ b) (hf : ContinuousOn f (Ioo a b)) (ha : Tendsto f (𝓝[>] a) (𝓝 la))
+    (hb : Tendsto f (𝓝[<] b) (𝓝 lb)) : ContinuousOn (extendFrom (Ioo a b) f) (Icc a b)",y,
+300,c300,algebra,"Stabilizer of Image under Canonical Map to Quotient Group is Trivial: \(\text{stabilizer}(G \, ⧸ \, \text{stabilizer}(G, s), \text{QuotientGroup.mk} '' s) = \{1\}\) : For any set \( s \subseteq G \) in a commutative group \( G \), the stabilizer of the image of \( s \) under the canonical map to the quotient group \( G \, ⧸ \, \text{stabilizer}(G, s) \) is the trivial subgroup, i.e., \(\text{stabilizer}(G \, ⧸ \, \text{stabilizer}(G, s), \text{QuotientGroup.mk} '' s) = \{1\}\).",theorem MulAction.stabilizer_image_coe_quotient : stabilizer Q (q '' s) = ⊥,n,
+301,c301,topology,"Continuity of Minkowski Functional at a Point in Convex Neighborhoods of the Origin : For any real vector space \( E \) and a set \( s \subseteq E \) that is a convex neighborhood of the origin, the Minkowski functional \( \text{gauge}(s) \) is continuous at any point \( x \in E \). Formally, if \( s \) is convex and \( s \in \mathcal{N}(0) \), then \( \text{gauge}(s) \) is continuous at \( x \).",theorem continuousAt_gauge (hc : Convex ℝ s) (hs₀ : s ∈ 𝓝 0) : ContinuousAt (gauge s) x,n,
+302,c302,linear_algebra,"Rank One Free Module Characterization: $\text{rank}(V) = 1$ if and only if \( V \) is Spanned by a Single Non-zero Vector : For a free module \( V \) over a ring \( K \) that satisfies the strong rank condition, the rank of \( V \) is equal to 1 if and only if there exists a non-zero vector \( v_0 \) in \( V \) such that every vector \( v \) in \( V \) can be written as \( r \cdot v_0 \) for some scalar \( r \) in \( K \). In other words, \( V \) has rank 1 if and only if there is a single non-zero vector \( v_0 \) that spans the entire module \( V \).","theorem rank_eq_one_iff [Module.Free K V] :
+    Module.rank K V = 1 ↔ ∃ v₀ : V, v₀ ≠ 0 ∧ ∀ v, ∃ r : K, r • v₀ = v",n,
+303,c303,algebra,"Intersection and Right Multiplication of Subgroups: \( (A \cap B) \cdot C = A \cap (B \cdot C) \) when \( C \leq A \) : For any group \( G \) and subgroups \( A, B, C \) of \( G \), if \( C \) is a subgroup of \( A \), then the product of the intersection of \( A \) and \( B \) with \( C \) is equal to the intersection of \( A \) with the product of \( B \) and \( C \). Formally, if \( C \leq A \), then \( (A \cap B) \cdot C = A \cap (B \cdot C) \).","theorem Subgroup.inf_mul_assoc (A B C : Subgroup G) (h : C ≤ A) :
+    ((A ⊓ B : Subgroup G) : Set G) * C = (A : Set G) ∩ (↑B * ↑C)",y,
+304,c304,linear_algebra,"Inductive Step for Matrix Reduction to Diagonal Form Using Transvections : For any field \( \mathbb{𝕜} \) and any natural number \( r \), if any \( r \times r \) matrix \( M \) over \( \mathbb{𝕜} \) can be reduced to a diagonal matrix \( D_0 \) by multiplying on the left and right by products of transvection matrices \( L_0 \) and \( L_0' \), then any \( (r + 1) \times (r + 1) \) matrix \( M \) over \( \mathbb{𝕜} \) can also be reduced to a diagonal matrix \( D \) by multiplying on the left and right by products of transvection matrices \( L \) and \( L' \).","theorem Matrix.Pivot.exists_list_transvec_mul_mul_list_transvec_eq_diagonal_induction 
+    (IH :
+      ∀ M : Matrix (Fin r) (Fin r) 𝕜,
+        ∃ (L₀ L₀' : List (TransvectionStruct (Fin r) 𝕜)) (D₀ : Fin r → 𝕜),
+          (L₀.map toMatrix).prod * M * (L₀'.map toMatrix).prod = diagonal D₀)
+    (M : Matrix (Fin r ⊕ Unit) (Fin r ⊕ Unit) 𝕜) :
+    ∃ (L L' : List (TransvectionStruct (Fin r ⊕ Unit) 𝕜)) (D : Fin r ⊕ Unit → 𝕜),
+      (L.map toMatrix).prod * M * (L'.map toMatrix).prod = diagonal D",n,
+305,c305,linear_algebra,"Injectivity and Surjectivity of Linear Maps in Finite-Dimensional Vector Spaces with Equal Dimensions : For any division ring \( K \) and finite-dimensional \( K \)-vector spaces \( V \) and \( V_2 \), if the dimensions of \( V \) and \( V_2 \) are equal, then a linear map \( f : V \to V_2 \) is injective if and only if it is surjective. In other words, for any linear map \( f \) between \( V \) and \( V_2 \), the following holds:
+\[ \text{Injective}(f) \leftrightarrow \text{Surjective}(f) \]","theorem LinearMap.injective_iff_surjective_of_finrank_eq_finrank [FiniteDimensional K V]
+    [FiniteDimensional K V₂] (H : finrank K V = finrank K V₂) {f : V →ₗ[K] V₂} :
+    Function.Injective f ↔ Function.Surjective f",y,

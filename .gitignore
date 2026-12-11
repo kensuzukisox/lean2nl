@@ -1,0 +1,34 @@
+# private working notes (kept locally, not submitted)
+/PROJECT_LOG.md
+/HANDOFF.md
+
+# environment (re-create with `uv sync`)
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+
+# files over GitHub's 100 MB limit: rebuild with `bash get_herald.sh` (checked byte-identical, 2026-12-10)
+data/raw/herald.jsonl
+data/processed/train.jsonl
+
+# cloned source repos (not data; re-create with collect/clone_blueprints.sh)
+repos/
+
+# LoRA adapters (~67 MB each, plus resume checkpoints): kept off GitHub
+checkpoints/
+
+# Colab upload bundle (re-create with experiment/colab_bundle.sh)
+dist/
+
+# temporary files and LaTeX build leftovers
+*.tmp
+data/eval/*.csv.tmp
+*.aux
+*.out
+*.synctex.gz
+
+# smoke-test / check runs of train.py
+runs/*_smoke/
+runs/*_check/

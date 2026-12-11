@@ -1,0 +1,197 @@
+{"item": "calibration-01", "A_correctness": 5, "note": "", "time": "2026-12-09T16:09:37+00:00"}
+{"item": "calibration-01", "A_correctness": 5, "A_understandability": 5, "note": "", "time": "2026-12-09T16:09:38+00:00"}
+{"item": "calibration-01", "A_correctness": 5, "A_understandability": 5, "B_correctness": 5, "note": "", "time": "2026-12-09T16:09:50+00:00"}
+{"item": "calibration-01", "A_correctness": 5, "A_understandability": 5, "B_correctness": 5, "B_understandability": 5, "note": "", "time": "2026-12-09T16:09:51+00:00"}
+{"item": "calibration-01", "A_correctness": 5, "A_understandability": 5, "B_correctness": 5, "B_understandability": 4, "note": "", "time": "2026-12-09T16:10:06+00:00"}
+{"item": "calibration-01", "A_correctness": 5, "A_understandability": 5, "B_correctness": 5, "B_understandability": 4, "note": "", "time": "2026-12-09T16:10:54+00:00"}
+{"item": "calibration-01", "A_correctness": 5, "A_understandability": 5, "B_correctness": 5, "B_understandability": 5, "note": "", "time": "2026-12-09T16:16:01+00:00"}
+{"item": "calibration-01", "A_correctness": 5, "A_understandability": 5, "B_correctness": 5, "B_understandability": 5, "preference": "tie", "note": "", "time": "2026-12-09T16:16:05+00:00"}
+{"item": "calibration-02", "A_understandability": 5, "note": "", "time": "2026-12-09T16:16:33+00:00"}
+{"item": "calibration-02", "A_understandability": 5, "B_understandability": 3, "note": "", "time": "2026-12-09T16:16:48+00:00"}
+{"item": "calibration-02", "A_understandability": 5, "B_understandability": 3, "preference": "A", "note": "", "time": "2026-12-09T16:16:56+00:00"}
+{"item": "calibration-02", "A_understandability": 5, "B_understandability": 4, "preference": "A", "note": "", "time": "2026-12-09T16:17:03+00:00"}
+{"item": "calibration-03", "A_understandability": 5, "note": "", "time": "2026-12-09T16:19:09+00:00"}
+{"item": "calibration-03", "A_understandability": 4, "note": "", "time": "2026-12-09T16:19:26+00:00"}
+{"item": "calibration-03", "A_understandability": 3, "note": "", "time": "2026-12-09T16:19:28+00:00"}
+{"item": "calibration-03", "A_understandability": 4, "note": "", "time": "2026-12-09T16:19:30+00:00"}
+{"item": "calibration-03", "A_understandability": 4, "B_understandability": 3, "note": "", "time": "2026-12-09T16:20:48+00:00"}
+{"item": "calibration-03", "A_understandability": 4, "B_understandability": 3, "preference": "A", "note": "", "time": "2026-12-09T16:20:52+00:00"}
+{"item": "calibration-03", "A_understandability": 4, "B_understandability": 3, "preference": "A", "note": "although A reaches incorrect conclusion", "time": "2026-12-09T16:21:13+00:00"}
+{"item": "calibration-04", "A_understandability": 1, "note": "", "time": "2026-12-09T16:22:21+00:00"}
+{"item": "calibration-04", "A_understandability": 1, "B_understandability": 1, "note": "", "time": "2026-12-09T16:22:22+00:00"}
+{"item": "calibration-04", "A_understandability": 1, "B_understandability": 1, "note": "I don't know this so skip", "time": "2026-12-09T16:22:33+00:00"}
+{"item": "calibration-04", "A_understandability": 1, "B_understandability": 1, "preference": "tie", "note": "I don't know this so skip", "time": "2026-12-09T16:22:34+00:00"}
+{"item": "calibration-05", "A_understandability": 3, "note": "", "time": "2026-12-09T16:24:41+00:00"}
+{"item": "calibration-05", "A_understandability": 4, "note": "", "time": "2026-12-09T16:25:46+00:00"}
+{"item": "calibration-05", "A_understandability": 4, "B_understandability": 4, "note": "", "time": "2026-12-09T16:25:54+00:00"}
+{"item": "calibration-05", "A_understandability": 4, "B_understandability": 4, "preference": "tie", "note": "", "time": "2026-12-09T16:25:56+00:00"}
+{"item": "eval-06", "A_understandability": 1, "note": "", "time": "2026-12-09T16:26:57+00:00"}
+{"item": "eval-06", "A_understandability": 1, "B_understandability": 5, "note": "", "time": "2026-12-09T16:27:20+00:00"}
+{"item": "eval-06", "A_understandability": 1, "B_understandability": 5, "preference": "B", "note": "", "time": "2026-12-09T16:27:23+00:00"}
+{"item": "eval-06", "A_understandability": 2, "B_understandability": 5, "preference": "B", "note": "", "time": "2026-12-09T16:27:34+00:00"}
+{"item": "eval-06", "A_understandability": 3, "B_understandability": 5, "preference": "B", "note": "", "time": "2026-12-09T16:28:01+00:00"}
+{"item": "eval-07", "A_understandability": 1, "note": "", "time": "2026-12-09T16:29:10+00:00"}
+{"item": "eval-07", "A_understandability": 1, "preference": "B", "note": "", "time": "2026-12-09T16:29:12+00:00"}
+{"item": "eval-07", "A_understandability": 1, "B_understandability": 5, "preference": "B", "note": "", "time": "2026-12-09T16:29:32+00:00"}
+{"item": "eval-08", "skip": true, "note": "", "time": "2026-12-09T16:33:22+00:00"}
+{"item": "eval-09", "B_understandability": 5, "note": "", "time": "2026-12-09T16:33:43+00:00"}
+{"item": "eval-09", "A_understandability": 1, "B_understandability": 5, "note": "", "time": "2026-12-09T16:34:03+00:00"}
+{"item": "eval-09", "A_understandability": 1, "B_understandability": 5, "note": "proof B uses the theorem itself to prove the theorem", "time": "2026-12-09T16:34:24+00:00"}
+{"item": "eval-09", "A_understandability": 1, "B_understandability": 5, "preference": "B", "note": "proof B uses the theorem itself to prove the theorem", "time": "2026-12-09T16:34:26+00:00"}
+{"item": "eval-10", "B_understandability": 5, "note": "", "time": "2026-12-09T16:34:45+00:00"}
+{"item": "eval-10", "A_understandability": 3, "B_understandability": 5, "note": "", "time": "2026-12-09T16:36:12+00:00"}
+{"item": "eval-10", "A_understandability": 3, "B_understandability": 5, "preference": "B", "note": "", "time": "2026-12-09T16:36:24+00:00"}
+{"item": "eval-10", "A_understandability": 3, "B_understandability": 5, "preference": "B", "note": "proof both proofs use theorem itself to prove the theorem. Proof A changes the statement/does not reach the desired conclusion", "time": "2026-12-09T16:37:14+00:00"}
+{"item": "eval-11", "A_understandability": 3, "note": "", "time": "2026-12-09T16:39:55+00:00"}
+{"item": "eval-11", "A_understandability": 3, "B_understandability": 3, "note": "", "time": "2026-12-09T16:40:46+00:00"}
+{"item": "eval-11", "A_understandability": 3, "B_understandability": 3, "preference": "tie", "note": "", "time": "2026-12-09T16:41:11+00:00"}
+{"item": "eval-12", "A_understandability": 5, "note": "", "time": "2026-12-09T16:41:33+00:00"}
+{"item": "eval-12", "A_understandability": 5, "B_understandability": 3, "note": "", "time": "2026-12-09T16:42:06+00:00"}
+{"item": "eval-12", "A_understandability": 5, "B_understandability": 4, "note": "", "time": "2026-12-09T16:42:10+00:00"}
+{"item": "eval-12", "A_understandability": 5, "B_understandability": 5, "note": "", "time": "2026-12-09T16:42:11+00:00"}
+{"item": "eval-12", "A_understandability": 5, "B_understandability": 5, "note": "Both proofs use theorem itself to prove theorem.", "time": "2026-12-09T16:42:26+00:00"}
+{"item": "eval-12", "A_understandability": 5, "B_understandability": 5, "preference": "tie", "note": "Both proofs use theorem itself to prove theorem.", "time": "2026-12-09T16:42:31+00:00"}
+{"item": "eval-13", "A_understandability": 5, "note": "", "time": "2026-12-09T16:43:17+00:00"}
+{"item": "eval-13", "A_understandability": 5, "B_understandability": 4, "note": "", "time": "2026-12-09T16:43:54+00:00"}
+{"item": "eval-13", "A_understandability": 5, "B_understandability": 4, "preference": "A", "note": "", "time": "2026-12-09T16:43:56+00:00"}
+{"item": "eval-14", "skip": true, "note": "", "time": "2026-12-09T16:45:22+00:00"}
+{"item": "eval-15", "A_understandability": 4, "note": "", "time": "2026-12-09T16:45:53+00:00"}
+{"item": "eval-15", "A_understandability": 4, "B_understandability": 4, "note": "", "time": "2026-12-09T16:46:26+00:00"}
+{"item": "eval-15", "A_understandability": 4, "B_understandability": 3, "note": "", "time": "2026-12-09T16:47:07+00:00"}
+{"item": "eval-15", "A_understandability": 4, "B_understandability": 4, "note": "", "time": "2026-12-09T16:47:08+00:00"}
+{"item": "eval-15", "A_understandability": 4, "B_understandability": 4, "preference": "A", "note": "", "time": "2026-12-09T16:47:12+00:00"}
+{"item": "eval-16", "A_understandability": 2, "note": "", "time": "2026-12-09T16:47:52+00:00"}
+{"item": "eval-16", "A_understandability": 2, "B_understandability": 3, "note": "", "time": "2026-12-09T16:48:32+00:00"}
+{"item": "eval-16", "A_understandability": 2, "B_understandability": 3, "preference": "B", "note": "", "time": "2026-12-09T16:48:35+00:00"}
+{"item": "eval-16", "A_understandability": 2, "B_understandability": 3, "preference": "B", "note": "Proof B has incorrect latex", "time": "2026-12-09T16:49:00+00:00"}
+{"item": "eval-17", "A_understandability": 4, "note": "", "time": "2026-12-09T16:49:19+00:00"}
+{"item": "eval-17", "A_understandability": 5, "note": "", "time": "2026-12-09T16:49:27+00:00"}
+{"item": "eval-17", "A_understandability": 5, "B_understandability": 4, "note": "", "time": "2026-12-09T16:49:49+00:00"}
+{"item": "eval-17", "A_understandability": 5, "B_understandability": 4, "preference": "A", "note": "", "time": "2026-12-09T16:49:51+00:00"}
+{"item": "eval-18", "A_understandability": 4, "note": "", "time": "2026-12-09T16:50:31+00:00"}
+{"item": "eval-18", "A_understandability": 4, "B_understandability": 5, "note": "", "time": "2026-12-09T16:51:03+00:00"}
+{"item": "eval-18", "A_understandability": 4, "B_understandability": 5, "preference": "B", "note": "", "time": "2026-12-09T16:51:05+00:00"}
+{"item": "eval-19", "A_understandability": 3, "note": "", "time": "2026-12-09T18:05:06+00:00"}
+{"item": "eval-19", "A_understandability": 2, "note": "", "time": "2026-12-09T18:05:35+00:00"}
+{"item": "eval-19", "A_understandability": 2, "B_understandability": 4, "note": "", "time": "2026-12-09T18:06:47+00:00"}
+{"item": "eval-19", "A_understandability": 2, "B_understandability": 4, "preference": "B", "note": "", "time": "2026-12-09T18:06:50+00:00"}
+{"item": "eval-19", "A_understandability": 2, "B_understandability": 4, "preference": "B", "note": "Proof B has latex errors, A changed theorem statement and got stuck in a loop", "time": "2026-12-09T18:07:25+00:00"}
+{"item": "eval-20", "A_understandability": 5, "note": "", "time": "2026-12-09T18:08:32+00:00"}
+{"item": "eval-20", "A_understandability": 5, "B_understandability": 3, "note": "", "time": "2026-12-09T18:09:52+00:00"}
+{"item": "eval-20", "A_understandability": 5, "B_understandability": 2, "note": "", "time": "2026-12-09T18:10:20+00:00"}
+{"item": "eval-20", "A_understandability": 5, "B_understandability": 1, "note": "", "time": "2026-12-09T18:10:24+00:00"}
+{"item": "eval-20", "A_understandability": 5, "B_understandability": 1, "preference": "A", "note": "", "time": "2026-12-09T18:10:26+00:00"}
+{"item": "eval-21", "skip": true, "note": "", "time": "2026-12-09T18:10:55+00:00"}
+{"item": "eval-22", "A_understandability": 5, "note": "", "time": "2026-12-09T18:11:38+00:00"}
+{"item": "eval-22", "A_understandability": 5, "B_understandability": 3, "note": "", "time": "2026-12-09T18:11:59+00:00"}
+{"item": "eval-22", "A_understandability": 5, "B_understandability": 3, "preference": "A", "note": "", "time": "2026-12-09T18:12:02+00:00"}
+{"item": "eval-22", "A_understandability": 5, "B_understandability": 3, "preference": "A", "note": "B contains latex errors", "time": "2026-12-09T18:12:31+00:00"}
+{"item": "eval-22", "A_understandability": 5, "B_understandability": 4, "preference": "A", "note": "B contains latex errors", "time": "2026-12-09T18:12:34+00:00"}
+{"item": "eval-23", "skip": true, "note": "", "time": "2026-12-09T18:13:01+00:00"}
+{"item": "eval-23", "B_understandability": 5, "skip": true, "note": "", "time": "2026-12-09T18:13:13+00:00"}
+{"item": "eval-23", "A_understandability": 2, "B_understandability": 5, "skip": true, "note": "", "time": "2026-12-09T18:13:34+00:00"}
+{"item": "eval-23", "A_understandability": 2, "B_understandability": 5, "preference": "B", "skip": true, "note": "", "time": "2026-12-09T18:13:41+00:00"}
+{"item": "eval-24", "A_understandability": 3, "note": "", "time": "2026-12-09T18:15:01+00:00"}
+{"item": "eval-24", "A_understandability": 4, "note": "", "time": "2026-12-09T18:15:28+00:00"}
+{"item": "eval-24", "A_understandability": 4, "B_understandability": 5, "note": "", "time": "2026-12-09T18:15:34+00:00"}
+{"item": "eval-24", "A_understandability": 4, "B_understandability": 5, "preference": "B", "note": "", "time": "2026-12-09T18:15:46+00:00"}
+{"item": "eval-25", "skip": true, "note": "", "time": "2026-12-09T18:16:23+00:00"}
+{"item": "eval-26", "skip": true, "note": "", "time": "2026-12-09T18:17:34+00:00"}
+{"item": "eval-27", "A_understandability": 3, "note": "", "time": "2026-12-09T18:18:37+00:00"}
+{"item": "eval-27", "A_understandability": 3, "B_understandability": 5, "note": "", "time": "2026-12-09T18:19:30+00:00"}
+{"item": "eval-27", "A_understandability": 3, "B_understandability": 5, "preference": "B", "note": "", "time": "2026-12-09T18:19:36+00:00"}
+{"item": "eval-28", "A_understandability": 5, "note": "", "time": "2026-12-09T18:20:11+00:00"}
+{"item": "eval-28", "A_understandability": 5, "B_understandability": 3, "note": "", "time": "2026-12-09T18:20:35+00:00"}
+{"item": "eval-28", "A_understandability": 5, "B_understandability": 4, "note": "", "time": "2026-12-09T18:20:42+00:00"}
+{"item": "eval-28", "A_understandability": 5, "B_understandability": 4, "note": "B has latex errors", "time": "2026-12-09T18:20:49+00:00"}
+{"item": "eval-28", "A_understandability": 5, "B_understandability": 4, "preference": "A", "note": "B has latex errors", "time": "2026-12-09T18:20:54+00:00"}
+{"item": "eval-29", "A_understandability": 5, "note": "", "time": "2026-12-09T18:21:25+00:00"}
+{"item": "eval-29", "A_understandability": 5, "B_understandability": 2, "note": "", "time": "2026-12-09T18:22:09+00:00"}
+{"item": "eval-29", "A_understandability": 5, "B_understandability": 2, "preference": "A", "note": "", "time": "2026-12-09T18:22:13+00:00"}
+{"item": "eval-29", "A_understandability": 5, "B_understandability": 2, "preference": "A", "note": "A uses theorem to prove theorem", "time": "2026-12-09T18:22:23+00:00"}
+{"item": "eval-30", "B_understandability": 5, "note": "", "time": "2026-12-09T18:23:02+00:00"}
+{"item": "eval-30", "A_understandability": 5, "B_understandability": 5, "note": "", "time": "2026-12-09T18:23:03+00:00"}
+{"item": "eval-30", "A_understandability": 5, "B_understandability": 5, "preference": "tie", "note": "", "time": "2026-12-09T18:23:18+00:00"}
+{"item": "eval-31", "A_understandability": 5, "note": "", "time": "2026-12-09T18:24:01+00:00"}
+{"item": "eval-31", "A_understandability": 5, "B_understandability": 4, "note": "", "time": "2026-12-09T18:25:16+00:00"}
+{"item": "eval-31", "A_understandability": 5, "B_understandability": 4, "preference": "A", "note": "", "time": "2026-12-09T18:25:19+00:00"}
+{"item": "eval-31", "A_understandability": 5, "B_understandability": 4, "preference": "A", "note": "B repeated proof twice potentially", "time": "2026-12-09T18:25:29+00:00"}
+{"item": "eval-32", "B_understandability": 5, "note": "", "time": "2026-12-09T18:26:07+00:00"}
+{"item": "eval-32", "A_understandability": 4, "B_understandability": 5, "note": "", "time": "2026-12-09T18:26:32+00:00"}
+{"item": "eval-32", "A_understandability": 4, "B_understandability": 5, "note": "latex error in A", "time": "2026-12-09T18:26:39+00:00"}
+{"item": "eval-32", "A_understandability": 4, "B_understandability": 5, "preference": "B", "note": "latex error in A", "time": "2026-12-09T18:26:39+00:00"}
+{"item": "eval-33", "B_understandability": 5, "note": "", "time": "2026-12-09T18:27:09+00:00"}
+{"item": "eval-33", "A_understandability": 3, "B_understandability": 5, "note": "", "time": "2026-12-09T18:27:20+00:00"}
+{"item": "eval-33", "A_understandability": 4, "B_understandability": 5, "note": "", "time": "2026-12-09T18:27:21+00:00"}
+{"item": "eval-33", "A_understandability": 4, "B_understandability": 5, "preference": "B", "note": "", "time": "2026-12-09T18:27:22+00:00"}
+{"item": "eval-34", "skip": true, "note": "", "time": "2026-12-09T18:28:54+00:00"}
+{"item": "eval-35", "A_understandability": 2, "note": "", "time": "2026-12-09T18:30:02+00:00"}
+{"item": "eval-35", "A_understandability": 3, "note": "", "time": "2026-12-09T18:30:04+00:00"}
+{"item": "eval-35", "A_understandability": 2, "note": "", "time": "2026-12-09T18:30:08+00:00"}
+{"item": "eval-35", "A_understandability": 3, "note": "", "time": "2026-12-09T18:30:19+00:00"}
+{"item": "eval-35", "A_understandability": 3, "B_understandability": 3, "note": "", "time": "2026-12-09T18:30:31+00:00"}
+{"item": "eval-35", "A_understandability": 3, "B_understandability": 4, "note": "", "time": "2026-12-09T18:30:32+00:00"}
+{"item": "eval-35", "A_understandability": 4, "B_understandability": 4, "note": "", "time": "2026-12-09T18:30:34+00:00"}
+{"item": "eval-35", "A_understandability": 4, "B_understandability": 4, "preference": "B", "note": "", "time": "2026-12-09T18:30:37+00:00"}
+{"item": "eval-36", "A_understandability": 5, "note": "", "time": "2026-12-09T18:31:05+00:00"}
+{"item": "eval-36", "A_understandability": 5, "B_understandability": 4, "note": "", "time": "2026-12-09T18:31:26+00:00"}
+{"item": "eval-36", "A_understandability": 5, "B_understandability": 4, "preference": "A", "note": "", "time": "2026-12-09T18:31:27+00:00"}
+{"item": "eval-37", "skip": true, "note": "", "time": "2026-12-09T18:32:31+00:00"}
+{"item": "eval-38", "B_understandability": 4, "note": "", "time": "2026-12-09T18:34:06+00:00"}
+{"item": "eval-38", "A_understandability": 4, "B_understandability": 4, "note": "", "time": "2026-12-09T18:34:18+00:00"}
+{"item": "eval-38", "A_understandability": 4, "B_understandability": 4, "preference": "tie", "note": "", "time": "2026-12-09T18:34:21+00:00"}
+{"item": "eval-38", "A_understandability": 4, "B_understandability": 4, "preference": "tie", "note": "both contain latex errors", "time": "2026-12-09T18:34:27+00:00"}
+{"item": "eval-39", "A_understandability": 5, "note": "", "time": "2026-12-09T18:34:52+00:00"}
+{"item": "eval-39", "A_understandability": 5, "B_understandability": 5, "note": "", "time": "2026-12-09T18:35:06+00:00"}
+{"item": "eval-39", "A_understandability": 5, "B_understandability": 5, "preference": "A", "note": "", "time": "2026-12-09T18:35:07+00:00"}
+{"item": "eval-40", "A_understandability": 4, "note": "", "time": "2026-12-09T18:35:41+00:00"}
+{"item": "eval-40", "A_understandability": 4, "B_understandability": 3, "note": "", "time": "2026-12-09T18:36:51+00:00"}
+{"item": "eval-40", "A_understandability": 4, "B_understandability": 3, "preference": "A", "note": "", "time": "2026-12-09T18:36:53+00:00"}
+{"item": "eval-40", "A_understandability": 4, "B_understandability": 3, "preference": "tie", "note": "", "time": "2026-12-09T18:36:55+00:00"}
+{"item": "eval-40", "A_understandability": 4, "B_understandability": 3, "preference": "tie", "note": "A kept rambling on after proof was done, B was roundabout(?)", "time": "2026-12-09T18:37:40+00:00"}
+{"item": "eval-41", "A_understandability": 4, "note": "", "time": "2026-12-09T18:38:11+00:00"}
+{"item": "eval-41", "A_understandability": 4, "B_understandability": 5, "note": "", "time": "2026-12-09T18:38:58+00:00"}
+{"item": "eval-41", "A_understandability": 4, "B_understandability": 5, "preference": "B", "note": "", "time": "2026-12-09T18:38:59+00:00"}
+{"item": "eval-41", "A_understandability": 4, "B_understandability": 5, "preference": "B", "note": "A used proof itself to prove.", "time": "2026-12-09T18:39:14+00:00"}
+{"item": "eval-42", "A_understandability": 4, "note": "", "time": "2026-12-09T18:39:39+00:00"}
+{"item": "eval-42", "A_understandability": 4, "B_understandability": 5, "note": "", "time": "2026-12-09T18:39:50+00:00"}
+{"item": "eval-42", "A_understandability": 4, "B_understandability": 5, "preference": "B", "note": "", "time": "2026-12-09T18:39:51+00:00"}
+{"item": "eval-42", "A_understandability": 4, "B_understandability": 5, "preference": "B", "note": "A used proof itself, and did not reach desired goal", "time": "2026-12-09T18:40:07+00:00"}
+{"item": "eval-43", "A_understandability": 5, "note": "", "time": "2026-12-09T18:40:52+00:00"}
+{"item": "eval-43", "A_understandability": 5, "B_understandability": 4, "note": "", "time": "2026-12-09T18:41:04+00:00"}
+{"item": "eval-43", "A_understandability": 5, "B_understandability": 4, "preference": "A", "note": "", "time": "2026-12-09T18:41:06+00:00"}
+{"item": "eval-44", "skip": true, "note": "", "time": "2026-12-09T18:41:48+00:00"}
+{"item": "eval-45", "A_understandability": 4, "note": "", "time": "2026-12-09T18:42:48+00:00"}
+{"item": "eval-45", "A_understandability": 4, "B_understandability": 4, "note": "", "time": "2026-12-09T18:43:50+00:00"}
+{"item": "eval-45", "A_understandability": 4, "B_understandability": 4, "preference": "tie", "note": "", "time": "2026-12-09T18:43:52+00:00"}
+{"item": "eval-45", "A_understandability": 4, "B_understandability": 4, "preference": "tie", "note": "A realized its mistake and eventually did it correct", "time": "2026-12-09T18:44:14+00:00"}
+{"item": "eval-46", "A_understandability": 3, "note": "", "time": "2026-12-09T18:45:30+00:00"}
+{"item": "eval-46", "A_understandability": 3, "B_understandability": 4, "note": "", "time": "2026-12-09T18:45:47+00:00"}
+{"item": "eval-46", "A_understandability": 3, "B_understandability": 4, "preference": "tie", "note": "", "time": "2026-12-09T18:45:50+00:00"}
+{"item": "eval-46", "A_understandability": 3, "B_understandability": 4, "preference": "B", "note": "", "time": "2026-12-09T18:45:53+00:00"}
+{"item": "eval-46", "A_understandability": 4, "B_understandability": 4, "preference": "B", "note": "", "time": "2026-12-09T18:46:10+00:00"}
+{"item": "eval-46", "A_understandability": 4, "B_understandability": 4, "preference": "tie", "note": "", "time": "2026-12-09T18:46:12+00:00"}
+{"item": "eval-47", "skip": true, "note": "", "time": "2026-12-09T18:47:24+00:00"}
+{"item": "eval-48", "A_understandability": 5, "note": "", "time": "2026-12-09T18:47:45+00:00"}
+{"item": "eval-48", "A_understandability": 5, "B_understandability": 5, "note": "", "time": "2026-12-09T18:48:08+00:00"}
+{"item": "eval-48", "A_understandability": 5, "B_understandability": 5, "preference": "tie", "note": "", "time": "2026-12-09T18:48:10+00:00"}
+{"item": "eval-49", "A_understandability": 5, "note": "", "time": "2026-12-09T18:48:49+00:00"}
+{"item": "eval-49", "A_understandability": 5, "B_understandability": 5, "note": "", "time": "2026-12-09T18:48:58+00:00"}
+{"item": "eval-49", "A_understandability": 5, "B_understandability": 5, "preference": "tie", "note": "", "time": "2026-12-09T18:49:01+00:00"}
+{"item": "eval-50", "A_understandability": 5, "note": "", "time": "2026-12-09T18:50:14+00:00"}
+{"item": "eval-50", "A_understandability": 5, "B_understandability": 2, "note": "", "time": "2026-12-09T18:50:38+00:00"}
+{"item": "eval-50", "A_understandability": 5, "B_understandability": 2, "preference": "A", "note": "", "time": "2026-12-09T18:50:42+00:00"}
+{"item": "eval-51", "A_understandability": 5, "note": "", "time": "2026-12-09T18:51:38+00:00"}
+{"item": "eval-51", "A_understandability": 5, "B_understandability": 5, "note": "", "time": "2026-12-09T18:52:31+00:00"}
+{"item": "eval-51", "A_understandability": 5, "B_understandability": 5, "preference": "tie", "note": "", "time": "2026-12-09T18:52:34+00:00"}
+{"item": "eval-52", "A_understandability": 5, "note": "", "time": "2026-12-09T18:52:51+00:00"}
+{"item": "eval-52", "A_understandability": 5, "B_understandability": 5, "note": "", "time": "2026-12-09T18:52:55+00:00"}
+{"item": "eval-52", "A_understandability": 5, "B_understandability": 5, "preference": "tie", "note": "", "time": "2026-12-09T18:52:57+00:00"}
+{"item": "eval-53", "skip": true, "note": "", "time": "2026-12-09T18:53:23+00:00"}
+{"item": "eval-54", "A_understandability": 5, "note": "", "time": "2026-12-09T18:53:47+00:00"}
+{"item": "eval-54", "A_understandability": 5, "B_understandability": 5, "note": "", "time": "2026-12-09T18:53:52+00:00"}
+{"item": "eval-54", "A_understandability": 5, "B_understandability": 5, "preference": "A", "note": "", "time": "2026-12-09T18:53:56+00:00"}
+{"item": "eval-54", "A_understandability": 5, "B_understandability": 5, "preference": "A", "note": "A has latex errors", "time": "2026-12-09T18:54:07+00:00"}
+{"item": "eval-55", "A_understandability": 5, "note": "", "time": "2026-12-09T18:54:20+00:00"}
+{"item": "eval-55", "A_understandability": 5, "B_understandability": 5, "note": "", "time": "2026-12-09T18:54:32+00:00"}
+{"item": "eval-55", "A_understandability": 5, "B_understandability": 5, "preference": "tie", "note": "", "time": "2026-12-09T18:54:33+00:00"}

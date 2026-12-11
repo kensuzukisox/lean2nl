@@ -1,0 +1,467 @@
+% lean2nl: final report, COMP 395-2 Deep Learning (Occidental College)
+% Build:  cd report && tectonic report.tex      (makes report.pdf)
+% Every number comes from outputs/analysis/results.md, runs/<condition>/log.jsonl,
+% data/processed/stats.json or experiment/posthoc.py (Section IV-F).
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\begin{document}
+
+\title{Fine-Tuning a Small Language Model to Explain Lean Proofs:\\
+More Faithful to the Code, Less Understandable to a Student}
+
+\author{\IEEEauthorblockN{Ken Suzuki}
+\IEEEauthorblockA{COMP 395-2 Deep Learning, Occidental College\\
+December 2026}}
+
+\maketitle
+
+\begin{abstract}
+Formal proofs in Lean~4 are machine-checked but hard for people to read.
+We ask whether LoRA fine-tuning on Lean--English proof pairs makes a small open model
+(Qwen3.5-2B) write English proofs that a student finds \emph{more understandable}
+without making them \emph{less correct}.
+We built a leakage-checked dataset of 40{,}381 training pairs (39{,}496 LLM-written pairs from Herald,
+885 human-written pairs from formalization blueprints and the Stacks Project), trained LoRA adapters on all 186
+linear layers (including the Gated DeltaNet layers), and evaluated against the base model with a
+pre-registered protocol: blinded ratings by the author (a mathematics student) and an LLM judge
+(Claude Opus~5.5) run in both presentation orders.
+The primary hypothesis was \textbf{reversed}: the fine-tuned model's proofs were rated
+\emph{less} understandable (4.54 vs.\ 3.85 on a 1--5 scale, Wilcoxon $p=0.005$, $n=39$),
+and the base model was preferred in 23 pairs against 4.
+The LLM judge saw the opposite (higher correctness, preference for the fine-tuned model),
+but it failed its pre-registered validation against the human ratings.
+Fine-tuning made the model imitate its mostly LLM-written targets: longer proofs that narrate Lean steps.
+Across pairs, the length increase was the strongest predictor of the drop in understandability.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+
+Lean~4~\cite{lean4} and its library Mathlib~\cite{mathlib} contain hundreds of thousands of
+machine-checked theorems. A Lean proof is a sequence of tactics
+(\code{rw}, \code{simp}, \code{exact}\,\dots) that refer to library lemmas by name.
+It is correct by construction, but a student who has not learned Lean's library cannot follow it.
+Translating Lean proofs into readable English (\emph{informalization}) would make this body of
+verified mathematics usable for learning.
+
+Most informalization work so far produces English as \emph{training data} for the opposite task,
+English$\to$Lean, and checks it by back-translation or compilation rather than by asking
+whether people can read it~\cite{herald,theoremllama}.
+We ask a reader-centred question:
+
+\begin{quote}\small
+Does LoRA fine-tuning on Lean--English proof pairs make Qwen3.5-2B write English proofs that a student
+finds more understandable, without making them less correct?
+\end{quote}
+
+Our thesis, stated before any results, was \emph{yes}, because the pairs would teach the model (a)~how Lean tactics
+and library names map to ordinary mathematics and (b)~to write complete proofs of a sensible length.
+We test it with three pre-registered hypotheses:
+H1, understandability is higher (primary);
+H2, correctness is not lower;
+H3, the fine-tuned proof is preferred.
+
+\textbf{Contributions.}
+(1)~A leakage-checked Lean$\to$English dataset that combines LLM-written (Herald) and human-written (blueprint, Stacks) pairs,
+with LaTeX normalized so that the formatting does not reveal the source.
+(2)~LoRA fine-tuning of a hybrid linear-attention model (Qwen3.5) that adapts all of its token-mixing layers,
+which the common LoRA recipe for this model misses.
+(3)~A pre-registered, blinded evaluation with a human rater and a validated LLM judge,
+plus an ablation on who wrote the training English.
+(4)~A negative result with an explanation: fine-tuning reproduced the style of its targets, and that style was less readable.
+
+% =====================================================================
+\section{Related Work}
+
+\textbf{Informalization as data generation.}
+Herald~\cite{herald} translates Mathlib into English with a dependency-aware LLM pipeline,
+producing 44k statement--proof pairs, and uses them to train an English$\to$Lean translator.
+Its English is written step by step from the Lean proof and its proof states.
+TheoremLlama~\cite{theoremllama} informalizes Mathlib with an LLM to fine-tune Llama3-8B as a Lean prover.
+In both, the English is a means to an end and is never rated by readers.
+We use Herald as our main training source.
+
+\textbf{Lean$\to$English for readers.}
+Hattori et al.~\cite{hattori} address our task directly: they verbalize each tactic step with templates and then
+summarize recursively along the proof's structure, using a large LLM through prompting.
+We instead fine-tune a 2B model, and we measure readability with blinded human ratings.
+
+\textbf{Parameter-efficient fine-tuning.}
+LoRA~\cite{lora} freezes the pretrained weights and learns a low-rank update.
+Recent evidence~\cite{lorawithoutregret} finds that LoRA matches full fine-tuning on small and medium
+supervised datasets when it is applied to \emph{all} layers, including the MLPs.
+
+\textbf{Linear attention.}
+Gated DeltaNet~\cite{gdn} replaces softmax attention with a fixed-size matrix memory updated by a gated delta rule.
+Qwen3.5~\cite{qwen35} interleaves it with standard attention.
+
+\textbf{LLM-as-a-judge.}
+LLM judges show position, verbosity and self-preference biases;
+the recommended mitigations are swapping the answer order and validating against human ratings~\cite{mtbench}.
+We do both.
+
+% =====================================================================
+\section{Methods}
+
+\subsection{Data}
+
+\textbf{Sources.}
+Herald~\cite{herald}: 44{,}553 Mathlib proofs with LLM-written English (Lean v4.11).
+Human-written: 1{,}414 pairs from seven formalization blueprints (PNT+, FLT, Carleson, PFR, \dots),
+linked to their Lean declarations, and Stacks Project tags cited in Mathlib.
+Every record has the fields \code{lean}, \code{english}, \code{english\_origin} (human/LLM) and metadata.
+
+\textbf{Cleaning.}
+We dropped Lean~3 and garbled code (86 records) and stripped comments from the Lean input,
+so the model translates code rather than English hints.
+Training targets were LaTeX-normalized (one delimiter style, project macros expanded, blueprint bookkeeping removed),
+because Herald writes \verb|\(..\)| and humans write \verb|$..$|, which would otherwise reveal the source.
+Targets that still failed to render in KaTeX were dropped (1{,}643 Herald, 60 human).
+
+\textbf{Splits and leakage.}
+Herald is split by Lean namespace and blueprints by whole project (PFR is held out as a test set).
+Any training or validation record that matches an evaluation proof, or is a near-duplicate of one, is removed:
+\begin{equation}
+J(a,b)=\frac{|G_3(a)\cap G_3(b)|}{|G_3(a)\cup G_3(b)|}\ \ge 0.4,
+\end{equation}
+where $G_3$ is the set of token 3-grams of the Lean code.
+This removed 213 exact and 167 near-duplicate records.
+Each human-rated proof's nearest remaining training proof has median $J=0.16$ (max 0.35).
+The final training set has 40{,}381 pairs (885 human) and the validation set 582 (99 human).
+
+\textbf{Evaluation sets} (fixed before any model was run).
+\emph{eval\_human}: 50 Herald proofs (5--40 lines), 10 each in algebra, real analysis, complex analysis,
+topology and linear algebra. The author screened 305 statements, shown without proofs, with the question
+``can I reliably judge proofs of this?'', and 10 per subject were drawn at random from the approved ones.
+\emph{eval\_llm}: 200 Herald proofs from other areas plus 40 competition problems (Mathlib Archive, Compfiles), judged by the LLM only.
+
+\subsection{Model}
+
+Qwen3.5-2B~\cite{qwen35} is a pretrained decoder-only model with 24 layers
+(hidden size 2048, vocabulary 248{,}320, tied input/output embeddings).
+It uses only text, with thinking mode off.
+Every layer is pre-norm and residual,
+$h\leftarrow h+\mathrm{Mixer}(\mathrm{RMSNorm}(h))$, then $h\leftarrow h+\mathrm{MLP}(\mathrm{RMSNorm}(h))$, with a SwiGLU MLP
+$W_{\text{down}}(\mathrm{SiLU}(W_{\text{gate}}x)\odot W_{\text{up}}x)$.
+The token mixer is softmax attention in 6 layers (every fourth) and Gated DeltaNet in the other 18.
+The attention layers use grouped-query attention (8 query and 2 key/value heads, $d=256$) with a sigmoid output gate:
+\begin{equation}
+O=\mathrm{softmax}\!\Big(\tfrac{QK^\top}{\sqrt d}+M\Big)V,\qquad \mathrm{out}=W_o\big(O\odot\sigma(G)\big),
+\end{equation}
+where $M$ is the causal mask.
+Each Gated DeltaNet head keeps a matrix memory $S_t\in\mathbb R^{d_v\times d_k}$~\cite{gdn}:
+\begin{equation}
+S_t=\alpha_t S_{t-1}\big(I-\beta_t k_tk_t^\top\big)+\beta_t v_tk_t^\top,\qquad o_t=S_tq_t,
+\end{equation}
+with forget gate $\alpha_t\in(0,1)$, write strength $\beta_t\in(0,1)$, and L2-normalized $q_t,k_t$.
+With $\alpha_t=1$ the update is one gradient step on $\tfrac12\|Sk_t-v_t\|^2$:
+the old value stored at key $k_t$ is erased and replaced.
+This costs linear time in the sequence length.
+
+\subsection{Fine-tuning}
+
+\textbf{LoRA.} Each adapted linear layer computes
+\begin{equation}
+h=W_0x+\tfrac{\alpha}{r}BAx,\quad A\in\mathbb R^{r\times d_{\text{in}}},\ B\in\mathbb R^{d_{\text{out}}\times r},
+\end{equation}
+with $W_0$ frozen, $r=16$, $\alpha=32$ and dropout 0.05.
+Initialization: $A$ is Kaiming-uniform and $B=0$, so training starts exactly at the pretrained model.
+The standard target list (\code{q,k,v,o} plus MLP) covers only the 6 attention layers and the MLPs,
+so we also adapt the five Gated DeltaNet projections:
+186 layers and 16.8M trainable parameters (0.89\%).
+
+\textbf{Inputs and loss.}
+The training prompt is exactly the test prompt: a style guide (system message),
+two worked examples written by the author (an algebra and an analysis proof), and the Lean proof, about 1{,}800 tokens in all.
+The target is the English proof followed by the end-of-turn token.
+Labels are $-100$ on all prompt positions, so the loss is next-token cross-entropy on answer tokens only:
+\begin{equation}
+\mathcal L(\theta)=-\frac{1}{|\mathcal A|}\sum_{(i,t)\in\mathcal A}\log p_\theta(y_{i,t+1}\mid y_{i,\le t}),
+\end{equation}
+where $\mathcal A$ is the set of answer positions in the effective batch of 16 examples.
+Two examples per forward pass are right-padded (pad label $-100$, attention mask 0); right padding is safe because the model is causal.
+Eight micro-batches are accumulated per step.
+The output head is applied only at answer positions, which saves about 1\,GB of logits per example.
+Gradients reach only $A$ and $B$, and gradient checkpointing saves activation memory.
+The loop is hand-written PyTorch (no \code{Trainer}), so that every line can be explained.
+
+\textbf{Optimization.} AdamW ($\beta=(0.9,0.999)$, weight decay 0), gradient norm clipped at 1,
+peak learning rate $2\cdot10^{-4}$, 3\% linear warmup then cosine decay to 0, 2 epochs, seed 42, bf16.
+Validation loss (overall, human references, Herald references) is logged to TensorBoard four times per epoch.
+The adapter after the final epoch is evaluated, as fixed in advance, so test results are not tuned on validation.
+
+\textbf{Conditions} (Table~\ref{tab:conditions}).
+\emph{Both} (main) uses 15{,}000 Herald pairs plus all 885 human pairs.
+\emph{Human-only} and \emph{Herald-matched} have 885 pairs each, which isolates who wrote the English at equal size.
+A fourth condition (Herald-only, 15{,}000 pairs) was dropped for time.
+Training ran on Colab GPUs: \emph{both} took about 3.5\,h on an A100;
+\emph{Herald-matched} took 105\,min on an L4;
+\emph{human-only} ran on an L4 and was resumed exactly on an A100.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Training conditions and final validation loss (after epoch 2). The validation set is 83\% Herald.}
+\label{tab:conditions}
+\begin{tabular}{@{}lrcc@{}}
+\toprule
+Condition & Pairs & Val loss & Val loss, human refs \\
+\midrule
+Base (step 0) & 0 & 0.698 & 1.130 \\
+Human-only & 885 & 0.709 & 0.772 \\
+Herald-matched & 885 & 0.465 & 1.274 \\
+\textbf{Both} & 15{,}885 & \textbf{0.339} & 0.788 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluation}
+
+The protocol was pre-registered and frozen before the baseline ran.
+Both systems receive the identical few-shot prompt, so the fine-tuned model cannot win by learning the format alone.
+Decoding is greedy with at most 1{,}536 new tokens, and all generation ran on the same machine and precision.
+
+\textbf{Rubric.} Understandability 1--5 (could a student who finished a first course in the subject follow it?);
+correctness 1--5 (a correct proof of exactly the Lean statement, by any route);
+preference A/tie/B.
+
+\textbf{Blinded human rating.} For each eval\_human proof, the author saw the Lean proof and the two English proofs,
+in random A/B order and shuffled across subjects, rendered with KaTeX.
+Five calibration pairs came first and are not analyzed.
+
+\textbf{LLM judge.} Claude Opus~5.5 with the same rubric, a blinded A/B format,
+and an extra tag, ``follows the Lean proof's structure'' (yes/partly/no).
+Each pair is judged in both orders; scores are averaged, and a preference that flips with the order counts as a tie.
+Pre-registered validation against the student: Spearman $\rho\ge0.5$ on understandability and Cohen's $\kappa\ge0.4$
+on preference; otherwise the judge's results are exploratory.
+
+\textbf{Statistics.} H1: two-sided Wilcoxon signed-rank on per-proof differences, $\alpha=0.05$.
+H2: mean difference with a bootstrap 95\% CI.
+H3: win rate $(W+T/2)/n$ with a bootstrap CI.
+Automatic secondary metrics are KaTeX render failures (exact McNemar test) and token-limit hits.
+
+\textbf{Deviations} (dated, agreed before the ratings were seen).
+(1)~For time, condition Herald-only was dropped.
+(2)~The author rated understandability and preference only; correctness was judged by the LLM alone,
+so H2 cannot be human-validated and is exploratory.
+A ``can't judge this pair'' option was added for pairs whose mathematics the rater could not assess.
+Proofs that were merely hard to follow were rated 1, not skipped.
+11 pairs were skipped, leaving $n=39$.
+
+% =====================================================================
+\section{Results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{../outputs/analysis/val_curves.pdf}
+\caption{Validation loss during training (four evaluations per epoch). Left: all 582 validation pairs (83\% Herald).
+Right: the 99 human-written references. Each model moves toward the style of its own training data:
+\emph{human-only} improves on human references but overfits overall in epoch~2;
+\emph{Herald-matched} improves overall but gets \emph{worse} on human references.}
+\label{fig:curves}
+\end{figure*}
+
+\subsection{Training}
+
+Fig.~\ref{fig:curves} shows the validation curves.
+\emph{Both} improves steadily (0.698 $\to$ 0.348 $\to$ 0.339) with no sign of overfitting.
+\emph{Human-only} overfits in epoch 2 (0.682 $\to$ 0.709): it has only 885 pairs, seen twice.
+On human-written references, \emph{Herald-matched} gets worse (1.13 $\to$ 1.27),
+while \emph{human-only} (0.77) and \emph{both} (0.79) improve.
+Because the validation set is mostly Herald, lower validation loss means ``closer to Herald's style'', not ``better proofs''.
+
+\subsection{Primary outcome: blinded student ratings}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Base vs.\ fine-tuned (\emph{both}) on eval\_human. Student: $n=39$ (11 skipped). Judge: $n=50$, both orders. WR = win rate $(W+T/2)/n$.}
+\label{tab:main}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccl@{}}
+\toprule
+& Rater & Base & Both & Diff.\ [95\% CI] \\
+\midrule
+\textbf{H1} Understand. & student & \textbf{4.54} & \textbf{3.85} & $-0.69$ [$-1.13$, $-0.26$] \\
+\textbf{H3} Pref.\ (wins) & student & 23 & 4 & WR 0.26 [0.15, 0.36] \\
+\midrule
+\textbf{H2} Correctness & judge & 1.71 & 2.32 & $+0.61$ [$+0.23$, $+0.98$] \\
+Understand. & judge & 2.57 & 2.55 & $-0.02$ [$-0.43$, $+0.37$] \\
+Pref.\ (wins) & judge & 15 & 31 & WR 0.66 [0.53, 0.78] \\
+\midrule
+Render failures & auto & 4/50 & 2/50 & McNemar $p=0.69$ \\
+Hit token limit & auto & 5/50 & 2/50 & \\
+Median tokens & auto & 410 & 642 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main} gives the results.
+\textbf{H1 is not supported; the effect is reversed.}
+The fine-tuned proofs were rated less understandable, 4.54 vs.\ 3.85 (Wilcoxon $p=0.0047$),
+and the median paired difference was $-1$.
+Understandability fell in all five subjects, most in topology ($4.86\to3.57$) and real analysis ($4.67\to3.56$).
+\textbf{H3 is not supported:} the base model was preferred in 23 pairs and the fine-tuned model in 4, with 12 ties.
+
+\subsection{LLM judge and its validation}
+
+The judge reached the opposite verdict: higher correctness for the fine-tuned model ($+0.61$), equal understandability,
+and a preference for the fine-tuned model in 31 of 50 pairs.
+It tagged 53\% of the fine-tuned proofs as following the Lean, against 6\% of the base proofs.
+\textbf{Validation failed:} $\rho_U=0.41$ and $\kappa=0.12$, below the pre-registered thresholds,
+so every judge result, including H2, is exploratory.
+The judge was also calibrated differently: it rated both systems about 2.5 for understandability,
+while the student rated them about 4.5.
+The same base outputs also received different scores depending on which system they were paired with
+(base correctness 1.36--1.55 on eval\_llm), so the judge's scores are relative to the comparison.
+
+\subsection{Ablation: who wrote the training English?}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Each system vs.\ the same base outputs on eval\_llm ($n=240$, LLM judge, exploratory).
+$\Delta$ = fine-tuned minus base. ``Lean'' = judge tag ``follows the Lean: yes''.}
+\label{tab:ablation}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccrr@{}}
+\toprule
+System & $\Delta$Corr. & $\Delta$Und. & Win rate & Lean & Tokens & Limit \\
+\midrule
+Base & -- & -- & -- & 4\% & 494 & 30 \\
+Human-only & $-0.26$ & $-0.33$ & 0.30 & 3\% & 158 & 20 \\
+Herald-match. & $+0.27$ & $-0.08$ & 0.65 & 26\% & 662 & 19 \\
+\textbf{Both} & $+0.76$ & $+0.28$ & 0.77 & 45\% & 654 & 9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At equal size, the judge rated \emph{Herald-matched} above \emph{human-only} on both correctness ($-0.40$) and understandability ($-0.22$; both $p<0.001$, exploratory; Table~\ref{tab:ablation}).
+Human-only, trained on 885 short, loosely aligned blueprint sketches, writes very short proofs (median 158 tokens), and some of them loop or stop early.
+Adding data (\emph{both}) gives the judge's best scores and the fewest token-limit hits (30 $\to$ 9).
+Each model's Lean-following rate tracks its training data: 3\% for human-only and 26--45\% for the Herald-trained models.
+Render failures on eval\_llm fell from 6.7\% to 2.9\% with \emph{both} (McNemar $p=0.09$).
+
+\subsection{Post-hoc analysis (not pre-registered)}
+
+To probe \emph{why} the student and the judge disagree, we ran three checks after unblinding (\code{experiment/posthoc.py}).
+
+\textbf{Lean vocabulary.}
+We counted words that describe Lean's mechanics rather than the mathematics:
+``the goal'', ``tactic'', ``rewrite'', ``subsingleton'', ``finite type'', ``instance'', ``coercion'', ``extensionality'', and similar.
+Such words appear in 64\% of Herald references but only 2\% of human references.
+Among the outputs, they appear in 8\% of base proofs and 50\% of \emph{both} proofs on eval\_human
+(paired Wilcoxon $p<10^{-4}$); on eval\_llm, 51\% for \emph{both}, 48\% for Herald-matched and 2\% for human-only.
+This measure does not use the judge, and it agrees with the judge's Lean-following tag:
+each model adopted the vocabulary of its training source.
+
+\textbf{What predicts the rating gap?}
+Across the 39 rated pairs, we correlated the student's understandability difference (fine-tuned minus base) with the matching differences in other measures.
+\textbf{Length} has the strongest correlation, Spearman $\rho=-0.56$ ($p<0.001$).
+The judge's Lean-following difference does not correlate ($\rho=0.07$, $p=0.68$),
+nor does the Lean-vocabulary difference ($\rho=-0.24$, $p=0.15$), nor the judge's correctness difference ($\rho=0.22$, $p=0.18$).
+The fine-tuned proof was longer in 28 of 39 pairs, with a mean understandability difference of $-1.04$.
+In the 11 pairs where it was not longer, the mean difference was $+0.18$.
+
+\textbf{Rater notes.} The 16 free-text notes mention circular proofs (``uses the theorem to prove the theorem'')
+four times for each system, and visible LaTeX errors six times for fine-tuned proofs and twice for base proofs.
+That is the opposite of the automatic render check (2 vs.\ 4 failures):
+LaTeX that compiles can still display the wrong mathematics.
+
+% =====================================================================
+\section{Discussion}
+
+\textbf{Fine-tuning learned the style of its targets.}
+Maximum-likelihood fine-tuning makes the model imitate its targets, and 94\% of the \emph{both} targets are Herald English,
+which an LLM wrote step by step from the Lean proof.
+Three independent signals show the fine-tuned model adopted that style:
+\begin{itemize}
+\item validation loss on Herald references fell, while Herald-matched moved \emph{away} from human references (Fig.~\ref{fig:curves});
+\item Lean-mechanics vocabulary rose from 8\% to 50\% of proofs;
+\item the judge's Lean-following tag rose from 6\% to 53\%.
+\end{itemize}
+This was a known risk: before training we noted that Herald's verbose, Lean-following style conflicts with our style guide.
+The few-shot examples, which the author wrote, did not override what fine-tuning had learned.
+
+\textbf{Which part of the style hurt?}
+The per-pair analysis points to \emph{length and verbosity} more than to Lean-following as such.
+When the fine-tuned proof was no longer than the base proof, the student rated the two about equally.
+Our thesis expected fine-tuning to fix rambling.
+It did remove most \emph{runaway} outputs (token-limit hits 30 $\to$ 9 on eval\_llm),
+but it made the \emph{typical} proof 57\% longer by walking through every tactic.
+A concise, idea-first proof (the base model's typical output) was easier to follow,
+even when it skipped steps the Lean proof spells out.
+This matches Hattori et al.'s motivation for summarizing rather than verbalizing~\cite{hattori}.
+The post-hoc analysis is correlational, involves one rater, and was not pre-registered, so length is the strongest observed predictor, not a proven cause.
+
+\textbf{Why the judge disagrees.}
+The judge rewarded the fine-tuned proofs for correctness and tagged them as Lean-following.
+A proof that justifies every step is easy to check, so step-by-step narration may score well on correctness while reading poorly.
+The judge's low agreement with the student ($\kappa=0.12$) shows that an LLM judge cannot stand in for the target reader without validation.
+Our pre-registered validation rule caught this.
+Without it, the judge's results alone would have suggested fine-tuning succeeded.
+
+\textbf{Validation loss is not quality.}
+The lowest validation loss (\emph{both}) produced the least understandable proofs for the human reader.
+Loss measures closeness to the reference style, so a useful training signal needs references in the style the reader wants.
+
+\textbf{Limitations.}
+\begin{itemize}
+\item One human rater (the author), 39 of 50 pairs rated.
+\item Correctness was not checked by a person, so H2 rests on a judge that failed validation.
+\item One seed per condition; runs on different GPUs.
+\item The human set favours concrete, course-level statements the author could judge.
+\item Mathlib and the blueprints are public, so the base model may have seen them in pretraining.
+\item The Herald-only (15k) condition was dropped, so data size and data style are not fully separated.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusion}
+
+LoRA fine-tuning of Qwen3.5-2B on 15{,}885 Lean--English pairs did not make its proofs more understandable to a student;
+it made them significantly less so ($p=0.005$; base preferred 23 to 4).
+The model learned what its mostly LLM-written targets do: follow the Lean step by step, at greater length.
+An unvalidated LLM judge would have reported the opposite.
+For a reader-centred informalization model, what matters most is the training targets.
+They should explain, as human-written proofs do, rather than translate.
+Future work: train on more human-written or summarized targets,
+control output length, add a human correctness check and a second rater,
+check correctness by translating back into Lean, and run several seeds.
+
+\section*{Reproducibility and AI use}
+Code, data-building scripts, the frozen protocol (\code{PROTOCOL.md}), TensorBoard logs and all outputs are in the repository;
+\code{uv sync} sets up the pinned environment.
+Claude (Anthropic) was used as a coding and writing assistant throughout.
+The conversation transcripts and an AI-usage log are in the repository.
+All design decisions and all human ratings are the author's.
+
+\begin{thebibliography}{10}\footnotesize
+
+\bibitem{lean4} L.~de~Moura and S.~Ullrich, ``The Lean~4 theorem prover and programming language,'' in \emph{CADE}, 2021.
+
+\bibitem{mathlib} The mathlib Community, ``The Lean mathematical library,'' in \emph{CPP}, 2020.
+
+\bibitem{herald} G.~Gao \emph{et al.}, ``Herald: A natural language annotated Lean~4 dataset,'' in \emph{ICLR}, 2025. arXiv:2410.10878.
+
+\bibitem{theoremllama} R.~Wang \emph{et al.}, ``TheoremLlama: Transforming general-purpose LLMs into Lean4 experts,'' arXiv:2407.03203, 2024.
+
+\bibitem{hattori} S.~Hattori, T.~Matsuzaki, and M.~Fujiwara, ``Natural language translation of formal proofs through informalization of proof steps and recursive summarization along proof structure,'' in \emph{INLG}, 2025. arXiv:2509.09726.
+
+\bibitem{lora} E.~J.~Hu \emph{et al.}, ``LoRA: Low-rank adaptation of large language models,'' in \emph{ICLR}, 2022.
+
+\bibitem{lorawithoutregret} J.~Schulman and Thinking Machines Lab, ``LoRA without regret,'' Thinking Machines blog, 2025.
+
+\bibitem{gdn} S.~Yang, J.~Kautz, and A.~Hatamizadeh, ``Gated delta networks: Improving Mamba2 with delta rule,'' in \emph{ICLR}, 2025.
+
+\bibitem{qwen35} Qwen Team, ``Qwen3.5-2B model card,'' Hugging Face, 2026.
+
+\bibitem{mtbench} L.~Zheng \emph{et al.}, ``Judging LLM-as-a-judge with MT-Bench and Chatbot Arena,'' in \emph{NeurIPS Datasets and Benchmarks}, 2023.
+
+\end{thebibliography}
+
+\end{document}
